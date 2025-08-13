@@ -28,6 +28,8 @@ public class Transaction {
 	@Id
 	@GeneratedValue(strategy = GenerationType.SEQUENCE)
 	private Long transactionId;
+//	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "MM-dd-yyyy")
+//	private Date date;
 	private String date;
 	private String description;
 	private BigDecimal itemPrice;

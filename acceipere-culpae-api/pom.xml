@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>com.anno.accipere.culpae</groupId>
 	<artifactId>acceipere-culpae-api</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>${buildVersion}</version>
 	<name>TakeTheBlameAPI</name>
 	<description>Anno API for Finance Related Topics</description>
 	<url/>
