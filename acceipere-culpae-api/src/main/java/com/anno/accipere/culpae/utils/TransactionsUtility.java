@@ -10,7 +10,7 @@ import java.util.function.Function;
 import org.apache.commons.lang3.StringUtils;
 
 import com.anno.accipere.culpae.constants.TAX_UNITS;
-import com.anno.accipere.culpae.model.transaction.Transaction;
+import com.anno.accipere.culpae.model.Transaction;
 import com.anno.accipere.culpae.pojo.TransactionRequestObject;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -44,7 +44,7 @@ public class TransactionsUtility {
 	 * @return
 	 */
 	public static BigDecimal calculateMATaxAmount(BigDecimal unitPrice) {
-		return unitPrice.multiply(MA_TAX_PERCENTAGE.divide(BigDecimal.valueOf(100))).setScale(3, RoundingMode.HALF_UP);
+		return unitPrice.multiply(MA_TAX_PERCENTAGE.divide(BigDecimal.valueOf(100))).setScale(4, RoundingMode.HALF_UP);
 	}
 
 	public static Transaction mapObjectToDTO(TransactionRequestObject object) {
@@ -66,48 +66,37 @@ public class TransactionsUtility {
 		return t;
 	}
 
-	public static boolean prehandleUpdateTransaction(Transaction existingTransaction,
-			Transaction newTransactionData) {
+	public static boolean prehandleUpdateTransaction(Transaction existingTransaction, Transaction newTransactionData) {
 		boolean updated = false;
-
 		// Date (assuming String)
 		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getDate, Transaction::setDate);
-
 		// Description
 		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getDescription,
 				Transaction::setDescription);
-
 		// ItemPrice (non-string — use equals)
 		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getItemPrice,
 				Transaction::setItemPrice);
-
 		// Quantity
 		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getQuantity,
 				Transaction::setQuantity);
-
 		// Category
 		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getCategory,
 				Transaction::setCategory);
 		// IsTaxed (boolean or wrapper — use equals)
 		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getIsTaxed,
 				Transaction::setIsTaxed);
-
 		// Source
 		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getSource,
 				Transaction::setSource);
-
 		// TaxAmount (numeric)
 		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getTaxAmount,
 				Transaction::setTaxAmount);
-
 		// Amount (numeric)
 		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getAmount,
 				Transaction::setAmount);
-
 		// TaxUnit (string)
 		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getTaxUnit,
 				Transaction::setTaxUnit);
-
 		return updated;
 	}
 

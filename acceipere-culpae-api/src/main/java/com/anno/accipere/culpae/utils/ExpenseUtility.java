@@ -11,7 +11,7 @@ public class ExpenseUtility {
 
 	private static final Logger logger = LogManager.getLogger(ExpenseUtility.class);
 
-	public synchronized static String getMonthName(String dateStr) {
+	public static String getMonthName(String dateStr) {
 		if (Objects.isNull(dateStr) || dateStr.isBlank())
 			return null;
 		try {

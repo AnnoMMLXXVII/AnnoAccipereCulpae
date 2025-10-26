@@ -1,4 +1,4 @@
-package com.anno.accipere.culpae.model.breakdown;
+package com.anno.accipere.culpae.model;
 
 import java.math.BigDecimal;
 
