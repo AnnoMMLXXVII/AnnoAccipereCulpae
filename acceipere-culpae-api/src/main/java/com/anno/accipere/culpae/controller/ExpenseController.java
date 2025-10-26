@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.anno.accipere.culpae.facade.ExpenseFacade;
-import com.anno.accipere.culpae.model.transaction.Transaction;
+import com.anno.accipere.culpae.model.Transaction;
 import com.anno.accipere.culpae.pojo.TransactionRequestObject;
 
 @EnableJpaRepositories
@@ -53,9 +53,9 @@ public class ExpenseController {
 
 	@PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<Transaction> insertExpense(@RequestBody(required = true) TransactionRequestObject expense) {
-		Transaction transaction = facade.insertTransaction(expense);
-		if (transaction != null) {
-			return new ResponseEntity<>(transaction, HttpStatus.CREATED);
+		Optional<Transaction> transaction = facade.insertTransaction(expense);
+		if (transaction.isPresent()) {
+			return new ResponseEntity<>(transaction.get(), HttpStatus.CREATED);
 		}
 		return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
 	}

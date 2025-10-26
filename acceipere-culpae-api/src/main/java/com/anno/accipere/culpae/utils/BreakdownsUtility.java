@@ -13,13 +13,13 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import com.anno.accipere.culpae.constants.BREAKDOWN_TYPES;
-import com.anno.accipere.culpae.model.breakdown.Breakdown;
-import com.anno.accipere.culpae.model.breakdown.BreakdownAudit;
-import com.anno.accipere.culpae.model.transaction.Transaction;
+import com.anno.accipere.culpae.model.Breakdown;
+import com.anno.accipere.culpae.model.BreakdownAudit;
+import com.anno.accipere.culpae.model.Transaction;
 
 public class BreakdownsUtility {
 
-	private static final Logger logger = LogManager.getLogger(BreakdownsUtility.class);
+	static final Logger logger = LogManager.getLogger(BreakdownsUtility.class);
 
 	/**
 	 * Each Transaction will create 4 audit rows
@@ -77,21 +77,21 @@ public class BreakdownsUtility {
 		};
 	}
 
-	public static Breakdown updateBreakdownWhereTypeIsDescription(Breakdown breakdown, Breakdown newBreakdown) {
+	private static Breakdown updateBreakdownWhereTypeIsDescription(Breakdown breakdown, Breakdown newBreakdown) {
 		incrementOccurrence(breakdown, newBreakdown);
 		incrementTotal(breakdown, newBreakdown);
 		recalculateAverage(breakdown);
 		return breakdown;
 	}
 
-	public static Breakdown updateBreakdownWhereTypeIsCategory(Breakdown breakdown, Breakdown newBreakdown) {
+	private static Breakdown updateBreakdownWhereTypeIsCategory(Breakdown breakdown, Breakdown newBreakdown) {
 		incrementOccurrence(breakdown, newBreakdown);
 		incrementTotal(breakdown, newBreakdown);
 		recalculateAverage(breakdown);
 		return breakdown;
 	}
 
-	public static Breakdown updateBreakdownWhereTypeIsSource(Breakdown breakdown, Breakdown newBreakdown) {
+	private static Breakdown updateBreakdownWhereTypeIsSource(Breakdown breakdown, Breakdown newBreakdown) {
 		if (breakdownsAreEqual(breakdown, newBreakdown)) {
 			Integer current = breakdown.getOccurrence();
 			breakdown.setOccurrence(Math.addExact(current, 1));
@@ -102,7 +102,7 @@ public class BreakdownsUtility {
 		return breakdown;
 	}
 
-	public static Breakdown updateBreakdownWhereTypeIsMonthly(Breakdown breakdown, Breakdown newBreakdown) {
+	private static Breakdown updateBreakdownWhereTypeIsMonthly(Breakdown breakdown, Breakdown newBreakdown) {
 		incrementOccurrence(breakdown, newBreakdown);
 		incrementTotal(breakdown, newBreakdown);
 		recalculateAverage(breakdown);
@@ -116,7 +116,7 @@ public class BreakdownsUtility {
 	 * @param newBreakdown
 	 * @return
 	 */
-	public static Breakdown incrementOccurrence(Breakdown breakdown, Breakdown newBreakdown) {
+	private static Breakdown incrementOccurrence(Breakdown breakdown, Breakdown newBreakdown) {
 		if (breakdownsAreEqual(breakdown, newBreakdown)) {
 			Integer current = breakdown.getOccurrence();
 			breakdown.setOccurrence(Math.addExact(current, newBreakdown.getOccurrence()));
@@ -125,7 +125,7 @@ public class BreakdownsUtility {
 		return breakdown;
 	}
 
-	public static Breakdown incrementTotal(Breakdown breakdown, Breakdown newBreakdown) {
+	private static Breakdown incrementTotal(Breakdown breakdown, Breakdown newBreakdown) {
 		if (breakdownsAreEqual(breakdown, newBreakdown)) {
 			BigDecimal current = Objects.isNull(breakdown.getTotal()) ? BigDecimal.ZERO : breakdown.getTotal();
 			BigDecimal incomingTotal = Objects.isNull(newBreakdown.getTotal()) ? BigDecimal.ZERO
@@ -149,7 +149,7 @@ public class BreakdownsUtility {
 	 * @param newBreakdown
 	 * @return
 	 */
-	public static Breakdown recalculateAverage(Breakdown breakdown) {
+	private static Breakdown recalculateAverage(Breakdown breakdown) {
 		Integer occurence = breakdown.getOccurrence();
 		BigDecimal total = breakdown.getTotal();
 		BigDecimal average = total.divide(new BigDecimal(occurence), 2, RoundingMode.HALF_UP);

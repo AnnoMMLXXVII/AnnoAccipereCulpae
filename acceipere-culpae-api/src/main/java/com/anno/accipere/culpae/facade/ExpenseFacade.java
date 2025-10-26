@@ -16,9 +16,9 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.anno.accipere.culpae.model.breakdown.Breakdown;
-import com.anno.accipere.culpae.model.breakdown.BreakdownAudit;
-import com.anno.accipere.culpae.model.transaction.Transaction;
+import com.anno.accipere.culpae.model.Breakdown;
+import com.anno.accipere.culpae.model.BreakdownAudit;
+import com.anno.accipere.culpae.model.Transaction;
 import com.anno.accipere.culpae.pojo.TransactionRequestObject;
 import com.anno.accipere.culpae.respository.ExpenseRepository;
 import com.anno.accipere.culpae.utils.BreakdownsUtility;
@@ -61,7 +61,7 @@ public class ExpenseFacade {
 		return getTransactionById(transactionId);
 	}
 
-	public Transaction insertTransaction(TransactionRequestObject object) {
+	public Optional<Transaction> insertTransaction(TransactionRequestObject object) {
 		Objects.requireNonNull(object, "Expense object is null!");
 		Transaction t = TransactionsUtility.mapObjectToDTO(object);
 		repository.save(t);
@@ -71,7 +71,7 @@ public class ExpenseFacade {
 			t = list.get().get(list.get().size() - 1);
 		}
 		handleBreakdownInserts(t);
-		return t;
+		return Optional.ofNullable(t);
 	}
 
 	public synchronized void handleBreakdownInserts(Transaction t) {

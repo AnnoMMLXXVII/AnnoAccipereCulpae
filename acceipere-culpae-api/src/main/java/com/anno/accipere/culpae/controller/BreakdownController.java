@@ -15,8 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.anno.accipere.culpae.constants.BREAKDOWN_TYPES;
 import com.anno.accipere.culpae.facade.BreakdownFacade;
-import com.anno.accipere.culpae.model.breakdown.Breakdown;
-import com.anno.accipere.culpae.model.breakdown.BreakdownAudit;
+import com.anno.accipere.culpae.model.Breakdown;
+import com.anno.accipere.culpae.model.BreakdownAudit;
 
 @EnableJpaRepositories
 @RestController
@@ -29,54 +29,40 @@ public class BreakdownController {
 	@GetMapping(value = "/", produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<List<Breakdown>> getAllBreakdowns() {
 		Optional<List<Breakdown>> opt = facade.getAllBreakdowns();
-		if (opt.isPresent()) {
-			if (opt.get().isEmpty()) {
-				return new ResponseEntity<>(opt.get(), HttpStatus.NO_CONTENT);
-			}
-			return new ResponseEntity<>(opt.get(), HttpStatus.OK);
-		}
-		return new ResponseEntity<>(new ArrayList<>(), HttpStatus.BAD_REQUEST);
+		return handleBreakdownResponseEntity(opt);
 	}
 
 	@GetMapping(value = "/audits/", produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<List<BreakdownAudit>> getAllAuditBreakdowns() {
 		Optional<List<BreakdownAudit>> opt = facade.getAllBreakdownAudit();
-		if (opt.isPresent()) {
-			if (opt.get().isEmpty()) {
-				return new ResponseEntity<>(opt.get(), HttpStatus.NO_CONTENT);
-			}
-			return new ResponseEntity<>(opt.get(), HttpStatus.OK);
-		}
-		return new ResponseEntity<>(new ArrayList<>(), HttpStatus.BAD_REQUEST);
+		return handleBreakdownAuditResponseEntity(opt);
 	}
 
 	@GetMapping(value = "/categories", produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<List<Breakdown>> getAllCategories() {
 		Optional<List<Breakdown>> opt = facade.getAllBreakdownsBy(BREAKDOWN_TYPES.CATEGORY);
-		if (opt.isPresent()) {
-			if (opt.get().isEmpty()) {
-				return new ResponseEntity<>(opt.get(), HttpStatus.NO_CONTENT);
-			}
-			return new ResponseEntity<>(opt.get(), HttpStatus.OK);
-		}
-		return new ResponseEntity<>(new ArrayList<>(), HttpStatus.BAD_REQUEST);
+		return handleBreakdownResponseEntity(opt);
 	}
 
 	@GetMapping(value = "/description", produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<List<Breakdown>> getAllDescriptions() {
 		Optional<List<Breakdown>> opt = facade.getAllBreakdownsBy(BREAKDOWN_TYPES.DESCRIPTION);
-		if (opt.isPresent()) {
-			if (opt.get().isEmpty()) {
-				return new ResponseEntity<>(opt.get(), HttpStatus.NO_CONTENT);
-			}
-			return new ResponseEntity<>(opt.get(), HttpStatus.OK);
-		}
-		return new ResponseEntity<>(new ArrayList<>(), HttpStatus.BAD_REQUEST);
+		return handleBreakdownResponseEntity(opt);
 	}
 
 	@GetMapping(value = "/monthly", produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<List<Breakdown>> getAllMonthly() {
 		Optional<List<Breakdown>> opt = facade.getAllBreakdownsBy(BREAKDOWN_TYPES.MONTHLY);
+		return handleBreakdownResponseEntity(opt);
+	}
+
+	@GetMapping(value = "/source", produces = MediaType.APPLICATION_JSON_VALUE)
+	public ResponseEntity<List<Breakdown>> getAllSources() {
+		Optional<List<Breakdown>> opt = facade.getAllBreakdownsBy(BREAKDOWN_TYPES.SOURCE);
+		return handleBreakdownResponseEntity(opt);
+	}
+
+	private static ResponseEntity<List<Breakdown>> handleBreakdownResponseEntity(Optional<List<Breakdown>> opt) {
 		if (opt.isPresent()) {
 			if (opt.get().isEmpty()) {
 				return new ResponseEntity<>(opt.get(), HttpStatus.NO_CONTENT);
@@ -85,10 +71,8 @@ public class BreakdownController {
 		}
 		return new ResponseEntity<>(new ArrayList<>(), HttpStatus.BAD_REQUEST);
 	}
-
-	@GetMapping(value = "/source", produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<List<Breakdown>> getAllSources() {
-		Optional<List<Breakdown>> opt = facade.getAllBreakdownsBy(BREAKDOWN_TYPES.SOURCE);
+	
+	private static ResponseEntity<List<BreakdownAudit>> handleBreakdownAuditResponseEntity(Optional<List<BreakdownAudit>> opt) {
 		if (opt.isPresent()) {
 			if (opt.get().isEmpty()) {
 				return new ResponseEntity<>(opt.get(), HttpStatus.NO_CONTENT);

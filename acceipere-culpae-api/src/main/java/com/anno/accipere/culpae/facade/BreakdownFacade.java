@@ -17,8 +17,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.anno.accipere.culpae.constants.BREAKDOWN_TYPES;
-import com.anno.accipere.culpae.model.breakdown.Breakdown;
-import com.anno.accipere.culpae.model.breakdown.BreakdownAudit;
+import com.anno.accipere.culpae.model.Breakdown;
+import com.anno.accipere.culpae.model.BreakdownAudit;
 import com.anno.accipere.culpae.respository.BreakdownAuditRepository;
 import com.anno.accipere.culpae.respository.BreakdownRepository;
 import com.anno.accipere.culpae.utils.BreakdownsUtility;

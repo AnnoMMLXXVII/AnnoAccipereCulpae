@@ -4,7 +4,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
-import com.anno.accipere.culpae.model.transaction.Transaction;
+import com.anno.accipere.culpae.model.Transaction;
 
 @Repository(value = "expenseRepository")
 public interface ExpenseRepository extends JpaRepository<Transaction, Long> {
