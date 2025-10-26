@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>com.anno.accipere.culpae</groupId>
 	<artifactId>acceipere-culpae-api</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>${buildVersion}</version>
 	<name>TakeTheBlameAPI</name>
 	<description>Anno API for Finance Related Topics</description>
 	<url/>
@@ -88,6 +88,15 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-configuration-processor</artifactId>
 			<optional>true</optional>
+		</dependency>
+		<dependency>
+    		<groupId>org.apache.logging.log4j</groupId>
+    		<artifactId>log4j-core</artifactId>
+		</dependency>
+		<!-- https://mvnrepository.com/artifact/org.apache.commons/commons-lang3 -->
+		<dependency>
+		    <groupId>org.apache.commons</groupId>
+		    <artifactId>commons-lang3</artifactId>
 		</dependency>
 	</dependencies>
 

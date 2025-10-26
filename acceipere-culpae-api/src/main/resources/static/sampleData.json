@@ -1,0 +1,3917 @@
+[
+  {
+    "date": "01/01/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 38.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Gas"
+  },
+  {
+    "date": "01/01/2025",
+    "description": "WF Water",
+    "quantity": 3,
+    "price": 4.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "01/02/2025",
+    "description": "BJs Flossups",
+    "quantity": 1,
+    "price": 8.79,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Product"
+  },
+  {
+    "date": "01/02/2025",
+    "description": "Silk Soy",
+    "quantity": 1,
+    "price": 6.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "01/02/2025",
+    "description": "Bertolli Alf",
+    "quantity": 1,
+    "price": 15.96,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "01/02/2025",
+    "description": "Saiki Kusuo Plush",
+    "quantity": 1,
+    "price": 38.95,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Merchandise"
+  },
+  {
+    "date": "01/03/2025",
+    "description": "YouTube (Jev)",
+    "quantity": 1,
+    "price": 4.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "01/03/2025",
+    "description": "WF Water",
+    "quantity": 3,
+    "price": 4.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "01/03/2025",
+    "description": "Arm & Hammer (Toothpaste)",
+    "quantity": 1,
+    "price": 6.99,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Product"
+  },
+  {
+    "date": "01/03/2025",
+    "description": "Family Dollar",
+    "quantity": 1,
+    "price": 4.95,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "01/04/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 32.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Gas"
+  },
+  {
+    "date": "01/04/2025",
+    "description": "Mezzetta Jalapeno",
+    "quantity": 1,
+    "price": 3.79,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "01/04/2025",
+    "description": "Google (Storage)",
+    "quantity": 1,
+    "price": 10.61,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Technology"
+  },
+  {
+    "date": "01/04/2025",
+    "description": "Tofu",
+    "quantity": 1,
+    "price": 3.79,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "01/05/2025",
+    "description": "Spotify",
+    "quantity": 1,
+    "price": 16.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "01/06/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 5.31,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "01/06/2025",
+    "description": "ChatGpt",
+    "quantity": 1,
+    "price": 20.0,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Technology"
+  },
+  {
+    "date": "01/06/2025",
+    "description": "Rocket",
+    "quantity": 1,
+    "price": 10.63,
+    "taxed": false,
+    "source": "Citizens",
+    "category": "Technology"
+  },
+  {
+    "date": "01/09/2025",
+    "description": "6 Cheese Ital Blend",
+    "quantity": 1,
+    "price": 2.29,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "01/09/2025",
+    "description": "Siracha",
+    "quantity": 1,
+    "price": 6.19,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "01/09/2025",
+    "description": "Hot Italian Sausage",
+    "quantity": 2,
+    "price": 4.49,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "01/09/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.79,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "01/09/2025",
+    "description": "EZ MA Pass",
+    "quantity": 1,
+    "price": 43.96,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Transport"
+  },
+  {
+    "date": "01/11/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 5.35,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "01/11/2025",
+    "description": "Hulu",
+    "quantity": 1,
+    "price": 26.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "01/12/2025",
+    "description": "Anytime Fitness",
+    "quantity": 1,
+    "price": 19.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Health"
+  },
+  {
+    "date": "01/13/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 1.76,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "01/13/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 45.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Gas"
+  },
+  {
+    "date": "01/13/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.79,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "01/14/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.39,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "01/15/2025",
+    "description": "Anytime Fitness (Fee)",
+    "quantity": 1,
+    "price": 25.0,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Health"
+  },
+  {
+    "date": "01/16/2025",
+    "description": "Nellos Pizza",
+    "quantity": 1,
+    "price": 64.82,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Food"
+  },
+  {
+    "date": "01/16/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 5.31,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Food"
+  },
+  {
+    "date": "01/17/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.39,
+    "taxed": true,
+    "source": "Discover",
+    "category": "Food"
+  },
+  {
+    "date": "01/18/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 5.4,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Food"
+  },
+  {
+    "date": "01/18/2025",
+    "description": "Fun City Trampoline",
+    "quantity": 1,
+    "price": 19.0,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Entertainment"
+  },
+  {
+    "date": "01/18/2025",
+    "description": "Jame's Ryan - Hot Wheel Gift",
+    "quantity": 1,
+    "price": 20.0,
+    "taxed": false,
+    "source": "Cash",
+    "category": "Product"
+  },
+  {
+    "date": "01/20/2025",
+    "description": "Boneless Chicken Thighs",
+    "quantity": 1,
+    "price": 21.91,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "01/20/2025",
+    "description": "Hot Italian Sausage",
+    "quantity": 2,
+    "price": 4.49,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "01/20/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.79,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "01/20/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 0.89,
+    "taxed": true,
+    "source": "Discover",
+    "category": "Food"
+  },
+  {
+    "date": "01/22/2025",
+    "description": "Lexus Loan",
+    "quantity": 1,
+    "price": 695.48,
+    "taxed": false,
+    "source": "Citizens",
+    "category": "Car"
+  },
+  {
+    "date": "01/22/2025",
+    "description": "Shells",
+    "quantity": 1,
+    "price": 60.01,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Gas"
+  },
+  {
+    "date": "01/22/2025",
+    "description": "Comcast",
+    "quantity": 1,
+    "price": 161.88,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Internet"
+  },
+  {
+    "date": "01/22/2025",
+    "description": "Attleboro Ice & Oil",
+    "quantity": 1,
+    "price": 564.28,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Utility"
+  },
+  {
+    "date": "01/25/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 4.39,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Food"
+  },
+  {
+    "date": "01/25/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.79,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "01/25/2025",
+    "description": "SB Shredded Cheese",
+    "quantity": 1,
+    "price": 2.29,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "01/26/2025",
+    "description": "Trader Joe's",
+    "quantity": 1,
+    "price": 28.42,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "01/26/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 1.8,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "01/26/2025",
+    "description": "Anytime Fitness",
+    "quantity": 1,
+    "price": 19.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Health"
+  },
+  {
+    "date": "01/27/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 5.19,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "01/29/2025",
+    "description": "Boost Mobile",
+    "quantity": 1,
+    "price": 26.66,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Utility"
+  },
+  {
+    "date": "01/29/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 30.0,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Gas"
+  },
+  {
+    "date": "01/29/2025",
+    "description": "Wendys",
+    "quantity": 1,
+    "price": 12.83,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Food"
+  },
+  {
+    "date": "01/29/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.79,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "01/29/2025",
+    "description": "Rent",
+    "quantity": 1,
+    "price": 500.0,
+    "taxed": false,
+    "source": "Cash",
+    "category": "Rent"
+  },
+  {
+    "date": "01/29/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.6,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "01/30/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.6,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "01/31/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.6,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "01/31/2025",
+    "description": "Top Heros (Play Store)",
+    "quantity": 1,
+    "price": 10.61,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Entertainment"
+  },
+  {
+    "date": "02/01/2025",
+    "description": "Top Heros (Play Store)",
+    "quantity": 1,
+    "price": 2.11,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Entertainment"
+  },
+  {
+    "date": "02/01/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.31,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "02/01/2025",
+    "description": "Nellos Pizza",
+    "quantity": 1,
+    "price": 65.34,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Food"
+  },
+  {
+    "date": "02/01/2025",
+    "description": "BJs Subscription",
+    "quantity": 1,
+    "price": 4.58,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Subscription"
+  },
+  {
+    "date": "02/03/2025",
+    "description": "6 CHS ITAL",
+    "quantity": 1,
+    "price": 2.29,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "02/03/2025",
+    "description": "Hot Italian Sausage",
+    "quantity": 2,
+    "price": 4.49,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "02/03/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.79,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "02/03/2025",
+    "description": "Spotify",
+    "quantity": 1,
+    "price": 19.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "02/04/2025",
+    "description": "Google (Storage)",
+    "quantity": 1,
+    "price": 10.61,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Technology"
+  },
+  {
+    "date": "02/04/2025",
+    "description": "YouTube (Jev)",
+    "quantity": 1,
+    "price": 4.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "02/04/2025",
+    "description": "Best Honey",
+    "quantity": 1,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "02/04/2025",
+    "description": "Ginger Roots",
+    "quantity": 1,
+    "price": 0.67,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "02/06/2025",
+    "description": "Rocket",
+    "quantity": 1,
+    "price": 10.63,
+    "taxed": false,
+    "source": "Citizens",
+    "category": "Technology"
+  },
+  {
+    "date": "02/06/2025",
+    "description": "ChatGpt",
+    "quantity": 1,
+    "price": 20.0,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Technology"
+  },
+  {
+    "date": "02/07/2025",
+    "description": "WF Water",
+    "quantity": 3,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "02/07/2025",
+    "description": "Jasmine Rice",
+    "quantity": 1,
+    "price": 23.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "02/07/2025",
+    "description": "Canola Oil",
+    "quantity": 1,
+    "price": 10.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "02/07/2025",
+    "description": "Nelnet Student Loans",
+    "quantity": 1,
+    "price": 57.0,
+    "taxed": false,
+    "source": "Citizens",
+    "category": "Loans"
+  },
+  {
+    "date": "02/08/2025",
+    "description": "Tostitos Chips",
+    "quantity": 1,
+    "price": 4.95,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "02/08/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.79,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "02/08/2025",
+    "description": "Steam Game",
+    "quantity": 1,
+    "price": 9.55,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Entertainment"
+  },
+  {
+    "date": "02/09/2025",
+    "description": "Anytime Fitness",
+    "quantity": 1,
+    "price": 19.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Health"
+  },
+  {
+    "date": "02/09/2025",
+    "description": "FreeTax USA",
+    "quantity": 1,
+    "price": 15.93,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Other"
+  },
+  {
+    "date": "02/11/2025",
+    "description": "Hulu",
+    "quantity": 1,
+    "price": 26.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "02/12/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 30.02,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Gas"
+  },
+  {
+    "date": "02/12/2025",
+    "description": "Lexus Service",
+    "quantity": 1,
+    "price": 1304.0,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Car"
+  },
+  {
+    "date": "02/14/2025",
+    "description": "Brazillian Bar and Grill",
+    "quantity": 1,
+    "price": 327.68,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Food"
+  },
+  {
+    "date": "02/14/2025",
+    "description": "Attleboro Ice & Oil",
+    "quantity": 1,
+    "price": 676.3,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Utility"
+  },
+  {
+    "date": "02/15/2025",
+    "description": "Tofu",
+    "quantity": 1,
+    "price": 3.79,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "02/16/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 50.0,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Gas"
+  },
+  {
+    "date": "02/16/2025",
+    "description": "Good Fortune Mkt",
+    "quantity": 1,
+    "price": 85.9,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "02/17/2025",
+    "description": "32GB SD Card",
+    "quantity": 1,
+    "price": 8.47,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Product"
+  },
+  {
+    "date": "02/20/2025",
+    "description": "Steam Game",
+    "quantity": 1,
+    "price": 31.86,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Entertainment"
+  },
+  {
+    "date": "02/21/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.79,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "02/21/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 52.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Gas"
+  },
+  {
+    "date": "02/22/2025",
+    "description": "Comcast",
+    "quantity": 1,
+    "price": 161.88,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Internet"
+  },
+  {
+    "date": "02/22/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 1.82,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "02/22/2025",
+    "description": "Hong Kong Treasures",
+    "quantity": 1,
+    "price": 25.05,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Food"
+  },
+  {
+    "date": "02/23/2025",
+    "description": "Anytime Fitness",
+    "quantity": 1,
+    "price": 19.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Health"
+  },
+  {
+    "date": "02/23/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 2.96,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "02/24/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.11,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "02/25/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "02/26/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.11,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "02/27/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.11,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "02/28/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.11,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "02/28/2025",
+    "description": "CVS (Prescription)",
+    "quantity": 1,
+    "price": 3.69,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Health"
+  },
+  {
+    "date": "02/28/2025",
+    "description": "Cheddar Cheese (xSharp)",
+    "quantity": 2,
+    "price": 2.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "02/28/2025",
+    "description": "Hot Italian Sausage",
+    "quantity": 2,
+    "price": 4.49,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "02/28/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "02/28/2025",
+    "description": "Boost Mobile",
+    "quantity": 1,
+    "price": 26.63,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Utility"
+  },
+  {
+    "date": "02/28/2025",
+    "description": "Rent",
+    "quantity": 1,
+    "price": 500.0,
+    "taxed": false,
+    "source": "Cash",
+    "category": "Rent"
+  },
+  {
+    "date": "03/01/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.15,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "03/02/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 25.0,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Gas"
+  },
+  {
+    "date": "03/02/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.15,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "03/03/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.31,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "03/03/2025",
+    "description": "Spotify",
+    "quantity": 1,
+    "price": 19.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "03/04/2025",
+    "description": "YouTube (Jev)",
+    "quantity": 1,
+    "price": 4.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "03/05/2025",
+    "description": "Google (Storage)",
+    "quantity": 1,
+    "price": 10.61,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Technology"
+  },
+  {
+    "date": "03/05/2025",
+    "description": "Rocket",
+    "quantity": 1,
+    "price": 10.63,
+    "taxed": false,
+    "source": "Citizens",
+    "category": "Technology"
+  },
+  {
+    "date": "03/07/2025",
+    "description": "Boneless Chicken Thighs",
+    "quantity": 1,
+    "price": 34.18,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "03/07/2025",
+    "description": "WF Water",
+    "quantity": 3,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "03/07/2025",
+    "description": "FRZ Produce",
+    "quantity": 1,
+    "price": 9.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "03/07/2025",
+    "description": "FRZ Veg",
+    "quantity": 1,
+    "price": 7.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "03/07/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.79,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "03/08/2025",
+    "description": "Excise Tax 2025",
+    "quantity": 1,
+    "price": 283.0,
+    "taxed": false,
+    "source": "Citizens",
+    "category": "Other"
+  },
+  {
+    "date": "03/08/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 2.96,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "03/08/2025",
+    "description": "Google Play",
+    "quantity": 1,
+    "price": 11.68,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Entertainment"
+  },
+  {
+    "date": "03/09/2025",
+    "description": "Anytime Fitness",
+    "quantity": 1,
+    "price": 19.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Health"
+  },
+  {
+    "date": "03/10/2025",
+    "description": "Nelnet Student Loans",
+    "quantity": 1,
+    "price": 356.58,
+    "taxed": false,
+    "source": "Citizens",
+    "category": "Loans"
+  },
+  {
+    "date": "03/10/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 9.28,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "03/11/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "03/11/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 50.01,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Gas"
+  },
+  {
+    "date": "03/13/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "03/14/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "03/15/2025",
+    "description": "Hong Kong Treasures",
+    "quantity": 1,
+    "price": 25.05,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "03/15/2025",
+    "description": "Tropical Smoothie",
+    "quantity": 1,
+    "price": 9.62,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "03/15/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "03/17/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 1.69,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "03/17/2025",
+    "description": "Attleboro Ice & Oil",
+    "quantity": 1,
+    "price": 426.57,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Utility"
+  },
+  {
+    "date": "03/22/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 52.02,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Gas"
+  },
+  {
+    "date": "03/22/2025",
+    "description": "Chipotle",
+    "quantity": 1,
+    "price": 24.57,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "03/22/2025",
+    "description": "Burger King",
+    "quantity": 1,
+    "price": 9.69,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "03/22/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "03/22/2025",
+    "description": "Comcast",
+    "quantity": 1,
+    "price": 177.82,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Internet"
+  },
+  {
+    "date": "03/23/2025",
+    "description": "Vibe Nutrition Rhode",
+    "quantity": 1,
+    "price": 3.24,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "03/23/2025",
+    "description": "Anytime Fitness",
+    "quantity": 1,
+    "price": 19.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Health"
+  },
+  {
+    "date": "03/24/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "03/24/2025",
+    "description": "Comcast",
+    "quantity": 1,
+    "price": 177.82,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Internet"
+  },
+  {
+    "date": "03/25/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 6.0,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "03/26/2025",
+    "description": "Cheddar Cheese (xSharp)",
+    "quantity": 1,
+    "price": 2.29,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "03/26/2025",
+    "description": "Hot Italian Sausage",
+    "quantity": 2,
+    "price": 4.49,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "03/26/2025",
+    "description": "Tofu",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "03/26/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.5,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "03/27/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "03/28/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "03/28/2025",
+    "description": "LAZ Parking",
+    "quantity": 1,
+    "price": 2.0,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Services"
+  },
+  {
+    "date": "03/28/2025",
+    "description": "Showcase Cinemas",
+    "quantity": 1,
+    "price": 3.63,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Entertainment"
+  },
+  {
+    "date": "03/29/2025",
+    "description": "Angel Studios",
+    "quantity": 1,
+    "price": 17.38,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Entertainment"
+  },
+  {
+    "date": "03/29/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 6.09,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "03/30/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 45.51,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Gas"
+  },
+  {
+    "date": "03/31/2025",
+    "description": "Rent",
+    "quantity": 1,
+    "price": 500.0,
+    "taxed": false,
+    "source": "Cash",
+    "category": "Rent"
+  },
+  {
+    "date": "03/31/2025",
+    "description": "Flik Mobile",
+    "quantity": 1,
+    "price": 10.0,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Services"
+  },
+  {
+    "date": "03/31/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 0.89,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "04/01/2025",
+    "description": "Hong Kong Treasures",
+    "quantity": 1,
+    "price": 25.05,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "04/02/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "04/02/2025",
+    "description": "Cheddar Cheese (xSharp)",
+    "quantity": 2,
+    "price": 2.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "04/03/2025",
+    "description": "Showcase Cinemas",
+    "quantity": 1,
+    "price": 28.0,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Entertainment"
+  },
+  {
+    "date": "04/03/2025",
+    "description": "Spotify",
+    "quantity": 1,
+    "price": 19.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "04/03/2025",
+    "description": "YouTube (Jev)",
+    "quantity": 1,
+    "price": 4.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "04/04/2025",
+    "description": "Google (Storage)",
+    "quantity": 1,
+    "price": 10.61,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Technology"
+  },
+  {
+    "date": "04/04/2025",
+    "description": "Showcase Cinemas",
+    "quantity": 1,
+    "price": 33.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Entertainment"
+  },
+  {
+    "date": "04/04/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 40.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Gas"
+  },
+  {
+    "date": "04/04/2025",
+    "description": "McDonalds",
+    "quantity": 1,
+    "price": 12.91,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "04/05/2025",
+    "description": "Undisclosed - Jack",
+    "quantity": 1,
+    "price": 2000.0,
+    "taxed": false,
+    "source": "Citizens",
+    "category": "Other"
+  },
+  {
+    "date": "04/05/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 2.96,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "04/05/2025",
+    "description": "Google (Storage)",
+    "quantity": 1,
+    "price": 2.96,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Technology"
+  },
+  {
+    "date": "04/06/2025",
+    "description": "Undisclosed - Ryan",
+    "quantity": 1,
+    "price": 1200.0,
+    "taxed": false,
+    "source": "Citizens",
+    "category": "Other"
+  },
+  {
+    "date": "04/06/2025",
+    "description": "Anytime Fitness",
+    "quantity": 1,
+    "price": 19.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Health"
+  },
+  {
+    "date": "04/09/2025",
+    "description": "ChatGpt",
+    "quantity": 1,
+    "price": 20.0,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Technology"
+  },
+  {
+    "date": "04/09/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "04/09/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "04/09/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "04/09/2025",
+    "description": "Taco Season Mix",
+    "quantity": 1,
+    "price": 7.29,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "04/09/2025",
+    "description": "Bertolli Alf",
+    "quantity": 1,
+    "price": 7.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "04/10/2025",
+    "description": "WF Water",
+    "quantity": 3,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "04/11/2025",
+    "description": "Puffs Kleenex 10PK",
+    "quantity": 1,
+    "price": 15.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Health"
+  },
+  {
+    "date": "04/11/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "04/12/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "04/12/2025",
+    "description": "Hulu",
+    "quantity": 1,
+    "price": 26.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "04/12/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "04/13/2025",
+    "description": "RIPUL",
+    "quantity": 1,
+    "price": 120.0,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Other"
+  },
+  {
+    "date": "04/13/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "04/13/2025",
+    "description": "LAZ Parking",
+    "quantity": 1,
+    "price": 2.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Services"
+  },
+  {
+    "date": "04/13/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 30.01,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Gas"
+  },
+  {
+    "date": "04/16/2025",
+    "description": "Hand Sanitizer (Bath & Body)",
+    "quantity": 1,
+    "price": 10.58,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Merchandise"
+  },
+  {
+    "date": "04/16/2025",
+    "description": "Target",
+    "quantity": 1,
+    "price": 37.13,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Merchandise"
+  },
+  {
+    "date": "04/16/2025",
+    "description": "Ulta",
+    "quantity": 1,
+    "price": 50.0,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Merchandise"
+  },
+  {
+    "date": "04/18/2025",
+    "description": "Crew Socks",
+    "quantity": 1,
+    "price": 12.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Product"
+  },
+  {
+    "date": "04/19/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 40.0,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Gas"
+  },
+  {
+    "date": "04/19/2025",
+    "description": "Hong Kong Treasures",
+    "quantity": 1,
+    "price": 25.05,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Food"
+  },
+  {
+    "date": "04/19/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "04/19/2025",
+    "description": "Rose Bud Florist",
+    "quantity": 1,
+    "price": 53.49,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Product"
+  },
+  {
+    "date": "04/19/2025",
+    "description": "Monster Mini Golf",
+    "quantity": 1,
+    "price": 44.0,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Entertainment"
+  },
+  {
+    "date": "04/19/2025",
+    "description": "Briggs Pizzeria",
+    "quantity": 1,
+    "price": 53.24,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Food"
+  },
+  {
+    "date": "04/19/2025",
+    "description": "Amc Theaters",
+    "quantity": 1,
+    "price": 80.76,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Entertainment"
+  },
+  {
+    "date": "04/19/2025",
+    "description": "Buldak Ramen",
+    "quantity": 1,
+    "price": 6.89,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Food"
+  },
+  {
+    "date": "04/19/2025",
+    "description": "PEEPS",
+    "quantity": 1,
+    "price": 2.69,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Food"
+  },
+  {
+    "date": "04/20/2025",
+    "description": "MetRX",
+    "quantity": 1,
+    "price": 8.97,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Food"
+  },
+  {
+    "date": "04/20/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 5.53,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "04/21/2025",
+    "description": "Anytime Fitness",
+    "quantity": 1,
+    "price": 19.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Health"
+  },
+  {
+    "date": "04/22/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 40.0,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Gas"
+  },
+  {
+    "date": "04/22/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.31,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "04/22/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 1.98,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "04/23/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 6.0,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "04/23/2025",
+    "description": "Tofu",
+    "quantity": 3,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "04/23/2025",
+    "description": "Boneless Chicken Thighs",
+    "quantity": 1,
+    "price": 27.44,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "04/23/2025",
+    "description": "MetRX",
+    "quantity": 1,
+    "price": 8.97,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Food"
+  },
+  {
+    "date": "04/23/2025",
+    "description": "Comcast",
+    "quantity": 1,
+    "price": 165.47,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Internet"
+  },
+  {
+    "date": "04/24/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 6.0,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "04/25/2025",
+    "description": "Lison Car-Phone Holder",
+    "quantity": 1,
+    "price": 28.96,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Product"
+  },
+  {
+    "date": "04/26/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 7.98,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "04/26/2025",
+    "description": "Five Below",
+    "quantity": 1,
+    "price": 5.31,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Merchandise"
+  },
+  {
+    "date": "04/29/2025",
+    "description": "Shells",
+    "quantity": 1,
+    "price": 50.02,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Gas"
+  },
+  {
+    "date": "04/28/2025",
+    "description": "Boost Mobile",
+    "quantity": 1,
+    "price": 26.63,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Utility"
+  },
+  {
+    "date": "04/29/2025",
+    "description": "Hong Kong Treasures",
+    "quantity": 1,
+    "price": 32.45,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "04/30/2025",
+    "description": "Steam Game",
+    "quantity": 1,
+    "price": 12.88,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Entertainment"
+  },
+  {
+    "date": "04/30/2025",
+    "description": "Google Play",
+    "quantity": 1,
+    "price": 5.3,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Merchandise"
+  },
+  {
+    "date": "04/30/2025",
+    "description": "Plushy - Sekai",
+    "quantity": 1,
+    "price": 30.92,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Merchandise"
+  },
+  {
+    "date": "04/30/2025",
+    "description": "Plushy - Sekai",
+    "quantity": 1,
+    "price": 39.75,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Merchandise"
+  },
+  {
+    "date": "04/30/2025",
+    "description": "Plushy - Sekai",
+    "quantity": 1,
+    "price": 41.33,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Merchandise"
+  },
+  {
+    "date": "04/30/2025",
+    "description": "Rent",
+    "quantity": 1,
+    "price": 500.0,
+    "taxed": false,
+    "source": "Cash",
+    "category": "Rent"
+  },
+  {
+    "date": "05/01/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "05/01/2025",
+    "description": "Hot Italian Sausage",
+    "quantity": 2,
+    "price": 2.49,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "05/02/2025",
+    "description": "Spotify",
+    "quantity": 1,
+    "price": 19.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "05/02/2025",
+    "description": "YouTube (Jev)",
+    "quantity": 1,
+    "price": 4.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "05/03/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 1.41,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "05/03/2025",
+    "description": "Spotify",
+    "quantity": 1,
+    "price": 19.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "05/04/2025",
+    "description": "YouTube (Jev)",
+    "quantity": 1,
+    "price": 4.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "05/04/2025",
+    "description": "Anytime Fitness",
+    "quantity": 1,
+    "price": 19.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Health"
+  },
+  {
+    "date": "05/04/2025",
+    "description": "Burger King",
+    "quantity": 1,
+    "price": 17.08,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Food"
+  },
+  {
+    "date": "05/05/2025",
+    "description": "Google (Storage)",
+    "quantity": 1,
+    "price": 10.61,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Technology"
+  },
+  {
+    "date": "05/05/2025",
+    "description": "Burger King",
+    "quantity": 1,
+    "price": 17.08,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "05/06/2025",
+    "description": "ChatGpt",
+    "quantity": 1,
+    "price": 20.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Technology"
+  },
+  {
+    "date": "05/06/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.11,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "05/07/2025",
+    "description": "Ole Wraps",
+    "quantity": 1,
+    "price": 4.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "05/07/2025",
+    "description": "Tofu",
+    "quantity": 3,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "05/07/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "05/07/2025",
+    "description": "GoFundMe",
+    "quantity": 1,
+    "price": 50.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Donation"
+  },
+  {
+    "date": "05/07/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "05/08/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "05/09/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "05/10/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 58.01,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Gas"
+  },
+  {
+    "date": "05/10/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "05/10/2025",
+    "description": "Cheddar Cheese (xSharp)",
+    "quantity": 2,
+    "price": 2.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "05/10/2025",
+    "description": "Pepto Bismo",
+    "quantity": 1,
+    "price": 1.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Product"
+  },
+  {
+    "date": "05/11/2025",
+    "description": "Playstore",
+    "quantity": 1,
+    "price": 5.3,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Entertainment"
+  },
+  {
+    "date": "05/11/2025",
+    "description": "Blue Man Group",
+    "quantity": 1,
+    "price": 351.4,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Entertainment"
+  },
+  {
+    "date": "05/11/2025",
+    "description": "Allainz Event Insurance",
+    "quantity": 1,
+    "price": 28.0,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Product"
+  },
+  {
+    "date": "05/11/2025",
+    "description": "Hulu",
+    "quantity": 1,
+    "price": 26.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "05/14/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 2.12,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "05/14/2025",
+    "description": "Bertolli Alf",
+    "quantity": 1,
+    "price": 7.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "05/14/2025",
+    "description": "Boneless Chicken Thighs",
+    "quantity": 2,
+    "price": 8.13,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "05/14/2025",
+    "description": "Boneless Chicken Thighs",
+    "quantity": 1,
+    "price": 8.57,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "05/14/2025",
+    "description": "Boneless Chicken Thighs",
+    "quantity": 1,
+    "price": 8.32,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "05/14/2025",
+    "description": "FRZ Veg",
+    "quantity": 1,
+    "price": 7.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "05/14/2025",
+    "description": "FRZ Chicken",
+    "quantity": 1,
+    "price": 14.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "05/14/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "05/16/2025",
+    "description": "WF Water",
+    "quantity": 3,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "05/17/2025",
+    "description": "Etsy - CandyCandy",
+    "quantity": 1,
+    "price": 67.71,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Product"
+  },
+  {
+    "date": "05/17/2025",
+    "description": "WF Water",
+    "quantity": 4,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "05/17/2025",
+    "description": "RI Beach Pass",
+    "quantity": 1,
+    "price": 63.6,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Other"
+  },
+  {
+    "date": "05/19/2025",
+    "description": "Steam Game",
+    "quantity": 1,
+    "price": 1.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Entertainment"
+  },
+  {
+    "date": "05/20/2025",
+    "description": "Anytime Fitness",
+    "quantity": 1,
+    "price": 19.99,
+    "taxed": true,
+    "source": "Fidelity",
+    "category": "Health"
+  },
+  {
+    "date": "05/20/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 0.99,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "05/21/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "05/21/2025",
+    "description": "Nelnet Student Loans",
+    "quantity": 1,
+    "price": 380.0,
+    "taxed": false,
+    "source": "Citizens",
+    "category": "Loans"
+  },
+  {
+    "date": "05/21/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "05/21/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "05/22/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 57.01,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Gas"
+  },
+  {
+    "date": "05/22/2025",
+    "description": "SAIL Library Fee",
+    "quantity": 1,
+    "price": 31.85,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Other"
+  },
+  {
+    "date": "05/24/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 6.0,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "05/24/2025",
+    "description": "Comcast",
+    "quantity": 1,
+    "price": 161.88,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Internet"
+  },
+  {
+    "date": "05/24/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 6.09,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "05/24/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 1.41,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "05/24/2025",
+    "description": "Five Below",
+    "quantity": 1,
+    "price": 5.75,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Merchandise"
+  },
+  {
+    "date": "05/26/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 0.99,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "05/27/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "05/27/2025",
+    "description": "Siracha Sauce",
+    "quantity": 1,
+    "price": 6.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "05/27/2025",
+    "description": "Cheddar Cheese (xSharp)",
+    "quantity": 2,
+    "price": 2.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "05/28/2025",
+    "description": "Undisclosed - Jack",
+    "quantity": 1,
+    "price": 1700.0,
+    "taxed": false,
+    "source": "Cash",
+    "category": "Other"
+  },
+  {
+    "date": "05/28/2025",
+    "description": "Steam Game",
+    "quantity": 1,
+    "price": 42.49,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Entertainment"
+  },
+  {
+    "date": "05/28/2025",
+    "description": "Boost Mobile",
+    "quantity": 1,
+    "price": 26.63,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Utility"
+  },
+  {
+    "date": "05/31/2025",
+    "description": "Titanic Event",
+    "quantity": 1,
+    "price": 202.66,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Entertainment"
+  },
+  {
+    "date": "05/31/2025",
+    "description": "Rent",
+    "quantity": 1,
+    "price": 500.0,
+    "taxed": false,
+    "source": "Cash",
+    "category": "Rent"
+  },
+  {
+    "date": "05/31/2025",
+    "description": "LAZ Parking",
+    "quantity": 1,
+    "price": 25.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Services"
+  },
+  {
+    "date": "05/31/2025",
+    "description": "LAZ Parking",
+    "quantity": 1,
+    "price": 16.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Services"
+  },
+  {
+    "date": "05/31/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 16.67,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "05/31/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 40.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Gas"
+  },
+  {
+    "date": "05/31/2025",
+    "description": "Starbucks",
+    "quantity": 1,
+    "price": 6.15,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "05/31/2025",
+    "description": "Starbucks",
+    "quantity": 1,
+    "price": 6.17,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "06/01/2025",
+    "description": "Plushy - Sekai",
+    "quantity": 1,
+    "price": 47.72,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Merchandise"
+  },
+  {
+    "date": "06/01/2025",
+    "description": "Plushy - Sekai",
+    "quantity": 1,
+    "price": 52.29,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Merchandise"
+  },
+  {
+    "date": "06/01/2025",
+    "description": "Anytime Fitness",
+    "quantity": 1,
+    "price": 19.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Health"
+  },
+  {
+    "date": "06/01/2025",
+    "description": "Plushy - Sekai",
+    "quantity": 1,
+    "price": 41.44,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Merchandise"
+  },
+  {
+    "date": "06/02/2025",
+    "description": "Airdroid",
+    "quantity": 1,
+    "price": 29.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Services"
+  },
+  {
+    "date": "06/02/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.6,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "06/03/2025",
+    "description": "Spotify",
+    "quantity": 1,
+    "price": 19.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "06/03/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 5.4,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "06/04/2025",
+    "description": "Playstore",
+    "quantity": 1,
+    "price": 5.3,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "06/04/2025",
+    "description": "YouTube (Jev)",
+    "quantity": 1,
+    "price": 4.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "06/05/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 5.65,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "06/05/2025",
+    "description": "Adblock",
+    "quantity": 1,
+    "price": 42.5,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Services"
+  },
+  {
+    "date": "06/05/2025",
+    "description": "Google (Storage)",
+    "quantity": 1,
+    "price": 10.61,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Technology"
+  },
+  {
+    "date": "06/05/2025",
+    "description": "Duolingo",
+    "quantity": 1,
+    "price": 101.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "06/05/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 9.07,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Entertainment"
+  },
+  {
+    "date": "06/06/2025",
+    "description": "Duolingo",
+    "quantity": 1,
+    "price": 25.0,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "06/06/2025",
+    "description": "ChatGpt",
+    "quantity": 1,
+    "price": 20.0,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Technology"
+  },
+  {
+    "date": "06/06/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "06/06/2025",
+    "description": "PSN Ivy Wash",
+    "quantity": 1,
+    "price": 14.99,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Product"
+  },
+  {
+    "date": "06/07/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "06/07/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 55.04,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Gas"
+  },
+  {
+    "date": "06/08/2025",
+    "description": "Hong Kong Treasures",
+    "quantity": 1,
+    "price": 32.45,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "06/09/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 0.95,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "06/09/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "06/09/2025",
+    "description": "Hot Italian Sausage",
+    "quantity": 2,
+    "price": 4.49,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "06/09/2025",
+    "description": "Zyrtec",
+    "quantity": 1,
+    "price": 5.97,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Product"
+  },
+  {
+    "date": "06/09/2025",
+    "description": "Aloe",
+    "quantity": 1,
+    "price": 4.28,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Product"
+  },
+  {
+    "date": "06/09/2025",
+    "description": "VCL Lotion",
+    "quantity": 1,
+    "price": 6.98,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Product"
+  },
+  {
+    "date": "06/10/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.6,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Product"
+  },
+  {
+    "date": "06/11/2025",
+    "description": "Hulu",
+    "quantity": 1,
+    "price": 26.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "06/12/2025",
+    "description": "Dunkin",
+    "quantity": 2,
+    "price": 3.6,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "06/12/2025",
+    "description": "Shells",
+    "quantity": 1,
+    "price": 21.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Gas"
+  },
+  {
+    "date": "06/13/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.6,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "06/14/2025",
+    "description": "Pizonis",
+    "quantity": 1,
+    "price": 72.86,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "06/15/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "06/15/2025",
+    "description": "Benadryl",
+    "quantity": 1,
+    "price": 13.48,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Product"
+  },
+  {
+    "date": "06/15/2025",
+    "description": "Jasmine Rice",
+    "quantity": 1,
+    "price": 23.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "06/15/2025",
+    "description": "Boneless Chicken Thighs",
+    "quantity": 1,
+    "price": 15.78,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "06/15/2025",
+    "description": "Boneless Chicken Thighs",
+    "quantity": 1,
+    "price": 15.16,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "06/15/2025",
+    "description": "FRZ Veg",
+    "quantity": 1,
+    "price": 7.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "06/15/2025",
+    "description": "Siracha Sauce",
+    "quantity": 1,
+    "price": 5.49,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "06/15/2025",
+    "description": "Buffalo Red Hot",
+    "quantity": 1,
+    "price": 10.49,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "06/15/2025",
+    "description": "Anytime Fitness",
+    "quantity": 1,
+    "price": 19.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Health"
+  },
+  {
+    "date": "06/15/2025",
+    "description": "Bertolli Alf",
+    "quantity": 1,
+    "price": 9.29,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "06/17/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.6,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "06/18/2025",
+    "description": "Cleats",
+    "quantity": 1,
+    "price": 69.05,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Product"
+  },
+  {
+    "date": "06/18/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 6.0,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "06/20/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "06/20/2025",
+    "description": "Cheddar Cheese (xSharp)",
+    "quantity": 2,
+    "price": 2.29,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "06/20/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "06/21/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 1.69,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "06/21/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 6.0,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "06/22/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 50.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Gas"
+  },
+  {
+    "date": "06/22/2025",
+    "description": "SQ Braised Food Truck",
+    "quantity": 1,
+    "price": 15.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "06/22/2025",
+    "description": "WF Water",
+    "quantity": 4,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "06/22/2025",
+    "description": "Boneless Chicken Thighs",
+    "quantity": 1,
+    "price": 9.46,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "06/22/2025",
+    "description": "Boneless Chicken Thighs",
+    "quantity": 1,
+    "price": 9.63,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "06/22/2025",
+    "description": "FRZ Veg",
+    "quantity": 1,
+    "price": 11.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "06/22/2025",
+    "description": "Scotts Bath",
+    "quantity": 1,
+    "price": 26.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Product"
+  },
+  {
+    "date": "06/23/2025",
+    "description": "Comcast",
+    "quantity": 1,
+    "price": 161.88,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Internet"
+  },
+  {
+    "date": "06/23/2025",
+    "description": "Undisclosed - Jack",
+    "quantity": 1,
+    "price": 1800.0,
+    "taxed": false,
+    "source": "Cash",
+    "category": "Other"
+  },
+  {
+    "date": "06/25/2025",
+    "description": "Flik Mobile",
+    "quantity": 1,
+    "price": 10.0,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Services"
+  },
+  {
+    "date": "06/27/2025",
+    "description": "Subway",
+    "quantity": 1,
+    "price": 15.6,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "06/27/2025",
+    "description": "Hot Italian Sausage",
+    "quantity": 2,
+    "price": 4.49,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "06/27/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "06/28/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 50.01,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Gas"
+  },
+  {
+    "date": "06/28/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 5.16,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "06/28/2025",
+    "description": "Old Port Marine Service",
+    "quantity": 1,
+    "price": 54.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Services"
+  },
+  {
+    "date": "06/28/2025",
+    "description": "Dusty Planet",
+    "quantity": 1,
+    "price": 44.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Entertainment"
+  },
+  {
+    "date": "06/28/2025",
+    "description": "Dave & Busters",
+    "quantity": 1,
+    "price": 20.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Entertainment"
+  },
+  {
+    "date": "06/28/2025",
+    "description": "Boost Mobile",
+    "quantity": 1,
+    "price": 26.63,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Utility"
+  },
+  {
+    "date": "06/29/2025",
+    "description": "Anytime Fitness",
+    "quantity": 1,
+    "price": 19.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Health"
+  },
+  {
+    "date": "06/30/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 7.7,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "06/30/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 10.16,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "06/30/2025",
+    "description": "RI DMV",
+    "quantity": 1,
+    "price": 30.0,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Services"
+  },
+  {
+    "date": "06/30/2025",
+    "description": "Rent",
+    "quantity": 1,
+    "price": 500.0,
+    "taxed": false,
+    "source": "Cash",
+    "category": "Rent"
+  },
+  {
+    "date": "07/01/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "07/02/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 4.99,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "07/03/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 4.99,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "07/03/2025",
+    "description": "Wendys",
+    "quantity": 1,
+    "price": 19.44,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "07/03/2025",
+    "description": "Bug Spray (Repel)",
+    "quantity": 1,
+    "price": 6.96,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Product"
+  },
+  {
+    "date": "07/03/2025",
+    "description": "Spotify",
+    "quantity": 1,
+    "price": 19.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "07/04/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.11,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "07/04/2025",
+    "description": "Tofu",
+    "quantity": 1,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "07/04/2025",
+    "description": "Watermelon Large Bowl",
+    "quantity": 1,
+    "price": 16.28,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Grocery"
+  },
+  {
+    "date": "07/04/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 50.01,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Gas"
+  },
+  {
+    "date": "07/04/2025",
+    "description": "Wally's Weiners",
+    "quantity": 1,
+    "price": 51.71,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "07/04/2025",
+    "description": "Steam Game",
+    "quantity": 1,
+    "price": 2.11,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Entertainment"
+  },
+  {
+    "date": "07/04/2025",
+    "description": "Steam Game",
+    "quantity": 1,
+    "price": 50.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Entertainment"
+  },
+  {
+    "date": "07/04/2025",
+    "description": "YouTube (Jev)",
+    "quantity": 1,
+    "price": 4.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "07/05/2025",
+    "description": "Google (Storage)",
+    "quantity": 1,
+    "price": 10.61,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Technology"
+  },
+  {
+    "date": "07/06/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 5.03,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "07/06/2025",
+    "description": "Plushy - Sekai",
+    "quantity": 1,
+    "price": 30.08,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Merchandise"
+  },
+  {
+    "date": "07/06/2025",
+    "description": "ChatGpt",
+    "quantity": 1,
+    "price": 20.0,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Technology"
+  },
+  {
+    "date": "07/08/2025",
+    "description": "Pencil Eraser (400 count)",
+    "quantity": 1,
+    "price": 14.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Product"
+  },
+  {
+    "date": "07/08/2025",
+    "description": "AFMAT Heavy Duty Electric Sharpener",
+    "quantity": 1,
+    "price": 30.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Product"
+  },
+  {
+    "date": "07/08/2025",
+    "description": "Lead Refills (840 Piece)",
+    "quantity": 1,
+    "price": 11.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Product"
+  },
+  {
+    "date": "07/08/2025",
+    "description": "Command Strips",
+    "quantity": 1,
+    "price": 11.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Product"
+  },
+  {
+    "date": "07/08/2025",
+    "description": "Mesh Zipper Pouch",
+    "quantity": 1,
+    "price": 21.99,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Product"
+  },
+  {
+    "date": "07/10/2025",
+    "description": "Plushy - Sekai",
+    "quantity": 1,
+    "price": 59.55,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Merchandise"
+  },
+  {
+    "date": "07/11/2025",
+    "description": "Subway",
+    "quantity": 1,
+    "price": 21.17,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Food"
+  },
+  {
+    "date": "07/11/2025",
+    "description": "Hulu",
+    "quantity": 1,
+    "price": 26.99,
+    "taxed": false,
+    "source": "Fidelity",
+    "category": "Entertainment"
+  },
+  {
+    "date": "07/12/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 40.02,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Gas"
+  },
+  {
+    "date": "07/12/2025",
+    "description": "Plushy - Sekai",
+    "quantity": 1,
+    "price": 32.13,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Merchandise"
+  },
+  {
+    "date": "07/13/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 4.79,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "07/13/2025",
+    "description": "Anytime Fitness",
+    "quantity": 1,
+    "price": 19.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Health"
+  },
+  {
+    "date": "07/13/2025",
+    "description": "Rosemary",
+    "quantity": 2,
+    "price": 1.39,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "07/13/2025",
+    "description": "SP Discstore",
+    "quantity": 1,
+    "price": 17.49,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Product"
+  },
+  {
+    "date": "07/13/2025",
+    "description": "WF Water",
+    "quantity": 4,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "07/13/2025",
+    "description": "Puffs Kleenex 10PK",
+    "quantity": 1,
+    "price": 15.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Health"
+  },
+  {
+    "date": "07/13/2025",
+    "description": "Siracha Sauce",
+    "quantity": 1,
+    "price": 5.49,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "07/13/2025",
+    "description": "Sharpie Packs",
+    "quantity": 2,
+    "price": 9.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Product"
+  },
+  {
+    "date": "07/14/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 4.99,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "07/14/2025",
+    "description": "Bliss Dairy",
+    "quantity": 1,
+    "price": 5.62,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "07/15/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 5.03,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "07/15/2025",
+    "description": "Singapore Restaurant",
+    "quantity": 1,
+    "price": 59.92,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Food"
+  },
+  {
+    "date": "07/16/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "07/17/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 9.62,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "07/18/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 3.38,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "07/18/2025",
+    "description": "Burger King",
+    "quantity": 1,
+    "price": 24.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "07/18/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 40.0,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Gas"
+  },
+  {
+    "date": "07/19/2025",
+    "description": "Dumpling House",
+    "quantity": 1,
+    "price": 89.08,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Food"
+  },
+  {
+    "date": "07/19/2025",
+    "description": "LAZ Parking",
+    "quantity": 1,
+    "price": 3.05,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Services"
+  },
+  {
+    "date": "07/20/2025",
+    "description": "Dunkin",
+    "quantity": 1,
+    "price": 4.51,
+    "taxed": true,
+    "source": "Chase",
+    "category": "Food"
+  },
+  {
+    "date": "07/20/2025",
+    "description": "Undisclosed - Jack",
+    "quantity": 1,
+    "price": 1240.0,
+    "taxed": false,
+    "source": "Cash",
+    "category": "Other"
+  },
+  {
+    "date": "07/20/2025",
+    "description": "Playstore",
+    "quantity": 1,
+    "price": 5.0,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Entertainment"
+  },
+  {
+    "date": "07/22/2025",
+    "description": "Undisclosed - Jack",
+    "quantity": 1,
+    "price": 700.0,
+    "taxed": false,
+    "source": "Cash",
+    "category": "Other"
+  },
+  {
+    "date": "07/22/2025",
+    "description": "Attleboro Ice & Oil",
+    "quantity": 1,
+    "price": 433.77,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Utility"
+  },
+  {
+    "date": "07/22/2025",
+    "description": "Comcast",
+    "quantity": 1,
+    "price": 161.88,
+    "taxed": false,
+    "source": "Chase",
+    "category": "Internet"
+  },
+  {
+    "date": "07/23/2025",
+    "description": "Cumberland Farms",
+    "quantity": 1,
+    "price": 50.0,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Gas"
+  },
+  {
+    "date": "07/23/2025",
+    "description": "Cheddar Cheese (xSharp)",
+    "quantity": 1,
+    "price": 7.79,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "07/23/2025",
+    "description": "Hot Italian Sausage",
+    "quantity": 2,
+    "price": 4.49,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "07/23/2025",
+    "description": "Tofu",
+    "quantity": 2,
+    "price": 3.99,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Grocery"
+  },
+  {
+    "date": "07/23/2025",
+    "description": "Frito Twists",
+    "quantity": 1,
+    "price": 5.89,
+    "taxed": false,
+    "source": "Discover",
+    "category": "Food"
+  }
+]

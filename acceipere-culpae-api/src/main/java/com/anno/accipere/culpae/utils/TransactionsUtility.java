@@ -2,10 +2,16 @@ package com.anno.accipere.culpae.utils;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.format.DateTimeFormatter;
+import java.util.Objects;
+import java.util.function.BiConsumer;
+import java.util.function.Function;
 
-import com.anno.accipere.culpae.expenses.constants.TAX_UNITS;
+import org.apache.commons.lang3.StringUtils;
+
+import com.anno.accipere.culpae.constants.TAX_UNITS;
 import com.anno.accipere.culpae.model.transaction.Transaction;
-import com.anno.accipere.culpae.pojo.transaction.TransactionRequestObject;
+import com.anno.accipere.culpae.pojo.TransactionRequestObject;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 /**
@@ -13,7 +19,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
  */
 public class TransactionsUtility {
 
-	private static BigDecimal MA_TAX_PERCENTAGE = BigDecimal.valueOf(6.25);
+	private static final BigDecimal MA_TAX_PERCENTAGE = BigDecimal.valueOf(6.25);
+	public static final String TRANSACTION_REQUEST_DATE_FORMAT = "MM/dd/yyyy";
+
+	public static DateTimeFormatter getTransactionDateFormatter() {
+		return DateTimeFormatter.ofPattern(TRANSACTION_REQUEST_DATE_FORMAT);
+	}
 
 	/**
 	 * Unit Price * Quantity
@@ -40,10 +51,10 @@ public class TransactionsUtility {
 		ObjectMapper mapper = new ObjectMapper();
 		Transaction t = mapper.convertValue(object, Transaction.class);
 		t.setAmount(calculateTotalAmount(object.getQuantity(), object.getItemPrice()));
-		if (t.getIsTaxed() == null) {
+		if (Objects.isNull(t.getIsTaxed())) {
 			t.setIsTaxed(Boolean.FALSE);
 		}
-		if (t.getIsTaxed().equals(Boolean.FALSE)) {
+		if (!t.getIsTaxed().booleanValue()) {
 			t.setTaxAmount(BigDecimal.ZERO);
 		} else {
 			BigDecimal currentAmount = t.getAmount();
@@ -55,49 +66,62 @@ public class TransactionsUtility {
 		return t;
 	}
 
-	public static boolean prehandleUpdateTransaction(Transaction existingTransaction, Transaction newTransactionData) {
+	public static boolean prehandleUpdateTransaction(Transaction existingTransaction,
+			Transaction newTransactionData) {
 		boolean updated = false;
-		if (!newTransactionData.getDate().equals(existingTransaction.getDate())) {
-			existingTransaction.setDate(newTransactionData.getDate());
-			updated = true;
-		}
-		if (!newTransactionData.getDescription().equals(existingTransaction.getDescription())) {
-			existingTransaction.setDescription(newTransactionData.getDescription());
-			updated = true;
-		}
-		if (!newTransactionData.getItemPrice().equals(existingTransaction.getItemPrice())) {
-			existingTransaction.setItemPrice(newTransactionData.getItemPrice());
-			updated = true;
-		}
-		if (!newTransactionData.getQuantity().equals(existingTransaction.getQuantity())) {
-			existingTransaction.setQuantity(newTransactionData.getQuantity());
-			updated = true;
-		}
-		if (!newTransactionData.getCategory().equals(existingTransaction.getCategory())) {
-			existingTransaction.setCategory(newTransactionData.getCategory());
-			updated = true;
-		}
-		if (!newTransactionData.getIsTaxed().equals(existingTransaction.getIsTaxed())) {
-			existingTransaction.setIsTaxed(newTransactionData.getIsTaxed());
-			updated = true;
-		}
-		if (!newTransactionData.getSource().equals(existingTransaction.getSource())) {
-			existingTransaction.setSource(newTransactionData.getSource());
-			updated = true;
-		}
-		if (!newTransactionData.getTaxAmount().equals(existingTransaction.getTaxAmount())) {
-			existingTransaction.setTaxAmount(newTransactionData.getTaxAmount());
-			updated = true;
-		}
-		if (!newTransactionData.getAmount().equals(existingTransaction.getAmount())) {
-			existingTransaction.setAmount(newTransactionData.getAmount());
-			updated = true;
-		}
-		if (!newTransactionData.getTaxUnit().equals(existingTransaction.getTaxUnit())) {
-			existingTransaction.setTaxUnit(newTransactionData.getTaxUnit());
-			updated = true;
-		}
+
+		// Date (assuming String)
+		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getDate, Transaction::setDate);
+
+		// Description
+		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getDescription,
+				Transaction::setDescription);
+
+		// ItemPrice (non-string — use equals)
+		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getItemPrice,
+				Transaction::setItemPrice);
+
+		// Quantity
+		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getQuantity,
+				Transaction::setQuantity);
+
+		// Category
+		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getCategory,
+				Transaction::setCategory);
+		// IsTaxed (boolean or wrapper — use equals)
+		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getIsTaxed,
+				Transaction::setIsTaxed);
+
+		// Source
+		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getSource,
+				Transaction::setSource);
+
+		// TaxAmount (numeric)
+		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getTaxAmount,
+				Transaction::setTaxAmount);
+
+		// Amount (numeric)
+		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getAmount,
+				Transaction::setAmount);
+
+		// TaxUnit (string)
+		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getTaxUnit,
+				Transaction::setTaxUnit);
+
 		return updated;
+	}
+
+	private static <T> boolean updateIfChanged(Transaction newData, Transaction existing,
+			Function<Transaction, T> getter, BiConsumer<Transaction, T> setter) {
+		T newValue = getter.apply(newData);
+		T oldValue = getter.apply(existing);
+
+		if (!Objects.isNull(newValue) && !Objects.isNull(oldValue)
+				&& !StringUtils.equalsIgnoreCase(newValue.toString(), oldValue.toString())) {
+			setter.accept(existing, newValue);
+			return true;
+		}
+		return false;
 	}
 
 }
