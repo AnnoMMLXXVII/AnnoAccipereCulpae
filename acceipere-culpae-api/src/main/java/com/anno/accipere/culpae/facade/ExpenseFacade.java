@@ -3,6 +3,7 @@ package com.anno.accipere.culpae.facade;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -15,6 +16,7 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.anno.accipere.culpae.model.breakdown.Breakdown;
 import com.anno.accipere.culpae.model.breakdown.BreakdownAudit;
 import com.anno.accipere.culpae.model.transaction.Transaction;
 import com.anno.accipere.culpae.pojo.TransactionRequestObject;
@@ -74,12 +76,13 @@ public class ExpenseFacade {
 
 	public synchronized void handleBreakdownInserts(Transaction t) {
 		if (!Objects.isNull(t)) {
-			List<BreakdownAudit> audit = BreakdownsUtility.buildBreakdownObjects(t);
-			facade.setBreakdownObjects(audit);
-			for (BreakdownAudit e : audit) {
-				facade.insertBreakdown(BreakdownsUtility.auditToBreakdown(e));
+			final List<BreakdownAudit> audits = BreakdownsUtility.buildBreakdownObjects(t);
+			facade.setBreakdownObjects(audits);
+			final List<Breakdown> breakdowns = audits.parallelStream().map(BreakdownsUtility::auditToBreakdown)
+					.toList();
+			for (Breakdown e : breakdowns) {
+				facade.insertBreakdown(e);
 			}
-
 		}
 	}
 
@@ -87,11 +90,17 @@ public class ExpenseFacade {
 		Objects.requireNonNull(object, "Expense object is null!");
 		List<TransactionRequestObject> list = Arrays.asList(object);
 		List<Transaction> inserted = new ArrayList<>(list.size());
-		for (TransactionRequestObject t : list) {
-			Transaction temp = insertTransaction(t);
-			inserted.add(temp);
+		List<BreakdownAudit> audits = Collections.synchronizedList(new ArrayList<>((list.size() * 4)));
+		for (TransactionRequestObject o : list) {
+			Transaction t = TransactionsUtility.mapObjectToDTO(o);
+			audits.addAll(BreakdownsUtility.buildBreakdownObjects(t));
+			inserted.add(t);
 		}
-		if (!inserted.isEmpty()) {
+		facade.setBreakdownObjects(audits);
+		boolean isInserted = facade
+				.insertBreakdowns(audits.parallelStream().map(BreakdownsUtility::auditToBreakdown).toList());
+		if (isInserted && !inserted.isEmpty()) {
+			repository.saveAll(inserted);
 			return Optional.ofNullable(inserted);
 		}
 		return Optional.ofNullable(new ArrayList<>());

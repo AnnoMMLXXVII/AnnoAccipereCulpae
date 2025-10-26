@@ -64,14 +64,19 @@ public class BreakdownFacade {
 		}
 	}
 
-	public void insertAudit() {
+	public boolean insertAudit() {
 		if (!interimBreakdown.isEmpty()) {
 			auditRepository.saveAll(interimBreakdown);
 			interimBreakdown.clear();
+			return true;
 		}
+		return false;
 	}
 
-	public synchronized void insertBreakdown(Breakdown breakdown) {
+	public boolean insertBreakdown(Breakdown breakdown) {
+		if (Objects.isNull(breakdown)) {
+			throw new NullPointerException("Could not save breakdown: Null Pointer Exception!");
+		}
 		getAllWithExecutorService();
 		if (list.isPresent()) {
 			Breakdown t = breakdown;
@@ -84,7 +89,37 @@ public class BreakdownFacade {
 			}
 			repository.save(t);
 			insertAudit();
+			return true;
 		}
+		return false;
+	}
+
+	public boolean insertBreakdowns(final List<Breakdown> breakdowns) {
+		if (Objects.isNull(breakdowns) || breakdowns.isEmpty()) {
+			throw new NullPointerException("Could not save breakdowns: NPE");
+		}
+		getAllWithExecutorService();
+		if (list.isPresent()) {
+			List<Breakdown> insert = Collections.synchronizedList(new ArrayList<>(breakdowns.size()));
+			for (Breakdown k : breakdowns) {
+				Optional<Breakdown> opt = list.get().parallelStream()
+						.filter(e -> BreakdownsUtility.breakdownsAreEqual(e, k)).findFirst();
+				if (opt.isPresent()) {
+					Breakdown b = opt.get();
+					BreakdownsUtility.updateBreakdownWhereByBreakdownType(b, k);
+					insert.add(b);
+				} else {
+					insert.add(k);
+				}
+			}
+			if (!insert.isEmpty()) {
+				repository.saveAll(insert);
+				insertAudit();
+				return true;
+			}
+		}
+		return false;
+
 	}
 
 	private void getAllWithExecutorService() {

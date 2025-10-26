@@ -66,7 +66,7 @@ public class TransactionsUtility {
 		return t;
 	}
 
-	public synchronized static boolean prehandleUpdateTransaction(Transaction existingTransaction,
+	public static boolean prehandleUpdateTransaction(Transaction existingTransaction,
 			Transaction newTransactionData) {
 		boolean updated = false;
 

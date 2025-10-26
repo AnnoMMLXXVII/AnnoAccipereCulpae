@@ -27,7 +27,7 @@ public class BreakdownsUtility {
 	 * @param transaction
 	 * @return
 	 */
-	public synchronized static List<BreakdownAudit> buildBreakdownObjects(Transaction transaction) {
+	public static List<BreakdownAudit> buildBreakdownObjects(Transaction transaction) {
 		List<BreakdownAudit> breakdowns = Collections.synchronizedList(new ArrayList<>());
 		Arrays.asList(BREAKDOWN_TYPES.values()).forEach(e -> {
 			breakdowns.add(transactionToAudit(transaction, e));
@@ -35,7 +35,7 @@ public class BreakdownsUtility {
 		return breakdowns;
 	}
 
-	public synchronized static Breakdown auditToBreakdown(BreakdownAudit audit) {
+	public static Breakdown auditToBreakdown(BreakdownAudit audit) {
 		Breakdown breakdown = new Breakdown();
 		breakdown.setKey(audit.getKey());
 		breakdown.setOccurrence(audit.getOccurrence());
