@@ -1,9 +1,10 @@
-package com.anno.accipere.culpae.pojo.transaction;
+package com.anno.accipere.culpae.pojo;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
+import com.anno.accipere.culpae.utils.TransactionsUtility;
 import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonSetter;
 
@@ -21,7 +22,7 @@ import lombok.Setter;
 @Setter
 @Getter
 public class TransactionRequestObject {
-
+	
 	@JsonAlias("date")
 	private String date;
 	@JsonAlias("description")
@@ -39,7 +40,7 @@ public class TransactionRequestObject {
 	@JsonSetter("date")
 	public void setDate(String date) {
 		if (date == null || date.trim().isEmpty()) {
-			this.date = LocalDate.now().format(DateTimeFormatter.ofPattern("MM/dd/yyyy"));
+			this.date = LocalDate.now().format(DateTimeFormatter.ofPattern(TransactionsUtility.TRANSACTION_REQUEST_DATE_FORMAT));
 		} else {
 			this.date = date;
 		}

@@ -1,4 +1,4 @@
-package com.anno.accipere.culpae.expenses.datasource;
+package com.anno.accipere.culpae.datasource;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.jdbc.DataSourceBuilder;

@@ -1,4 +1,4 @@
-package com.anno.accipere.culpae.expenses.constants;
+package com.anno.accipere.culpae.constants;
 
 public enum BREAKDOWN_TYPES {
 	CATEGORY, DESCRIPTION, MONTHLY, SOURCE

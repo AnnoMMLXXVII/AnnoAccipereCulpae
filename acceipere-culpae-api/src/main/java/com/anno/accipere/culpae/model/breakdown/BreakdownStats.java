@@ -1,10 +1,12 @@
-package com.anno.accipere.culpae.expenses.model.breakdown;
+package com.anno.accipere.culpae.model.breakdown;
 
 import java.math.BigDecimal;
 
-import com.anno.accipere.culpae.expenses.constants.BREAKDOWN_TYPES;
+import com.anno.accipere.culpae.constants.BREAKDOWN_TYPES;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
@@ -15,11 +17,12 @@ import lombok.Setter;
 @Setter
 @Getter
 @NoArgsConstructor
-@Entity(name = "breakdown_stats")
+@Entity(name = "BREAKDOWN_STATS")
 @Inheritance(strategy = InheritanceType.JOINED) // Or SINGLE_TABLE or TABLE_PER_CLASS
 public class BreakdownStats implements Stats<Breakdown> {
 
 	@Id
+	@GeneratedValue(strategy = GenerationType.UUID)
 	private String type;
 	private Integer totalOccurence = BigDecimal.ZERO.intValue();
 	private BigDecimal totalAmount = BigDecimal.ZERO;
