@@ -74,7 +74,6 @@ public class BreakdownFacade {
 	public synchronized void insertBreakdown(Breakdown breakdown) {
 		getAllWithExecutorService();
 		if (list.isPresent()) {
-//			interimBreakdown.forEach(z -> {
 			Breakdown t = breakdown;
 			Optional<Breakdown> optType = list.get().parallelStream()
 					.filter(e -> BreakdownsUtility.breakdownsAreEqual(e, breakdown)).findFirst();
@@ -84,38 +83,8 @@ public class BreakdownFacade {
 				t = e;
 			}
 			repository.save(t);
-//			});
 			insertAudit();
 		}
-//		final List<BreakdownAudit> tempAudit = new ArrayList<>(interimBreakdown);
-//		for (int i = 0; i < tempAudit.size(); i++) {
-//			BreakdownAudit b = tempAudit.get(i);
-//			BreakdownsUtility.incrementOccurrence(b, breakdown);
-//			BreakdownsUtility.incrementTotal(b, breakdown);
-//			BreakdownsUtility.recalculateAverage(b);
-//			interimBreakdown.set(i, b);
-//		}
-//		logger.info("{}", interimBreakdown.toString());
-//		
-//		Optional<List<BreakdownAudit>> audit = getAllBreakdownAudit();
-//		if (filtered.isPresent()) {
-
-//			Optional<Breakdown> opt = filtered.get().parallelStream()
-//					.filter(e -> StringUtils.equalsIgnoreCase(breakdown.getKey(), e.getKey())).findFirst();
-//			if (opt.isPresent()) {
-//				Breakdown unique = opt.get();
-//				BreakdownsUtility.incrementOccurrence(unique, breakdown);
-//				BreakdownsUtility.incrementTotal(unique, breakdown);
-//				BreakdownsUtility.recalculateAverage(unique, breakdown);
-//				repository.save(unique);
-//			}
-//		} else {
-//			Breakdown unique = new Breakdown();
-//			BreakdownsUtility.incrementOccurrence(unique, breakdown);
-//			BreakdownsUtility.incrementTotal(unique, breakdown);
-//			BreakdownsUtility.recalculateAverage(unique, breakdown);
-
-//		}
 	}
 
 	private void getAllWithExecutorService() {
@@ -146,10 +115,10 @@ public class BreakdownFacade {
 
 	private void getAllAuditWithExecutorService() {
 		try (ExecutorService executorService = Executors.newFixedThreadPool(2)) {
-			Instant start = Instant.now();
+			long start = System.nanoTime();
 			Future<List<BreakdownAudit>> future = executorService.submit(() -> auditRepository.findAll());
 			auditList = Optional.of(future.get());
-			Instant end = Instant.now();
+			long end = System.nanoTime();
 			executorService.shutdown();
 			try {
 				// Wait for tasks to complete
@@ -162,7 +131,7 @@ public class BreakdownFacade {
 				executorService.shutdownNow(); // Force shutdown on interruption
 			}
 
-			double time = (end.getNano() - start.getNano()) / (1_000_000);
+			double time = (end - start) / (1_000_000);
 			logger.info(String.format("Time : %5.6f\n", time));
 		} catch (Exception ex) {
 			logger.error(ex.getMessage());
