@@ -2,7 +2,6 @@ package com.anno.accipere.culpae.controller;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,6 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.anno.accipere.culpae.facade.ExpenseFacade;
 import com.anno.accipere.culpae.model.Transaction;
 import com.anno.accipere.culpae.pojo.TransactionRequestObject;
+import com.anno.accipere.culpae.response.ResponseHandler;
 
 @EnableJpaRepositories
 @RestController
@@ -34,30 +34,30 @@ public class ExpenseController {
 	@GetMapping(value = "/", produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<List<Transaction>> getAllExpenses() {
 		Optional<List<Transaction>> expenses = facade.getAllTransactions();
-		if (expenses.isPresent()) {
-			HttpStatus statusCode = expenses.get().isEmpty() ? HttpStatus.NO_CONTENT : HttpStatus.OK;
-			return new ResponseEntity<>(expenses.get(), statusCode);
-		}
-		return new ResponseEntity<>(new ArrayList<>(), HttpStatus.BAD_REQUEST);
+		return ResponseHandler.ofListResponse(expenses);
 	}
 
 	@GetMapping(value = "/{transactionId}", produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<Transaction> getExpense(
 			@PathVariable(required = true, value = "transactionId") Long transactionId) {
 		Optional<Transaction> transaction = facade.getTransactionById(transactionId);
-		if (transaction.isPresent()) {
-			return new ResponseEntity<>(transaction.get(), HttpStatus.OK);
-		}
-		return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
+		return ResponseHandler.ofEntityResponse(transaction);
 	}
 
 	@PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<Transaction> insertExpense(@RequestBody(required = true) TransactionRequestObject expense) {
-		Optional<Transaction> transaction = facade.insertTransaction(expense);
-		if (transaction.isPresent()) {
-			return new ResponseEntity<>(transaction.get(), HttpStatus.CREATED);
-		}
-		return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
+	public ResponseEntity<List<Transaction>> insertExpense(@RequestBody(required = true) TransactionRequestObject expense) {
+		Optional<List<Transaction>> opt = facade.insertTransaction(expense);
+		ResponseHandler<Transaction> handler = optional -> {
+			if (optional.isPresent()) {
+				if (optional.get().isEmpty()) {
+					return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+				} else {
+					return ResponseEntity.status(HttpStatus.CREATED).body(optional.get());
+				}
+			}
+			return ResponseEntity.badRequest().body(new ArrayList<>());
+		};
+		return handler.ofList(opt);
 	}
 
 	@PutMapping(value = "/{transactionId}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
@@ -65,19 +65,23 @@ public class ExpenseController {
 			@PathVariable(required = true, value = "transactionId") Long transactionId,
 			@RequestBody(required = true) TransactionRequestObject expense) {
 		Optional<Transaction> transaction = facade.updateTransaction(transactionId, expense);
-		if (transaction.isPresent()) {
-			return new ResponseEntity<>(transaction.get(), HttpStatus.CREATED);
-		}
-		return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
+		return ResponseHandler.ofEntityResponse(transaction);
 	}
 
 	@PatchMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<List<Transaction>> insertExpense(
 			@RequestBody(required = true) TransactionRequestObject[] expense) {
 		Optional<List<Transaction>> opt = facade.insertTransaction(expense);
-		if (opt.isPresent() && !Objects.isNull(opt.get()) && !opt.get().isEmpty()) {
-			return new ResponseEntity<>(opt.get(), HttpStatus.CREATED);
-		}
-		return new ResponseEntity<>(opt.get(), HttpStatus.BAD_REQUEST);
+		ResponseHandler<Transaction> handler = optional -> {
+			if (optional.isPresent()) {
+				if (optional.get().isEmpty()) {
+					return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+				} else {
+					return ResponseEntity.status(HttpStatus.CREATED).body(optional.get());
+				}
+			}
+			return ResponseEntity.badRequest().body(new ArrayList<>());
+		};
+		return handler.ofList(opt);
 	}
 }

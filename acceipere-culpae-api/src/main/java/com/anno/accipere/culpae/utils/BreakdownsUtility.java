@@ -19,7 +19,7 @@ import com.anno.accipere.culpae.model.Transaction;
 
 public class BreakdownsUtility {
 
-	static final Logger logger = LogManager.getLogger(BreakdownsUtility.class);
+	private static final Logger logger = LogManager.getLogger(BreakdownsUtility.class);
 
 	/**
 	 * Each Transaction will create 4 audit rows
