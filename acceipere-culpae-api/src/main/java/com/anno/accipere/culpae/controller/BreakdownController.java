@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -34,6 +35,13 @@ public class BreakdownController {
 	@GetMapping(value = "/audits/", produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<List<BreakdownAudit>> getAllAuditBreakdowns() {
 		Optional<List<BreakdownAudit>> opt = facade.getAllBreakdownAudit();
+		return ResponseHandler.ofListResponse(opt);
+	}
+
+	@GetMapping(value = "/audits/transactions/{transactionId}", produces = MediaType.APPLICATION_JSON_VALUE)
+	public ResponseEntity<List<BreakdownAudit>> getAuditBreakdownsByTrasnactionBy(
+			@PathVariable(value = "transactionId", required = true) Long transactionId) {
+		Optional<List<BreakdownAudit>> opt = facade.getBreakdownAuditByTransactionId(transactionId);
 		return ResponseHandler.ofListResponse(opt);
 	}
 

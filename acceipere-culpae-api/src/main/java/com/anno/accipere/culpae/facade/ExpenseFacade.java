@@ -58,17 +58,22 @@ public class ExpenseFacade {
 			if (Objects.isNull(potentialTransaction.getTransactionId())) {
 				potentialTransaction.setTransactionId(transactionId);
 			}
-			TransactionsUtility.prehandleUpdateTransaction(transaction, potentialTransaction);
-			transaction = repository.save(potentialTransaction);
-			List<BreakdownAudit> audits = Collections.synchronizedList(new ArrayList<>((4)));
-			List<Breakdown> breakdowns = Collections.synchronizedList(new ArrayList<>());
-			List<BreakdownAudit> localAudits = BreakdownsUtility.buildBreakdownObjects(potentialTransaction);
-			audits.addAll(localAudits);
-			breakdowns.addAll(localAudits.parallelStream().map(BreakdownsUtility::auditToBreakdown).toList());
-			facade.setBreakdownObjects(audits);
-			boolean isInserted = facade.insertBreakdowns(breakdowns);
-			if (isInserted) {
-				return getTransactionById(potentialTransaction.getTransactionId());
+			if (TransactionsUtility.prehandleUpdateTransaction(transaction, potentialTransaction)
+					.hasTransactionChanged()) {
+				transaction = repository.save(potentialTransaction);
+				List<BreakdownAudit> audits = Collections.synchronizedList(new ArrayList<>((4)));
+				List<Breakdown> breakdowns = Collections.synchronizedList(new ArrayList<>());
+				List<BreakdownAudit> localAudits = BreakdownsUtility.buildBreakdownAuditObjects(potentialTransaction);
+				audits.addAll(localAudits);
+				breakdowns.addAll(localAudits.parallelStream().map(BreakdownsUtility::auditToBreakdown).toList());
+				facade.setBreakdownObjects(audits);
+				boolean isInserted = facade.insertBreakdowns(breakdowns);
+				if (isInserted) {
+					return getTransactionById(potentialTransaction.getTransactionId());
+				}
+			} else {
+				logger.warn("No change was detected!");
+				return t;
 			}
 			return getTransactionById(potentialTransaction.getTransactionId());
 		}
@@ -114,7 +119,7 @@ public class ExpenseFacade {
 		List<BreakdownAudit> audits = Collections.synchronizedList(new ArrayList<>((inserted.size() * 4)));
 		List<Breakdown> breakdowns = Collections.synchronizedList(new ArrayList<>());
 		for (Transaction t : inserted) {
-			List<BreakdownAudit> localAudits = BreakdownsUtility.buildBreakdownObjects(t);
+			List<BreakdownAudit> localAudits = BreakdownsUtility.buildBreakdownAuditObjects(t);
 			audits.addAll(localAudits);
 			breakdowns.addAll(localAudits.parallelStream().map(BreakdownsUtility::auditToBreakdown).toList());
 		}

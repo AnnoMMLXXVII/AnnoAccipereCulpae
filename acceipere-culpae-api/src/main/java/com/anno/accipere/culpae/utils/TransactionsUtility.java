@@ -21,6 +21,7 @@ public class TransactionsUtility {
 
 	private static final BigDecimal MA_TAX_PERCENTAGE = BigDecimal.valueOf(6.25);
 	public static final String TRANSACTION_REQUEST_DATE_FORMAT = "MM/dd/yyyy";
+	private static final Integer DEFAULT_SCALE = 2;
 
 	public static DateTimeFormatter getTransactionDateFormatter() {
 		return DateTimeFormatter.ofPattern(TRANSACTION_REQUEST_DATE_FORMAT);
@@ -34,7 +35,7 @@ public class TransactionsUtility {
 	 * @return
 	 */
 	public static BigDecimal calculateTotalAmount(int quantity, BigDecimal unitPrice) {
-		return new BigDecimal(quantity).multiply(unitPrice).setScale(2, RoundingMode.HALF_UP);
+		return new BigDecimal(quantity).multiply(unitPrice).setScale(DEFAULT_SCALE, RoundingMode.HALF_UP);
 	}
 
 	/**
@@ -44,7 +45,8 @@ public class TransactionsUtility {
 	 * @return
 	 */
 	public static BigDecimal calculateMATaxAmount(BigDecimal unitPrice) {
-		return unitPrice.multiply(MA_TAX_PERCENTAGE.divide(BigDecimal.valueOf(100))).setScale(4, RoundingMode.HALF_UP);
+		return unitPrice.multiply(MA_TAX_PERCENTAGE.divide(BigDecimal.valueOf(100))).setScale(DEFAULT_SCALE,
+				RoundingMode.HALF_UP);
 	}
 
 	public static Transaction mapObjectToDTO(TransactionRequestObject object) {
@@ -60,46 +62,92 @@ public class TransactionsUtility {
 			BigDecimal currentAmount = t.getAmount();
 			BigDecimal taxAmt = calculateMATaxAmount(currentAmount);
 			t.setTaxAmount(taxAmt);
-			t.setAmount(currentAmount.add(t.getTaxAmount()).setScale(2, RoundingMode.HALF_UP));
+			t.setAmount(currentAmount.add(t.getTaxAmount()).setScale(DEFAULT_SCALE, RoundingMode.HALF_UP));
 		}
 		t.setTaxUnit(TAX_UNITS.DOLLAR.name());
 		return t;
 	}
 
-	public static Transaction prehandleUpdateTransaction(Transaction existingTransaction,
+	public static TransactionChangeDetector prehandleUpdateTransaction(Transaction existingTransaction,
 			Transaction newTransactionData) {
+		TransactionChangeDetector tranactionUpdateDetector = new TransactionChangeDetector();
+		boolean localUpdate = false;
 		// Date (assuming String)
-		updateIfChanged(newTransactionData, existingTransaction, Transaction::getDate, Transaction::setDate);
+		localUpdate = updateIfChanged(newTransactionData, existingTransaction, Transaction::getDate,
+				Transaction::setDate);
+		updateChangedDetection(tranactionUpdateDetector, localUpdate);
 		// Description
-		updateIfChanged(newTransactionData, existingTransaction, Transaction::getDescription,
+		localUpdate = updateIfChanged(newTransactionData, existingTransaction, Transaction::getDescription,
 				Transaction::setDescription);
+		updateChangedDetection(tranactionUpdateDetector, localUpdate);
 		// ItemPrice (non-string — use equals)
-		updateIfChanged(newTransactionData, existingTransaction, Transaction::getItemPrice, Transaction::setItemPrice);
+		localUpdate = updateIfChanged(newTransactionData, existingTransaction, Transaction::getItemPrice,
+				Transaction::setItemPrice);
+		updateChangedDetection(tranactionUpdateDetector, localUpdate);
 		// Quantity
-		updateIfChanged(newTransactionData, existingTransaction, Transaction::getQuantity, Transaction::setQuantity);
+		localUpdate = updateIfChanged(newTransactionData, existingTransaction, Transaction::getQuantity,
+				Transaction::setQuantity);
+		updateChangedDetection(tranactionUpdateDetector, localUpdate);
 		// Category
-		updateIfChanged(newTransactionData, existingTransaction, Transaction::getCategory, Transaction::setCategory);
+		localUpdate = updateIfChanged(newTransactionData, existingTransaction, Transaction::getCategory,
+				Transaction::setCategory);
+		updateChangedDetection(tranactionUpdateDetector, localUpdate);
 		// IsTaxed (boolean or wrapper — use equals)
-		updateIfChanged(newTransactionData, existingTransaction, Transaction::getIsTaxed, Transaction::setIsTaxed);
+		localUpdate = updateIfChanged(newTransactionData, existingTransaction, Transaction::getIsTaxed,
+				Transaction::setIsTaxed);
+		updateChangedDetection(tranactionUpdateDetector, localUpdate);
 		// Source
-		updateIfChanged(newTransactionData, existingTransaction, Transaction::getSource, Transaction::setSource);
+		localUpdate = updateIfChanged(newTransactionData, existingTransaction, Transaction::getSource,
+				Transaction::setSource);
+		updateChangedDetection(tranactionUpdateDetector, localUpdate);
 		// TaxAmount (numeric)
-		updateIfChanged(newTransactionData, existingTransaction, Transaction::getTaxAmount, Transaction::setTaxAmount);
+		localUpdate = updateIfChanged(newTransactionData, existingTransaction, Transaction::getTaxAmount,
+				Transaction::setTaxAmount);
+		updateChangedDetection(tranactionUpdateDetector, localUpdate);
 		// Amount (numeric)
-		updateIfChanged(newTransactionData, existingTransaction, Transaction::getAmount, Transaction::setAmount);
+		localUpdate = updateIfChanged(newTransactionData, existingTransaction, Transaction::getAmount,
+				Transaction::setAmount);
+		updateChangedDetection(tranactionUpdateDetector, localUpdate);
 		// TaxUnit (string)
-		updateIfChanged(newTransactionData, existingTransaction, Transaction::getTaxUnit, Transaction::setTaxUnit);
-		return newTransactionData;
+		localUpdate = updateIfChanged(newTransactionData, existingTransaction, Transaction::getTaxUnit,
+				Transaction::setTaxUnit);
+		updateChangedDetection(tranactionUpdateDetector, localUpdate);
+		return tranactionUpdateDetector;
 	}
 
-	private static <T> void updateIfChanged(Transaction newData, Transaction existing, Function<Transaction, T> getter,
-			BiConsumer<Transaction, T> setter) {
+	private static <T> boolean updateIfChanged(Transaction newData, Transaction existing,
+			Function<Transaction, T> getter, BiConsumer<Transaction, T> setter) {
 		T newValue = getter.apply(newData);
 		T oldValue = getter.apply(existing);
-		if (!Objects.isNull(newValue) && !Objects.isNull(oldValue)
-				&& !StringUtils.equalsIgnoreCase(newValue.toString(), oldValue.toString())) {
+		boolean toUpdate = !Objects.isNull(newValue) && !Objects.isNull(oldValue)
+				&& !StringUtils.equalsIgnoreCase(newValue.toString(), oldValue.toString());
+		if (toUpdate) {
 			setter.accept(existing, newValue);
 		}
+		return toUpdate;
+	}
+
+	private static void updateChangedDetection(TransactionChangeDetector transactiondDetector, boolean changeDetected) {
+		if (changeDetected) {
+			transactiondDetector.updateIfChangeHasBeenDetected(changeDetected);
+		}
+	}
+
+	public static class TransactionChangeDetector {
+		private Boolean changeDetected = null;
+
+		protected TransactionChangeDetector() {
+			this.changeDetected = Boolean.FALSE;
+		}
+
+		protected void updateIfChangeHasBeenDetected(boolean toChange) {
+			changeDetected = toChange;
+		}
+
+		public Boolean hasTransactionChanged() {
+			return changeDetected;
+		}
+
 	}
 
 }

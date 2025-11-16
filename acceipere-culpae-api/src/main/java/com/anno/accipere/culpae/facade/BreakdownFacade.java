@@ -48,6 +48,15 @@ public class BreakdownFacade {
 		return auditList;
 	}
 
+	public Optional<List<BreakdownAudit>> getBreakdownAuditByTransactionId(Long transactionId) {
+		getAllAuditWithExecutorService();
+		if (auditList.isPresent()) {
+			return Optional.ofNullable(
+					auditList.get().parallelStream().filter(e -> e.getTransactionId().equals(transactionId)).toList());
+		}
+		return Optional.empty();
+	}
+
 	public Optional<List<Breakdown>> getAllBreakdownsBy(BREAKDOWN_TYPES type) {
 		getAllWithExecutorService();
 		List<Breakdown> t = null;
@@ -118,6 +127,27 @@ public class BreakdownFacade {
 				return true;
 			}
 		}
+		return false;
+	}
+
+	/**
+	 * Need to update Breakdown list if Transaction updates one of the key
+	 * fields<br>
+	 * edge cases arise where a breakdown may have ONE occurence and then said
+	 * breakdown changes. Thus the row for said breakdown should be removed. <br>
+	 * 
+	 * @param breakdowns
+	 * @return
+	 */
+	public boolean updateBreakdown(final List<Breakdown> breakdowns) {
+		if (Objects.isNull(breakdowns) || breakdowns.isEmpty()) {
+			throw new NullPointerException("Could not save breakdowns: NPE");
+		}
+		getAllWithExecutorService();
+		if (list.isPresent()) {
+
+		}
+
 		return false;
 
 	}
