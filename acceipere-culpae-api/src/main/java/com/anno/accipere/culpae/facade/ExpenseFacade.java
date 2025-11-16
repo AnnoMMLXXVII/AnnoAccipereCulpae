@@ -55,11 +55,22 @@ public class ExpenseFacade {
 		if (t.isPresent()) {
 			Transaction transaction = t.get();
 			Transaction potentialTransaction = TransactionsUtility.mapObjectToDTO(object);
-			boolean hasUpdated = TransactionsUtility.prehandleUpdateTransaction(transaction, potentialTransaction);
-			if (hasUpdated) {
-				transaction = repository.save(transaction);
+			if (Objects.isNull(potentialTransaction.getTransactionId())) {
+				potentialTransaction.setTransactionId(transactionId);
 			}
-			return getTransactionById(transaction.getTransactionId());
+			TransactionsUtility.prehandleUpdateTransaction(transaction, potentialTransaction);
+			transaction = repository.save(potentialTransaction);
+			List<BreakdownAudit> audits = Collections.synchronizedList(new ArrayList<>((4)));
+			List<Breakdown> breakdowns = Collections.synchronizedList(new ArrayList<>());
+			List<BreakdownAudit> localAudits = BreakdownsUtility.buildBreakdownObjects(potentialTransaction);
+			audits.addAll(localAudits);
+			breakdowns.addAll(localAudits.parallelStream().map(BreakdownsUtility::auditToBreakdown).toList());
+			facade.setBreakdownObjects(audits);
+			boolean isInserted = facade.insertBreakdowns(breakdowns);
+			if (isInserted) {
+				return getTransactionById(potentialTransaction.getTransactionId());
+			}
+			return getTransactionById(potentialTransaction.getTransactionId());
 		}
 		return getTransactionById(transactionId);
 	}

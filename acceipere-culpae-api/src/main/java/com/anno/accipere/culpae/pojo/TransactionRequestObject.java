@@ -3,6 +3,7 @@ package com.anno.accipere.culpae.pojo;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Objects;
 
 import com.anno.accipere.culpae.utils.TransactionsUtility;
 import com.fasterxml.jackson.annotation.JsonAlias;
@@ -22,7 +23,7 @@ import lombok.Setter;
 @Setter
 @Getter
 public class TransactionRequestObject {
-	
+
 	@JsonAlias("date")
 	private String date;
 	@JsonAlias("description")
@@ -39,8 +40,9 @@ public class TransactionRequestObject {
 
 	@JsonSetter("date")
 	public void setDate(String date) {
-		if (date == null || date.trim().isEmpty()) {
-			this.date = LocalDate.now().format(DateTimeFormatter.ofPattern(TransactionsUtility.TRANSACTION_REQUEST_DATE_FORMAT));
+		if (Objects.isNull(date) || date.trim().isEmpty()) {
+			this.date = LocalDate.now()
+					.format(DateTimeFormatter.ofPattern(TransactionsUtility.TRANSACTION_REQUEST_DATE_FORMAT));
 		} else {
 			this.date = date;
 		}
@@ -48,12 +50,12 @@ public class TransactionRequestObject {
 
 	@JsonSetter("isTaxed")
 	public void setTaxed(Boolean isTaxed) {
-		if (isTaxed == null) {
-			this.taxed = false;
+		if (Objects.isNull(isTaxed)) {
+			this.taxed = Boolean.FALSE;
 			this.taxAmount = BigDecimal.ZERO;
 		} else {
 			this.taxed = isTaxed;
-			if (!isTaxed) {
+			if (!isTaxed.booleanValue()) {
 				this.taxAmount = BigDecimal.ZERO;
 			}
 		}

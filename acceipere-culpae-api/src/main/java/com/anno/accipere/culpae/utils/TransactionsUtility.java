@@ -66,51 +66,40 @@ public class TransactionsUtility {
 		return t;
 	}
 
-	public static boolean prehandleUpdateTransaction(Transaction existingTransaction, Transaction newTransactionData) {
-		boolean updated = false;
+	public static Transaction prehandleUpdateTransaction(Transaction existingTransaction,
+			Transaction newTransactionData) {
 		// Date (assuming String)
-		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getDate, Transaction::setDate);
+		updateIfChanged(newTransactionData, existingTransaction, Transaction::getDate, Transaction::setDate);
 		// Description
-		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getDescription,
+		updateIfChanged(newTransactionData, existingTransaction, Transaction::getDescription,
 				Transaction::setDescription);
 		// ItemPrice (non-string — use equals)
-		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getItemPrice,
-				Transaction::setItemPrice);
+		updateIfChanged(newTransactionData, existingTransaction, Transaction::getItemPrice, Transaction::setItemPrice);
 		// Quantity
-		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getQuantity,
-				Transaction::setQuantity);
+		updateIfChanged(newTransactionData, existingTransaction, Transaction::getQuantity, Transaction::setQuantity);
 		// Category
-		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getCategory,
-				Transaction::setCategory);
+		updateIfChanged(newTransactionData, existingTransaction, Transaction::getCategory, Transaction::setCategory);
 		// IsTaxed (boolean or wrapper — use equals)
-		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getIsTaxed,
-				Transaction::setIsTaxed);
+		updateIfChanged(newTransactionData, existingTransaction, Transaction::getIsTaxed, Transaction::setIsTaxed);
 		// Source
-		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getSource,
-				Transaction::setSource);
+		updateIfChanged(newTransactionData, existingTransaction, Transaction::getSource, Transaction::setSource);
 		// TaxAmount (numeric)
-		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getTaxAmount,
-				Transaction::setTaxAmount);
+		updateIfChanged(newTransactionData, existingTransaction, Transaction::getTaxAmount, Transaction::setTaxAmount);
 		// Amount (numeric)
-		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getAmount,
-				Transaction::setAmount);
+		updateIfChanged(newTransactionData, existingTransaction, Transaction::getAmount, Transaction::setAmount);
 		// TaxUnit (string)
-		updated = updateIfChanged(newTransactionData, existingTransaction, Transaction::getTaxUnit,
-				Transaction::setTaxUnit);
-		return updated;
+		updateIfChanged(newTransactionData, existingTransaction, Transaction::getTaxUnit, Transaction::setTaxUnit);
+		return newTransactionData;
 	}
 
-	private static <T> boolean updateIfChanged(Transaction newData, Transaction existing,
-			Function<Transaction, T> getter, BiConsumer<Transaction, T> setter) {
+	private static <T> void updateIfChanged(Transaction newData, Transaction existing, Function<Transaction, T> getter,
+			BiConsumer<Transaction, T> setter) {
 		T newValue = getter.apply(newData);
 		T oldValue = getter.apply(existing);
-
 		if (!Objects.isNull(newValue) && !Objects.isNull(oldValue)
 				&& !StringUtils.equalsIgnoreCase(newValue.toString(), oldValue.toString())) {
 			setter.accept(existing, newValue);
-			return true;
 		}
-		return false;
 	}
 
 }

@@ -7,8 +7,6 @@ import java.util.Optional;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
-import com.anno.accipere.culpae.model.Transaction;
-
 public interface ResponseHandler<T> {
 
 	ResponseEntity<List<T>> ofList(Optional<List<T>> opt); // used for custom implementations
@@ -27,7 +25,7 @@ public interface ResponseHandler<T> {
 		if (opt.isPresent()) {
 			return new ResponseEntity<>(opt.get(), HttpStatus.OK);
 		}
-		return new ResponseEntity<>(null, HttpStatus.NO_CONTENT);
+		return ResponseEntity.badRequest().build();
 	}
 
 }
