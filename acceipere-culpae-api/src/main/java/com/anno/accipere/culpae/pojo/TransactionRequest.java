@@ -22,7 +22,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @Setter
 @Getter
-public class TransactionRequestObject {
+public class TransactionRequest {
 
 	@JsonAlias("date")
 	private String date;

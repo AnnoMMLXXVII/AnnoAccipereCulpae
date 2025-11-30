@@ -1,4 +1,4 @@
-FROM amazoncorretto:8
+FROM amazoncorretto:21
 VOLUME /tmp
 COPY target/*.jar acceipere-culpae-api-25.08.12.00.jar
 ENTRYPOINT ["java","-jar","/acceipere-culpae-api-25.10.25.00.jar"]

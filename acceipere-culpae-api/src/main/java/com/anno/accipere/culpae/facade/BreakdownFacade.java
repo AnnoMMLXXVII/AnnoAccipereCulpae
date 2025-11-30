@@ -17,36 +17,32 @@ import java.util.concurrent.TimeUnit;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.anno.accipere.culpae.constants.ACTIONS;
 import com.anno.accipere.culpae.constants.BREAKDOWN_TYPES;
 import com.anno.accipere.culpae.model.Breakdown;
 import com.anno.accipere.culpae.model.BreakdownAudit;
-import com.anno.accipere.culpae.model.Transaction;
 import com.anno.accipere.culpae.respository.BreakdownAuditRepository;
 import com.anno.accipere.culpae.respository.BreakdownRepository;
-import com.anno.accipere.culpae.utils.ApplicationConstants.CRUD_ACTIONS;
 import com.anno.accipere.culpae.utils.BreakdownsUtility;
-import com.anno.accipere.culpae.utils.TransactionsUtility.OccurrenceDeterminant;
+import com.anno.accipere.culpae.utils.OccurrenceDeterminant;
+
+import lombok.RequiredArgsConstructor;
 
 @Service(value = "breakdownFacade")
+@RequiredArgsConstructor
 public class BreakdownFacade {
 
 	private static final Logger logger = LogManager.getLogger();
 
-	@Autowired(required = true)
 	private BreakdownRepository repository;
-
-	@Autowired(required = true)
 	private BreakdownAuditRepository auditRepository;
-
-	@Autowired(required = true)
 	private ExpenseFacade exepenseFacade;
 
 	private Optional<List<Breakdown>> list; // where the Key is Unique!
-	private List<BreakdownAudit> interimBreakdown = Collections.synchronizedList(new ArrayList<>());
+	private List<BreakdownAudit> localAuditBreakdowns = Collections.synchronizedList(new ArrayList<>());
 	private Optional<List<BreakdownAudit>> auditList;
 	private Map<String, OccurrenceDeterminant> prehandlerOccurence;
 
@@ -73,20 +69,21 @@ public class BreakdownFacade {
 		getAllWithExecutorService();
 		List<Breakdown> t = null;
 		if (this.list.isPresent()) {
-			t = this.list.get().parallelStream().filter(e -> Objects.equals(e.getType(), type)).toList();
+			t = this.list.get().parallelStream().filter(e -> BreakdownsUtility.areTypesEqual(e.getType(), type))
+					.toList();
 		}
 		return Optional.ofNullable(t);
 	}
 
-	public void setBreakdownObjects(List<BreakdownAudit> objects) {
-		if (!Objects.isNull(interimBreakdown)) {
-			interimBreakdown.addAll(objects);
-			logger.info("{}", interimBreakdown.size());
+	public void setAuditBreakdownObjects(List<BreakdownAudit> objects) {
+		if (!Objects.isNull(localAuditBreakdowns)) {
+			localAuditBreakdowns.addAll(objects);
+			logger.info("{}", localAuditBreakdowns.size());
 		}
 	}
 
-	private void updateInterimBreakdownAuditActions(String key, CRUD_ACTIONS action) {
-		for (BreakdownAudit e : interimBreakdown) {
+	private void updateInterimBreakdownAuditActions(String key, ACTIONS action) {
+		for (BreakdownAudit e : localAuditBreakdowns) {
 			if (StringUtils.equalsIgnoreCase(e.getKey(), key)) {
 				e.setAction(action);
 				break;
@@ -95,14 +92,14 @@ public class BreakdownFacade {
 
 	}
 
-	private void updateInterimBreakdownAuditActions(CRUD_ACTIONS action) {
-		interimBreakdown.forEach(e -> e.setAction(action));
+	private void updateLocalBreakdownAuditActions(ACTIONS action) {
+		localAuditBreakdowns.forEach(e -> e.setAction(action));
 	}
 
 	public boolean insertAudit() {
-		if (!interimBreakdown.isEmpty()) {
-			auditRepository.saveAll(interimBreakdown);
-			interimBreakdown.clear();
+		if (!localAuditBreakdowns.isEmpty()) {
+			auditRepository.saveAll(localAuditBreakdowns);
+			localAuditBreakdowns.clear();
 			return true;
 		}
 		return false;
@@ -121,16 +118,16 @@ public class BreakdownFacade {
 		}
 		getAllWithExecutorService();
 		if (list.isPresent()) {
-			Breakdown t = breakdown;
+			Breakdown incomingBreakdown = breakdown;
 			Optional<Breakdown> optType = list.get().parallelStream()
 					.filter(e -> BreakdownsUtility.breakdownsAreEqual(e, breakdown)).findFirst();
 			if (optType.isPresent()) {
-				Breakdown e = optType.get();
-				BreakdownsUtility.updateBreakdownWhereByBreakdownType(e, breakdown);
-				t = e;
+				Breakdown existingBreakdown = optType.get();
+				BreakdownsUtility.updateBreakdownWhereByBreakdownType(existingBreakdown, breakdown);
+				incomingBreakdown = existingBreakdown;
 			}
-			repository.save(t);
-			updateInterimBreakdownAuditActions(CRUD_ACTIONS.ADD);
+			repository.save(incomingBreakdown);
+			updateLocalBreakdownAuditActions(ACTIONS.ADD);
 			insertAudit();
 			return true;
 		}
@@ -157,7 +154,7 @@ public class BreakdownFacade {
 			}
 			if (!insert.isEmpty()) {
 				repository.saveAll(insert);
-				updateInterimBreakdownAuditActions(CRUD_ACTIONS.ADD);
+				updateLocalBreakdownAuditActions(ACTIONS.ADD);
 				insertAudit();
 				return true;
 			}
@@ -175,66 +172,63 @@ public class BreakdownFacade {
 	 * @return
 	 */
 	@Transactional
-	public boolean updateBreakdown(Long transactionId, final List<Breakdown> breakdowns) {
+	public synchronized boolean updateBreakdown(Long transactionId, final List<Breakdown> breakdowns) {
 		if (Objects.isNull(breakdowns) || breakdowns.isEmpty()) {
 			throw new NullPointerException("Could not save breakdowns: NPE");
 		}
 		getAllWithExecutorService();
-		Optional<Transaction> optTrans = exepenseFacade.getTransactionById(transactionId);
-		if (list.isPresent() && optTrans.isPresent()) {
+		if (list.isPresent() && exepenseFacade.getTransactionById(transactionId).isPresent()) {
 			List<Breakdown> insert = Collections.synchronizedList(new ArrayList<>(breakdowns.size()));
 			List<String> remove = Collections.synchronizedList(new ArrayList<>(breakdowns.size()));
-			Transaction transaction = optTrans.get();
-			for (Breakdown k : breakdowns) {
-				Breakdown t = k;
-				String key = t.getKey();
-				logger.info("Updating Breakdwon: {}::{}", key, k.getOccurrence());
+			for (Breakdown breakdown : breakdowns) {
+				Breakdown incomingBreakdown = breakdown;
+				String incomingBreakdownKey = incomingBreakdown.getKey();
+				logger.info("Updating Breakdwon: {}::{}", incomingBreakdownKey, breakdown.getOccurrence());
 				Optional<Breakdown> opt = list.get().parallelStream()
-						.filter(e -> BreakdownsUtility.breakdownsAreEqual(e, k)).findFirst();
+						.filter(e -> BreakdownsUtility.breakdownsAreEqual(e, breakdown)).findFirst();
 				/**
 				 * preHandlerOccurrence can fail checks and not properly keep correct record due
 				 * to before/after edge case. <br>
 				 * TransactionUtility#prehandleTransactionBreakdownKeys() scenario will result
 				 * in the potential to delete and/or update.<br>
-				 * If opt.isPresent() is false, we still insert but also need to
+				 * TODO: Re-write this to be more clear<br>
 				 */
 				if (opt.isPresent()) {
-					Breakdown b = opt.get();
-					if (prehandlerOccurence.containsKey(key)) {
-						OccurrenceDeterminant z = prehandlerOccurence.remove(key);
+					ACTIONS action = ACTIONS.UPDATE; // Default Update action
+					Breakdown existingBreakdown = opt.get();
+					if (prehandlerOccurence.containsKey(incomingBreakdownKey)) {
+						OccurrenceDeterminant z = prehandlerOccurence.remove(incomingBreakdownKey);
 						if (z.getOccurrenceChange().compareTo(Integer.valueOf(0)) != 0) {
-							if (isOccurenceLessThanOrEqualToZero(b, z)) {
-								remove.add(key);
-								updateInterimBreakdownAuditActions(key, CRUD_ACTIONS.DELETE);
+							if (isOccurenceLessThanOrEqualToZero(existingBreakdown, z)) {
+								remove.add(incomingBreakdownKey);
+								action = ACTIONS.DELETE;
 							} else {
-								t.setOccurrence(Math.addExact(b.getOccurrence(), -1));
-								t.setAverage(BigDecimal.ZERO);
-								t.setTotal(BigDecimal.ZERO);
-								updateInterimBreakdownAuditActions(key, CRUD_ACTIONS.UPDATE);
+								incomingBreakdown.setOccurrence(Math.addExact(existingBreakdown.getOccurrence(), -1));
+								incomingBreakdown.setAverage(BigDecimal.ZERO);
+								incomingBreakdown.setTotal(BigDecimal.ZERO);
 							}
 						} else {
-							t.setOccurrence(z.getOccurrenceChange());
-							updateInterimBreakdownAuditActions(key, CRUD_ACTIONS.UPDATE);
+							incomingBreakdown.setOccurrence(z.getOccurrenceChange());
 						}
-					} else {
-						updateInterimBreakdownAuditActions(key, CRUD_ACTIONS.UPDATE);
 					}
-					BreakdownsUtility.updateBreakdownWhereByBreakdownType(b, t);
-					insert.add(b);
+					updateInterimBreakdownAuditActions(incomingBreakdownKey, action);
+					BreakdownsUtility.updateBreakdownWhereByBreakdownType(existingBreakdown, incomingBreakdown);
+					insert.add(existingBreakdown);
 				} else {
-					if (prehandlerOccurence.containsKey(key)) {
-						if (isOccurenceLessThanOrEqualToZero(t, prehandlerOccurence.get(key))) {
-							remove.add(key);
-							updateInterimBreakdownAuditActions(key, CRUD_ACTIONS.DELETE);
+					if (prehandlerOccurence.containsKey(incomingBreakdownKey)) {
+						if (isOccurenceLessThanOrEqualToZero(incomingBreakdown,
+								prehandlerOccurence.get(incomingBreakdownKey))) {
+							remove.add(incomingBreakdownKey);
+							updateInterimBreakdownAuditActions(incomingBreakdownKey, ACTIONS.DELETE);
 						}
 					} else {
 //						if (prehandlerOccurence.containsKey(key)) {
-						updateInterimBreakdownAuditActions(key, CRUD_ACTIONS.UPDATE);
-						insert.add(t);
+						updateInterimBreakdownAuditActions(incomingBreakdownKey, ACTIONS.UPDATE);
+						insert.add(incomingBreakdown);
 					}
 				}
 			}
-
+			// Update/Remove remaining Breakdown Keys
 			for (Entry<String, OccurrenceDeterminant> entry : prehandlerOccurence.entrySet()) {
 				final String key = entry.getKey();
 				Optional<Breakdown> opt = this.list.get().parallelStream()
@@ -243,13 +237,13 @@ public class BreakdownFacade {
 					Breakdown b = opt.get();
 					if (isOccurenceLessThanOrEqualToZero(b, entry.getValue())) {
 						remove.add(key);
-						updateInterimBreakdownAuditActions(key, CRUD_ACTIONS.DELETE);
+						updateInterimBreakdownAuditActions(key, ACTIONS.DELETE);
 					} else {
 						Breakdown t = BreakdownsUtility.copyBreakdown(b);
 						t.setOccurrence(entry.getValue().getOccurrenceChange());
 						BreakdownsUtility.updateBreakdownWhereByBreakdownType(b, t);
 						insert.add(t);
-						updateInterimBreakdownAuditActions(key, CRUD_ACTIONS.UPDATE);
+						updateInterimBreakdownAuditActions(key, ACTIONS.UPDATE);
 					}
 				}
 			}

@@ -16,7 +16,6 @@ import com.anno.accipere.culpae.constants.BREAKDOWN_TYPES;
 import com.anno.accipere.culpae.model.Breakdown;
 import com.anno.accipere.culpae.model.BreakdownAudit;
 import com.anno.accipere.culpae.model.Transaction;
-import com.anno.accipere.culpae.utils.TransactionsUtility.OccurrenceDeterminant;
 
 public class BreakdownsUtility {
 

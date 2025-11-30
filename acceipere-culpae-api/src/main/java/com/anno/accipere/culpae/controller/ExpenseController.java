@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -20,15 +19,17 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.anno.accipere.culpae.facade.ExpenseFacade;
 import com.anno.accipere.culpae.model.Transaction;
-import com.anno.accipere.culpae.pojo.TransactionRequestObject;
+import com.anno.accipere.culpae.pojo.TransactionRequest;
 import com.anno.accipere.culpae.response.ResponseHandler;
+
+import lombok.RequiredArgsConstructor;
 
 @EnableJpaRepositories
 @RestController
 @RequestMapping(value = "expense")
+@RequiredArgsConstructor
 public class ExpenseController {
 
-	@Autowired(required = true)
 	private ExpenseFacade facade;
 
 	@GetMapping(value = "/", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -44,7 +45,7 @@ public class ExpenseController {
 	}
 
 	@PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<List<Transaction>> create(@RequestBody(required = true) TransactionRequestObject expense) {
+	public ResponseEntity<List<Transaction>> create(@RequestBody(required = true) TransactionRequest expense) {
 		Optional<List<Transaction>> opt = facade.insertTransaction(expense);
 		ResponseHandler<Transaction> handler = optional -> {
 			if (optional.isPresent()) {
@@ -61,13 +62,13 @@ public class ExpenseController {
 
 	@PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<Transaction> update(@PathVariable(required = true, value = "id") Long transactionId,
-			@RequestBody(required = true) TransactionRequestObject expense) {
+			@RequestBody(required = true) TransactionRequest expense) {
 		Optional<Transaction> transaction = facade.updateTransaction(transactionId, expense);
 		return ResponseHandler.ofEntityResponse(transaction);
 	}
 
 	@PatchMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<List<Transaction>> create(@RequestBody(required = true) TransactionRequestObject[] expense) {
+	public ResponseEntity<List<Transaction>> create(@RequestBody(required = true) TransactionRequest[] expense) {
 		Optional<List<Transaction>> opt = facade.insertTransaction(expense);
 		ResponseHandler<Transaction> handler = optional -> {
 			if (optional.isPresent()) {

@@ -7,6 +7,11 @@ import java.util.Optional;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
+/**
+ * Interface to handle the ResponseEntity return types<br>
+ * 
+ * @param <T>
+ */
 public interface ResponseHandler<T> {
 
 	ResponseEntity<List<T>> ofList(Optional<List<T>> opt); // used for custom implementations

@@ -13,28 +13,27 @@ import java.util.concurrent.TimeUnit;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.anno.accipere.culpae.model.Breakdown;
 import com.anno.accipere.culpae.model.BreakdownAudit;
 import com.anno.accipere.culpae.model.Transaction;
-import com.anno.accipere.culpae.pojo.TransactionRequestObject;
+import com.anno.accipere.culpae.pojo.TransactionRequest;
 import com.anno.accipere.culpae.respository.ExpenseRepository;
 import com.anno.accipere.culpae.utils.BreakdownsUtility;
+import com.anno.accipere.culpae.utils.TransactionResultant;
 import com.anno.accipere.culpae.utils.TransactionsUtility;
-import com.anno.accipere.culpae.utils.TransactionsUtility.TransactionResultant;
+
+import lombok.RequiredArgsConstructor;
 
 @Service(value = "expenseFacade")
+@RequiredArgsConstructor
 public class ExpenseFacade {
 
 	private static final Logger logger = LogManager.getLogger();
 
-	@Autowired(required = true)
 	private ExpenseRepository repository;
-
-	@Autowired(required = true)
 	private BreakdownFacade breakdownFacade;
 
 	private Optional<List<Transaction>> list = Optional.empty();
@@ -50,7 +49,7 @@ public class ExpenseFacade {
 	}
 
 	@Transactional
-	public Optional<Transaction> updateTransaction(Long transactionId, TransactionRequestObject object) {
+	public Optional<Transaction> updateTransaction(Long transactionId, TransactionRequest object) {
 		Objects.requireNonNull(object, "Expense object is null!");
 		Optional<Transaction> t = this.getTransactionById(transactionId);
 		if (t.isPresent()) {
@@ -61,7 +60,7 @@ public class ExpenseFacade {
 			}
 			TransactionResultant resultant = TransactionsUtility.prehandleUpdateTransaction(transaction,
 					potentialTransaction);
-			if (Objects.equals(resultant.getChangeDetector().hasChangesBeenDetected(), Boolean.TRUE)) {
+			if (Objects.equals(resultant.getChangeDetector().getUpdatedDetected(), Boolean.TRUE)) {
 				/**
 				 * need to capture the fetched the 'ebfore' transaction Breakdown details<br>
 				 * Breakdown facade needs to be able to fetch the using and compare against the
@@ -73,7 +72,7 @@ public class ExpenseFacade {
 				audits.addAll(localAudits);
 				breakdowns.addAll(localAudits.parallelStream().map(BreakdownsUtility::auditToBreakdown).toList());
 				breakdownFacade.setOccurrencePrehandler(resultant.getOccurenceDeterminant());
-				breakdownFacade.setBreakdownObjects(audits);
+				breakdownFacade.setAuditBreakdownObjects(audits);
 				boolean isInserted = breakdownFacade.updateBreakdown(transactionId, breakdowns);
 				if (isInserted) {
 					transaction = repository.save(potentialTransaction);
@@ -88,7 +87,7 @@ public class ExpenseFacade {
 		return getTransactionById(transactionId);
 	}
 
-	public Optional<List<Transaction>> insertTransaction(TransactionRequestObject... object) {
+	public Optional<List<Transaction>> insertTransaction(TransactionRequest... object) {
 		Objects.requireNonNull(object, "Expense object is null!");
 		List<Transaction> inserted = repository
 				.saveAll(Arrays.asList(object).parallelStream().map(TransactionsUtility::mapObjectToDTO).toList());
@@ -105,7 +104,7 @@ public class ExpenseFacade {
 			audits.addAll(localAudits);
 			breakdowns.addAll(localAudits.parallelStream().map(BreakdownsUtility::auditToBreakdown).toList());
 		}
-		breakdownFacade.setBreakdownObjects(audits);
+		breakdownFacade.setAuditBreakdownObjects(audits);
 		boolean isInserted = breakdownFacade.insertBreakdowns(breakdowns);
 		if (isInserted && !inserted.isEmpty()) {
 			return Optional.ofNullable(inserted);

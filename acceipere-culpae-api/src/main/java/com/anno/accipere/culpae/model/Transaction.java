@@ -20,7 +20,7 @@ import lombok.ToString;
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
-@Entity(name = "TRANSACTION")
+@Entity(name = "TRANSACTIONS")
 @ToString
 /**
  * Object that will be inserted in the database

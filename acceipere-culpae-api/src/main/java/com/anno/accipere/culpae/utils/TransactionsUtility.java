@@ -14,11 +14,13 @@ import org.apache.commons.lang3.StringUtils;
 import com.anno.accipere.culpae.constants.BREAKDOWN_TYPES;
 import com.anno.accipere.culpae.constants.TAX_UNITS;
 import com.anno.accipere.culpae.model.Transaction;
-import com.anno.accipere.culpae.pojo.TransactionRequestObject;
+import com.anno.accipere.culpae.pojo.TransactionRequest;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 /**
  * Static methods to perform calculations
+ * 
+ * @author annommlxxvii@
  */
 public class TransactionsUtility {
 
@@ -52,7 +54,7 @@ public class TransactionsUtility {
 				RoundingMode.HALF_UP);
 	}
 
-	public static Transaction mapObjectToDTO(TransactionRequestObject object) {
+	public static Transaction mapObjectToDTO(TransactionRequest object) {
 		ObjectMapper mapper = new ObjectMapper();
 		Transaction t = mapper.convertValue(object, Transaction.class);
 		t.setAmount(calculateTotalAmount(object.getQuantity(), object.getItemPrice()));
@@ -194,7 +196,7 @@ public class TransactionsUtility {
 
 	private static void updateChangedDetection(ChangeDetector detector, boolean detected) {
 		if (detected) {
-			detector.updateDetection(detected);
+			detector.setUpdatedDetected(detected);
 		}
 	}
 
@@ -213,75 +215,6 @@ public class TransactionsUtility {
 			occurrenceMap.put(key, new OccurrenceDeterminant(type, key, Integer.valueOf(-1)));
 		} else {
 			occurrenceMap.put(key, new OccurrenceDeterminant(type, key, Integer.valueOf(0)));
-		}
-	}
-
-	public static class TransactionResultant {
-		private ChangeDetector detector;
-		private Map<String, OccurrenceDeterminant> occurenceMap;
-
-		public TransactionResultant(ChangeDetector detector, Map<String, OccurrenceDeterminant> occurrenceMap) {
-			super();
-			this.detector = detector;
-			this.occurenceMap = occurrenceMap;
-		}
-
-		public ChangeDetector getChangeDetector() {
-			return detector;
-		}
-
-		public Map<String, OccurrenceDeterminant> getOccurenceDeterminant() {
-			return occurenceMap;
-		}
-
-	}
-
-	public static class ChangeDetector {
-		private Boolean detected = null;
-
-		protected ChangeDetector() {
-			this.detected = Boolean.FALSE;
-		}
-
-		protected void updateDetection(boolean toChange) {
-			detected = toChange;
-		}
-
-		public Boolean hasChangesBeenDetected() {
-			return detected;
-		}
-	}
-
-	/**
-	 * Intermediary class that will determine the occurrence change for a breakdown
-	 * update action
-	 */
-	public static class OccurrenceDeterminant {
-		private BREAKDOWN_TYPES type;
-		private String key;
-		private Integer change;
-
-		protected OccurrenceDeterminant(BREAKDOWN_TYPES type, String key, Integer change) {
-			this.type = type;
-			this.key = key;
-			this.change = change;
-		}
-
-		public String getKey() {
-			return key;
-		}
-
-		/**
-		 * Returned value is -1 or 0.
-		 * 
-		 * @return
-		 */
-		public Integer getOccurrenceChange() {
-			return this.change;
-		}
-
-		public BREAKDOWN_TYPES getType() {
-			return this.type;
 		}
 	}
 
