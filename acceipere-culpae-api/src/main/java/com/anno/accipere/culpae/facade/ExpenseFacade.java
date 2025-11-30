@@ -15,6 +15,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.anno.accipere.culpae.model.Breakdown;
 import com.anno.accipere.culpae.model.BreakdownAudit;
@@ -23,6 +24,7 @@ import com.anno.accipere.culpae.pojo.TransactionRequestObject;
 import com.anno.accipere.culpae.respository.ExpenseRepository;
 import com.anno.accipere.culpae.utils.BreakdownsUtility;
 import com.anno.accipere.culpae.utils.TransactionsUtility;
+import com.anno.accipere.culpae.utils.TransactionsUtility.TransactionResultant;
 
 @Service(value = "expenseFacade")
 public class ExpenseFacade {
@@ -33,7 +35,7 @@ public class ExpenseFacade {
 	private ExpenseRepository repository;
 
 	@Autowired(required = true)
-	private BreakdownFacade facade;
+	private BreakdownFacade breakdownFacade;
 
 	private Optional<List<Transaction>> list = Optional.empty();
 
@@ -47,67 +49,72 @@ public class ExpenseFacade {
 		return repository.findById(transactionId);
 	}
 
+	@Transactional
 	public Optional<Transaction> updateTransaction(Long transactionId, TransactionRequestObject object) {
 		Objects.requireNonNull(object, "Expense object is null!");
 		Optional<Transaction> t = this.getTransactionById(transactionId);
 		if (t.isPresent()) {
 			Transaction transaction = t.get();
 			Transaction potentialTransaction = TransactionsUtility.mapObjectToDTO(object);
-			boolean hasUpdated = TransactionsUtility.prehandleUpdateTransaction(transaction, potentialTransaction);
-			if (hasUpdated) {
-				repository.save(transaction);
+			if (Objects.isNull(potentialTransaction.getTransactionId())) {
+				potentialTransaction.setTransactionId(transactionId);
 			}
+			TransactionResultant resultant = TransactionsUtility.prehandleUpdateTransaction(transaction,
+					potentialTransaction);
+			if (Objects.equals(resultant.getChangeDetector().hasChangesBeenDetected(), Boolean.TRUE)) {
+				/**
+				 * need to capture the fetched the 'ebfore' transaction Breakdown details<br>
+				 * Breakdown facade needs to be able to fetch the using and compare against the
+				 * updated to be able to properly delete/update<br>
+				 */
+				List<BreakdownAudit> audits = Collections.synchronizedList(new ArrayList<>((4)));
+				List<Breakdown> breakdowns = Collections.synchronizedList(new ArrayList<>());
+				List<BreakdownAudit> localAudits = BreakdownsUtility.buildBreakdownAuditObjects(potentialTransaction);
+				audits.addAll(localAudits);
+				breakdowns.addAll(localAudits.parallelStream().map(BreakdownsUtility::auditToBreakdown).toList());
+				breakdownFacade.setOccurrencePrehandler(resultant.getOccurenceDeterminant());
+				breakdownFacade.setBreakdownObjects(audits);
+				boolean isInserted = breakdownFacade.updateBreakdown(transactionId, breakdowns);
+				if (isInserted) {
+					transaction = repository.save(potentialTransaction);
+					return getTransactionById(transaction.getTransactionId());
+				}
+			} else {
+				logger.warn("No change was detected!");
+				return t;
+			}
+			return getTransactionById(transaction.getTransactionId());
 		}
 		return getTransactionById(transactionId);
 	}
 
-	public Optional<Transaction> insertTransaction(TransactionRequestObject object) {
+	public Optional<List<Transaction>> insertTransaction(TransactionRequestObject... object) {
 		Objects.requireNonNull(object, "Expense object is null!");
-		Transaction t = TransactionsUtility.mapObjectToDTO(object);
-		repository.save(t);
-		getAllWithExecutorService();
-		t = null;
-		if (list.isPresent() && !list.get().isEmpty()) {
-			t = list.get().get(list.get().size() - 1);
+		List<Transaction> inserted = repository
+				.saveAll(Arrays.asList(object).parallelStream().map(TransactionsUtility::mapObjectToDTO).toList());
+		// saved all Transactions
+		// Handle Breakdown and Audit below
+		/**
+		 * For every transaction inserted, 4 Breakdown rows will be created (audit)
+		 * 
+		 */
+		List<BreakdownAudit> audits = Collections.synchronizedList(new ArrayList<>((inserted.size() * 4)));
+		List<Breakdown> breakdowns = Collections.synchronizedList(new ArrayList<>());
+		for (Transaction t : inserted) {
+			List<BreakdownAudit> localAudits = BreakdownsUtility.buildBreakdownAuditObjects(t);
+			audits.addAll(localAudits);
+			breakdowns.addAll(localAudits.parallelStream().map(BreakdownsUtility::auditToBreakdown).toList());
 		}
-		handleBreakdownInserts(t);
-		return Optional.ofNullable(t);
-	}
-
-	public synchronized void handleBreakdownInserts(Transaction t) {
-		if (!Objects.isNull(t)) {
-			final List<BreakdownAudit> audits = BreakdownsUtility.buildBreakdownObjects(t);
-			facade.setBreakdownObjects(audits);
-			final List<Breakdown> breakdowns = audits.parallelStream().map(BreakdownsUtility::auditToBreakdown)
-					.toList();
-			for (Breakdown e : breakdowns) {
-				facade.insertBreakdown(e);
-			}
-		}
-	}
-
-	public Optional<List<Transaction>> insertTransaction(TransactionRequestObject[] object) {
-		Objects.requireNonNull(object, "Expense object is null!");
-		List<TransactionRequestObject> list = Arrays.asList(object);
-		List<Transaction> inserted = new ArrayList<>(list.size());
-		List<BreakdownAudit> audits = Collections.synchronizedList(new ArrayList<>((list.size() * 4)));
-		for (TransactionRequestObject o : list) {
-			Transaction t = TransactionsUtility.mapObjectToDTO(o);
-			audits.addAll(BreakdownsUtility.buildBreakdownObjects(t));
-			inserted.add(t);
-		}
-		facade.setBreakdownObjects(audits);
-		boolean isInserted = facade
-				.insertBreakdowns(audits.parallelStream().map(BreakdownsUtility::auditToBreakdown).toList());
+		breakdownFacade.setBreakdownObjects(audits);
+		boolean isInserted = breakdownFacade.insertBreakdowns(breakdowns);
 		if (isInserted && !inserted.isEmpty()) {
-			repository.saveAll(inserted);
 			return Optional.ofNullable(inserted);
 		}
 		return Optional.ofNullable(new ArrayList<>());
 	}
 
 	private void getAllWithExecutorService() {
-		try (ExecutorService executorService = Executors.newFixedThreadPool(4)) {
+		try (ExecutorService executorService = Executors.newFixedThreadPool(2)) {
 			Instant start = Instant.now();
 			executorService.execute(() -> this.list = Optional.ofNullable(repository.findAll()));
 			Instant end = Instant.now();
@@ -123,7 +130,7 @@ public class ExpenseFacade {
 				executorService.shutdownNow(); // Force shutdown on interruption
 			}
 
-			double time = (end.getNano() - start.getNano()) / (1_000_000);
+			double time = (end.getNano() - start.getNano()) / (1_000_000.0);
 			logger.info(String.format("Time : %5.6f\n", time));
 		} catch (Exception ex) {
 			logger.error(ex.getMessage());

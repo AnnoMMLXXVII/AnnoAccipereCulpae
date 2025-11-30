@@ -16,10 +16,11 @@ import com.anno.accipere.culpae.constants.BREAKDOWN_TYPES;
 import com.anno.accipere.culpae.model.Breakdown;
 import com.anno.accipere.culpae.model.BreakdownAudit;
 import com.anno.accipere.culpae.model.Transaction;
+import com.anno.accipere.culpae.utils.TransactionsUtility.OccurrenceDeterminant;
 
 public class BreakdownsUtility {
 
-	static final Logger logger = LogManager.getLogger(BreakdownsUtility.class);
+	private static final Logger logger = LogManager.getLogger(BreakdownsUtility.class);
 
 	/**
 	 * Each Transaction will create 4 audit rows
@@ -27,7 +28,7 @@ public class BreakdownsUtility {
 	 * @param transaction
 	 * @return
 	 */
-	public static List<BreakdownAudit> buildBreakdownObjects(Transaction transaction) {
+	public static List<BreakdownAudit> buildBreakdownAuditObjects(Transaction transaction) {
 		List<BreakdownAudit> breakdowns = Collections.synchronizedList(new ArrayList<>());
 		Arrays.asList(BREAKDOWN_TYPES.values()).forEach(e -> {
 			breakdowns.add(transactionToAudit(transaction, e));
@@ -52,8 +53,8 @@ public class BreakdownsUtility {
 		audit.setTotal(transaction.getAmount());
 		audit.setType(type);
 		audit.setTransactionId(transaction.getTransactionId());
-		audit.setAverage(
-				audit.getTotal().divide(new BigDecimal(audit.getOccurrence()).setScale(2, RoundingMode.HALF_UP)));
+		audit.setAverage(audit.getTotal().divide(new BigDecimal(audit.getOccurrence())
+				.setScale(TransactionsUtility.DEFAULT_SCALE, RoundingMode.HALF_UP)));
 		return audit;
 	}
 
@@ -67,74 +68,109 @@ public class BreakdownsUtility {
 		};
 	}
 
-	public static Breakdown updateBreakdownWhereByBreakdownType(Breakdown breakdown, Breakdown newBreakdown) {
-		return switch (newBreakdown.getType()) {
-		case CATEGORY -> updateBreakdownWhereTypeIsCategory(breakdown, newBreakdown);
-		case DESCRIPTION -> updateBreakdownWhereTypeIsDescription(breakdown, newBreakdown);
-		case MONTHLY -> updateBreakdownWhereTypeIsMonthly(breakdown, newBreakdown);
-		case SOURCE -> updateBreakdownWhereTypeIsSource(breakdown, newBreakdown);
-		default -> throw new IllegalArgumentException("Unexpected value: " + newBreakdown.getType());
+	public static Breakdown updateBreakdownWhereByBreakdownType(Breakdown existing, Breakdown incoming) {
+		return switch (incoming.getType()) {
+		case CATEGORY -> updateBreakdownWhereTypeIsCategory(existing, incoming);
+		case DESCRIPTION -> updateBreakdownWhereTypeIsDescription(existing, incoming);
+		case MONTHLY -> updateBreakdownWhereTypeIsMonthly(existing, incoming);
+		case SOURCE -> updateBreakdownWhereTypeIsSource(existing, incoming);
+		default -> throw new IllegalArgumentException("Unexpected value: " + incoming.getType());
 		};
 	}
 
-	private static Breakdown updateBreakdownWhereTypeIsDescription(Breakdown breakdown, Breakdown newBreakdown) {
-		incrementOccurrence(breakdown, newBreakdown);
-		incrementTotal(breakdown, newBreakdown);
-		recalculateAverage(breakdown);
+	public static Breakdown copyBreakdown(Breakdown existing) {
+		Breakdown breakdown = new Breakdown();
+		breakdown.setKey(existing.getKey());
+		breakdown.setOccurrence(existing.getOccurrence());
+		breakdown.setTotal(existing.getTotal());
+		breakdown.setType(existing.getType());
+		breakdown.setAverage(existing.getAverage());
 		return breakdown;
 	}
 
-	private static Breakdown updateBreakdownWhereTypeIsCategory(Breakdown breakdown, Breakdown newBreakdown) {
-		incrementOccurrence(breakdown, newBreakdown);
-		incrementTotal(breakdown, newBreakdown);
-		recalculateAverage(breakdown);
-		return breakdown;
+	public static BreakdownKey toBreakdownKey(Breakdown breakdown) {
+		return new BreakdownKey(breakdown.getKey(), breakdown.getType());
 	}
 
-	private static Breakdown updateBreakdownWhereTypeIsSource(Breakdown breakdown, Breakdown newBreakdown) {
-		if (breakdownsAreEqual(breakdown, newBreakdown)) {
-			Integer current = breakdown.getOccurrence();
-			breakdown.setOccurrence(Math.addExact(current, 1));
+	public static class BreakdownKey {
+		private String key;
+		private BREAKDOWN_TYPES type;
+
+		public BreakdownKey(String key, BREAKDOWN_TYPES type) {
+			super();
+			this.key = key;
+			this.type = type;
+		}
+
+		public String getKey() {
+			return key;
+		}
+
+		public BREAKDOWN_TYPES getType() {
+			return type;
+		}
+
+	}
+
+	private static Breakdown updateBreakdownWhereTypeIsDescription(Breakdown existing, Breakdown incoming) {
+		incrementOccurrence(existing, incoming);
+		incrementTotal(existing, incoming);
+		recalculateAverage(existing);
+		return existing;
+	}
+
+	private static Breakdown updateBreakdownWhereTypeIsCategory(Breakdown existing, Breakdown incoming) {
+		incrementOccurrence(existing, incoming);
+		incrementTotal(existing, incoming);
+		recalculateAverage(existing);
+		return existing;
+	}
+
+	private static Breakdown updateBreakdownWhereTypeIsSource(Breakdown existing, Breakdown incoming) {
+		if (breakdownsAreEqual(existing, incoming)) {
+			Integer current = existing.getOccurrence();
+			existing.setOccurrence(Math.addExact(current, incoming.getOccurrence()));
 //			logger.info("{} occurence was updated", breakdown.getKey());
 		}
-		incrementTotal(breakdown, newBreakdown);
-		recalculateAverage(breakdown);
-		return breakdown;
+		incrementTotal(existing, incoming);
+		recalculateAverage(existing);
+		return existing;
 	}
 
-	private static Breakdown updateBreakdownWhereTypeIsMonthly(Breakdown breakdown, Breakdown newBreakdown) {
-		incrementOccurrence(breakdown, newBreakdown);
-		incrementTotal(breakdown, newBreakdown);
-		recalculateAverage(breakdown);
-		return breakdown;
+	private static Breakdown updateBreakdownWhereTypeIsMonthly(Breakdown existing, Breakdown incoming) {
+		incrementOccurrence(existing, incoming);
+		incrementTotal(existing, incoming);
+		recalculateAverage(existing);
+		return existing;
 	}
 
 	/**
 	 * Increments currentBreakdown by 1
 	 * 
-	 * @param breakdown
-	 * @param newBreakdown
+	 * @param existing
+	 * @param incoming
 	 * @return
 	 */
-	private static Breakdown incrementOccurrence(Breakdown breakdown, Breakdown newBreakdown) {
-		if (breakdownsAreEqual(breakdown, newBreakdown)) {
-			Integer current = breakdown.getOccurrence();
-			breakdown.setOccurrence(Math.addExact(current, newBreakdown.getOccurrence()));
+	private static Breakdown incrementOccurrence(Breakdown existing, Breakdown incoming) {
+		if (breakdownsAreEqual(existing, incoming)) {
+			Integer current = existing.getOccurrence();
+			existing.setOccurrence(Math.addExact(current, incoming.getOccurrence()));
 //			logger.debug("{} occurence was updated", breakdown.getKey());
 		}
-		return breakdown;
+		return existing;
 	}
 
-	private static Breakdown incrementTotal(Breakdown breakdown, Breakdown newBreakdown) {
-		if (breakdownsAreEqual(breakdown, newBreakdown)) {
-			BigDecimal current = Objects.isNull(breakdown.getTotal()) ? BigDecimal.ZERO : breakdown.getTotal();
-			BigDecimal incomingTotal = Objects.isNull(newBreakdown.getTotal()) ? BigDecimal.ZERO
-					: newBreakdown.getTotal();
-			BigDecimal total = current.add(incomingTotal).setScale(2, RoundingMode.HALF_UP);
-			breakdown.setTotal(total);
+	private static Breakdown incrementTotal(Breakdown existing, Breakdown incoming) {
+		if (breakdownsAreEqual(existing, incoming)) {
+			BigDecimal currentTotal = existing.getTotal();
+			Integer incomingOccurrence = incoming.getOccurrence(); // assuming existing has the most recent occurrence
+			BigDecimal incomingTotal = incoming.getTotal();
+			BigDecimal newTotal = incomingTotal.multiply(BigDecimal.valueOf(incomingOccurrence.doubleValue()))
+					.setScale(TransactionsUtility.DEFAULT_SCALE, RoundingMode.HALF_UP);
+			existing.setTotal(currentTotal.add(newTotal));
 //			logger.debug("{} total was updated", breakdown.getKey());
 		}
-		return breakdown;
+		return existing;
 	}
 
 	/**
@@ -152,15 +188,25 @@ public class BreakdownsUtility {
 	private static Breakdown recalculateAverage(Breakdown breakdown) {
 		Integer occurence = breakdown.getOccurrence();
 		BigDecimal total = breakdown.getTotal();
-		BigDecimal average = total.divide(new BigDecimal(occurence), 2, RoundingMode.HALF_UP);
+		BigDecimal average = total.divide(new BigDecimal(occurence), TransactionsUtility.DEFAULT_SCALE,
+				RoundingMode.HALF_UP);
 		breakdown.setAverage(average);
 //		logger.debug("{} average was updated", breakdown.getKey());
 		return breakdown;
 	}
 
-	public static boolean breakdownsAreEqual(Breakdown breakdown, Breakdown newBreakdown) {
-		return areKeysEqual(breakdown.getKey(), newBreakdown.getKey())
-				&& areTypesEqual(breakdown.getType(), newBreakdown.getType());
+	public static Integer preCalculateTwoBreakdownOccurences(Breakdown a, OccurrenceDeterminant b) {
+		return Math.addExact(a.getOccurrence(), b.getOccurrenceChange());
+	}
+
+	public static boolean breakdownsAreEqual(BreakdownKey existing, BreakdownKey incoming) {
+		return areKeysEqual(existing.getKey(), incoming.getKey())
+				&& areTypesEqual(existing.getType(), incoming.getType());
+	}
+
+	public static boolean breakdownsAreEqual(Breakdown existing, Breakdown incoming) {
+		return areKeysEqual(existing.getKey(), incoming.getKey())
+				&& areTypesEqual(existing.getType(), incoming.getType());
 	}
 
 	public static boolean areKeysEqual(String key, String key1) {
