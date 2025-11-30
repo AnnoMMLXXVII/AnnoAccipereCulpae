@@ -3,6 +3,7 @@ package com.anno.accipere.culpae.model;
 import java.math.BigDecimal;
 
 import com.anno.accipere.culpae.constants.BREAKDOWN_TYPES;
+import com.anno.accipere.culpae.utils.ApplicationConstants.CRUD_ACTIONS;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -28,7 +29,7 @@ public class BreakdownAudit {
 	private BigDecimal total;
 	private BigDecimal average;
 	private BREAKDOWN_TYPES type;
-
+	private CRUD_ACTIONS action;
 	@Column(name = "TRANSACTION_ID")
 //	@JoinColumn(table = "TRANSACTION", name = "TRANSACTION_ID", foreignKey = @ForeignKey(name = "TRANSACTION_ID"))
 	private Long transactionId;

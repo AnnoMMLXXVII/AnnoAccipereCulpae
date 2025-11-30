@@ -32,20 +32,19 @@ public class ExpenseController {
 	private ExpenseFacade facade;
 
 	@GetMapping(value = "/", produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<List<Transaction>> getAllExpenses() {
+	public ResponseEntity<List<Transaction>> getAll() {
 		Optional<List<Transaction>> expenses = facade.getAllTransactions();
 		return ResponseHandler.ofListResponse(expenses);
 	}
 
-	@GetMapping(value = "/{transactionId}", produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<Transaction> getExpense(
-			@PathVariable(required = true, value = "transactionId") Long transactionId) {
-		Optional<Transaction> transaction = facade.getTransactionById(transactionId);
+	@GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+	public ResponseEntity<Transaction> getById(@PathVariable(required = true, value = "id") Long id) {
+		Optional<Transaction> transaction = facade.getTransactionById(id);
 		return ResponseHandler.ofEntityResponse(transaction);
 	}
 
 	@PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<List<Transaction>> insertExpense(@RequestBody(required = true) TransactionRequestObject expense) {
+	public ResponseEntity<List<Transaction>> create(@RequestBody(required = true) TransactionRequestObject expense) {
 		Optional<List<Transaction>> opt = facade.insertTransaction(expense);
 		ResponseHandler<Transaction> handler = optional -> {
 			if (optional.isPresent()) {
@@ -60,17 +59,15 @@ public class ExpenseController {
 		return handler.ofList(opt);
 	}
 
-	@PutMapping(value = "/{transactionId}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<Transaction> updateExpense(
-			@PathVariable(required = true, value = "transactionId") Long transactionId,
+	@PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+	public ResponseEntity<Transaction> update(@PathVariable(required = true, value = "id") Long transactionId,
 			@RequestBody(required = true) TransactionRequestObject expense) {
 		Optional<Transaction> transaction = facade.updateTransaction(transactionId, expense);
 		return ResponseHandler.ofEntityResponse(transaction);
 	}
 
 	@PatchMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<List<Transaction>> insertExpense(
-			@RequestBody(required = true) TransactionRequestObject[] expense) {
+	public ResponseEntity<List<Transaction>> create(@RequestBody(required = true) TransactionRequestObject[] expense) {
 		Optional<List<Transaction>> opt = facade.insertTransaction(expense);
 		ResponseHandler<Transaction> handler = optional -> {
 			if (optional.isPresent()) {

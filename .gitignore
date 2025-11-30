@@ -1,6 +1,7 @@
 # Compiled class file
 *.class
-
+#DS_STORE
+*.DS_Store
 # Log file
 *.log
 
