@@ -139,6 +139,48 @@ class ExpenseApiIntegrationTest {
 	}
 
 	@Test
+	void amountIsUnitPriceTimesQuantityWithNoTax() throws Exception {
+		// Tax was removed from the model: a client sending tax fields gets them ignored,
+		// and Amount is exactly Unit Price x Quantity.
+		Map<String, Object> r = water();
+		r.put("isTaxed", true);
+		r.put("taxed", true);
+		r.put("taxAmount", 5.00);
+		MvcResult res = postOne(r);
+		assertThat(res.getResponse().getStatus()).isEqualTo(201);
+		JsonNode saved = body(res).get(0);
+		assertThat(saved.get("amount").decimalValue()).isEqualByComparingTo("14.97");
+		assertThat(saved.has("isTaxed")).isFalse();
+		assertThat(saved.has("taxAmount")).isFalse();
+		assertThat(saved.has("taxUnit")).isFalse();
+		assertBreakdownsConsistent();
+	}
+
+	@Test
+	void sampleDataImportsCleanlyAndMatchesItsAmountColumn() throws Exception {
+		// The bundled sample JSON has no tax fields and imports in one request.
+		byte[] sample = getClass().getResourceAsStream("/static/sampleData.json").readAllBytes();
+		MvcResult res = mvc.perform(patch("/expense/").contentType(MediaType.APPLICATION_JSON).content(sample)).andReturn();
+		assertThat(res.getResponse().getStatus()).isEqualTo(201);
+		JsonNode rows = json.readTree(sample);
+		assertThat(rows.toString()).doesNotContain("taxed").doesNotContain("taxAmount");
+		assertThat(expenses.count()).isEqualTo(rows.size());
+
+		// Every Amount in the sample CSV equals Unit Price x Quantity.
+		String csv = new String(getClass().getResourceAsStream("/static/sampleData.csv").readAllBytes());
+		String[] lines = csv.split("\\R");
+		assertThat(lines[0]).isEqualTo("Date|Description|Quantity|Unit Price|Source|Category|Amount");
+		for (int i = 1; i < lines.length; i++) {
+			String[] c = lines[i].split("\\|");
+			BigDecimal qty = new BigDecimal(c[2]);
+			BigDecimal price = new BigDecimal(c[3].replace("$", "").replace(",", ""));
+			BigDecimal amount = new BigDecimal(c[6].replace("$", "").replace(",", ""));
+			assertThat(amount).as("CSV line %d", i + 1).isEqualByComparingTo(qty.multiply(price));
+		}
+		assertBreakdownsConsistent();
+	}
+
+	@Test
 	void amountWithUnevenAverageDoesNotFail() throws Exception {
 		// 3 x 3.33 = 9.99, average 3.33; and 10.00 / 3 previously threw ArithmeticException
 		assertThat(postOne(row("01/05/2025", "Pens", 3, 3.33, "Cash", "Office")).getResponse().getStatus()).isEqualTo(201);

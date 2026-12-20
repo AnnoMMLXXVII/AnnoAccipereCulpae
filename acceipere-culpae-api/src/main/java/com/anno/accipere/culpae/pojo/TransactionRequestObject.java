@@ -28,7 +28,7 @@ import lombok.Setter;
 /**
  * Raw Request Object<br>
  * Excludes amount field: Amount is always computed server-side (Unit Price *
- * Quantity, plus tax when taxed) and can never be set by the caller.
+ * Quantity) and can never be set by the caller. Tax is not tracked.
  * <p>
  * Validation rules mirror the grid spec:
  * <ul>
@@ -82,9 +82,6 @@ public class TransactionRequestObject {
 	@Size(max = LABEL_MAX, message = "source must be at most " + LABEL_MAX + " characters")
 	private String source;
 
-	@JsonAlias("taxed")
-	private Boolean taxed = Boolean.FALSE;
-	private BigDecimal taxAmount = BigDecimal.ZERO;
 
 	private static String today() {
 		return LocalDate.now().format(DateTimeFormatter.ofPattern(TransactionsUtility.TRANSACTION_REQUEST_DATE_FORMAT));
@@ -103,19 +100,6 @@ public class TransactionRequestObject {
 	@JsonSetter("quantity")
 	public void setQuantity(Integer quantity) {
 		this.quantity = Objects.isNull(quantity) ? Integer.valueOf(1) : quantity;
-	}
-
-	@JsonSetter("isTaxed")
-	public void setTaxed(Boolean isTaxed) {
-		if (Objects.isNull(isTaxed)) {
-			this.taxed = Boolean.FALSE;
-			this.taxAmount = BigDecimal.ZERO;
-		} else {
-			this.taxed = isTaxed;
-			if (!isTaxed.booleanValue()) {
-				this.taxAmount = BigDecimal.ZERO;
-			}
-		}
 	}
 
 	/** Rejects dates that match the shape but do not exist, e.g. 02/30/2025. */
