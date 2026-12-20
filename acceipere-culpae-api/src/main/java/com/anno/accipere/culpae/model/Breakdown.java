@@ -6,7 +6,10 @@ import com.anno.accipere.culpae.constants.BREAKDOWN_TYPES;
 
 import jakarta.annotation.Nonnull;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
+import jakarta.persistence.IdClass;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -15,6 +18,7 @@ import lombok.Setter;
 @Getter
 @NoArgsConstructor
 @Entity(name = "BREAKDOWNS")
+@IdClass(BreakdownId.class)
 public class Breakdown {
 	@Id
 	@Nonnull
@@ -22,6 +26,8 @@ public class Breakdown {
 	private Integer occurrence;
 	private BigDecimal total;
 	private BigDecimal average;
+	@Id
+	@Enumerated(EnumType.STRING)
 	private BREAKDOWN_TYPES type;
 	
 //	private BigDecimal monthlyBudget; // money left to spend this month

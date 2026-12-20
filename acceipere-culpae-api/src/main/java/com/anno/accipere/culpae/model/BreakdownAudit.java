@@ -7,6 +7,8 @@ import com.anno.accipere.culpae.utils.ApplicationConstants.CRUD_ACTIONS;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -28,7 +30,9 @@ public class BreakdownAudit {
 	private Integer occurrence;
 	private BigDecimal total;
 	private BigDecimal average;
+	@Enumerated(EnumType.STRING)
 	private BREAKDOWN_TYPES type;
+	@Enumerated(EnumType.STRING)
 	private CRUD_ACTIONS action;
 	@Column(name = "TRANSACTION_ID")
 //	@JoinColumn(table = "TRANSACTION", name = "TRANSACTION_ID", foreignKey = @ForeignKey(name = "TRANSACTION_ID"))

@@ -55,6 +55,10 @@ public class TransactionsUtility {
 	public static Transaction mapObjectToDTO(TransactionRequestObject object) {
 		ObjectMapper mapper = new ObjectMapper();
 		Transaction t = mapper.convertValue(object, Transaction.class);
+		// Normalise free-text fields so "Chase " and "Chase" land in the same breakdown.
+		t.setDescription(StringUtils.trim(t.getDescription()));
+		t.setCategory(StringUtils.trim(t.getCategory()));
+		t.setSource(StringUtils.trim(t.getSource()));
 		t.setAmount(calculateTotalAmount(object.getQuantity(), object.getItemPrice()));
 		if (Objects.isNull(t.getIsTaxed())) {
 			t.setIsTaxed(Boolean.FALSE);
@@ -69,6 +73,23 @@ public class TransactionsUtility {
 		}
 		t.setTaxUnit(TAX_UNITS.DOLLAR.name());
 		return t;
+	}
+
+	/**
+	 * Identity of a row for duplicate detection during CSV re-import. Two rows
+	 * with the same date, description, unit price, quantity, category, source and
+	 * taxed flag are treated as the same purchase. Text is compared
+	 * case-insensitively and prices numerically (4.9 == 4.90).
+	 */
+	public static String duplicateSignature(Transaction t) {
+		return String.join("\u0000",
+				StringUtils.defaultString(t.getDate()).trim(),
+				StringUtils.lowerCase(StringUtils.trim(t.getDescription())),
+				Objects.isNull(t.getItemPrice()) ? "" : t.getItemPrice().stripTrailingZeros().toPlainString(),
+				String.valueOf(t.getQuantity()),
+				StringUtils.lowerCase(StringUtils.trim(t.getCategory())),
+				StringUtils.lowerCase(StringUtils.trim(t.getSource())),
+				String.valueOf(Boolean.TRUE.equals(t.getIsTaxed())));
 	}
 
 	/**
