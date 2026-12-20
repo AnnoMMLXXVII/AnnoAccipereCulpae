@@ -1,0 +1,22 @@
+meta {
+  name: Invalid row (see errors)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/expense/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "date": "02/30/2026",
+    "description": "",
+    "quantity": 1.5,
+    "price": -1,
+    "source": "Cash",
+    "category": "Food"
+  }
+}

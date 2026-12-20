@@ -1,0 +1,26 @@
+meta {
+  name: Create expense
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/expense/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "date": "12/20/2026",
+    "description": "WF Water",
+    "quantity": 3,
+    "price": 4.99,
+    "source": "Chase",
+    "category": "Grocery"
+  }
+}
+
+docs {
+  Amount is computed by the server (Unit Price x Quantity). Omit quantity to default to 1.
+}
