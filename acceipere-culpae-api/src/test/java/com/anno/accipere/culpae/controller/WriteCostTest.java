@@ -22,9 +22,12 @@ import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
-import com.anno.accipere.culpae.respository.BreakdownAuditRepository;
-import com.anno.accipere.culpae.respository.BreakdownRepository;
-import com.anno.accipere.culpae.respository.ExpenseRepository;
+import com.anno.accipere.culpae.respository.AllAudits;
+import com.anno.accipere.culpae.respository.AllBreakdowns;
+import com.anno.accipere.culpae.respository.AllExpenses;
+import com.anno.accipere.culpae.respository.AppUserRepository;
+import com.anno.accipere.culpae.testsupport.TestUsers;
+import org.springframework.web.context.WebApplicationContext;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import jakarta.persistence.EntityManagerFactory;
@@ -40,12 +43,14 @@ import jakarta.persistence.EntityManagerFactory;
 @ActiveProfiles("h2")
 class WriteCostTest {
 
-	@Autowired MockMvc mvc;
+	MockMvc mvc;
+	@Autowired WebApplicationContext context;
+	@Autowired AppUserRepository users;
 	@Autowired ObjectMapper json;
 	@Autowired EntityManagerFactory emf;
-	@Autowired ExpenseRepository expenses;
-	@Autowired BreakdownRepository breakdowns;
-	@Autowired BreakdownAuditRepository audits;
+	@Autowired AllExpenses expenses;
+	@Autowired AllBreakdowns breakdowns;
+	@Autowired AllAudits audits;
 
 	Statistics stats;
 
@@ -54,6 +59,8 @@ class WriteCostTest {
 		audits.deleteAll();
 		breakdowns.deleteAll();
 		expenses.deleteAll();
+		users.deleteAll();
+		mvc = TestUsers.mvcAs(context, TestUsers.create(users, "owner@example.test"));
 		stats = emf.unwrap(SessionFactory.class).getStatistics();
 	}
 

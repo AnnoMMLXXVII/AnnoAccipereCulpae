@@ -1,10 +1,14 @@
 package com.anno.accipere.culpae.model;
 
 import java.math.BigDecimal;
+import java.util.UUID;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import com.anno.accipere.culpae.constants.BREAKDOWN_TYPES;
 
 import jakarta.annotation.Nonnull;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -20,6 +24,11 @@ import lombok.Setter;
 @Entity(name = "BREAKDOWNS")
 @IdClass(BreakdownId.class)
 public class Breakdown {
+	/** Owner. Part of the key, so two users can both have a "Rent" category. */
+	@Id
+	@JsonIgnore
+	@Column(name = "USER_ID", nullable = false)
+	private UUID userId;
 	@Id
 	@Nonnull
 	private String key;

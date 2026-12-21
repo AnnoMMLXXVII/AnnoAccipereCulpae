@@ -1,6 +1,9 @@
 package com.anno.accipere.culpae.model;
 
 import java.math.BigDecimal;
+import java.util.UUID;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.annotation.Nonnull;
 import jakarta.persistence.Column;
@@ -22,8 +25,8 @@ import lombok.ToString;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity(name = "TRANSACTION")
-// Date index: CSV re-import looks up existing rows by date.
-@Table(indexes = @Index(name = "IDX_TRANSACTION_DATE", columnList = "date"))
+// (user, date) index: every read is per user, and CSV re-import looks rows up by date.
+@Table(indexes = @Index(name = "IDX_TRANSACTION_USER_DATE", columnList = "user_id, date"))
 @ToString
 /**
  * Object that will be inserted in the database
@@ -35,6 +38,13 @@ public class Transaction {
 	@SequenceGenerator(name = "transaction_seq", sequenceName = "transaction_seq", allocationSize = 50)
 	@Column(name = "TRANSACTION_ID")
 	private Long transactionId;
+	/**
+	 * Owner of the row. Always set by the server from the signed-in session, never
+	 * read from a request, and never sent back to the client.
+	 */
+	@JsonIgnore
+	@Column(name = "USER_ID", nullable = false, updatable = false)
+	private UUID userId;
 //	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "MM-dd-yyyy")
 //	private Date date;
 	@Nonnull

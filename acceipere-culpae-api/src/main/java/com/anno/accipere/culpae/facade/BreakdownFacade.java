@@ -35,7 +35,7 @@ import com.anno.accipere.culpae.utils.TransactionsUtility;
 
 /**
  * Keeps the BREAKDOWNS totals and the BREAKDOWNS_AUDIT ledger in step with the
- * transactions. Every change goes through {@link #post}, which updates the
+ * transactions, separately for each user. Every change goes through {@link #post}, which updates the
  * breakdown rows and writes one signed audit row per breakdown touched, so the
  * audit trail always explains the totals exactly.
  * <p>
@@ -62,30 +62,34 @@ public class BreakdownFacade {
 	// ---------------------------------------------------------------- reads
 
 	@Transactional(readOnly = true)
-	public Optional<List<Breakdown>> getAllBreakdowns() {
-		return Optional.of(repository.findAll());
+	public Optional<List<Breakdown>> getAllBreakdowns(UUID userId) {
+		return Optional.of(repository.findByUserId(Objects.requireNonNull(userId)));
 	}
 
-	public Optional<List<Breakdown>> getAllBreakdownsBy(BREAKDOWN_TYPES type) {
-		return Optional.of(repository.findByType(type));
+	@Transactional(readOnly = true)
+	public Optional<List<Breakdown>> getAllBreakdownsBy(UUID userId, BREAKDOWN_TYPES type) {
+		return Optional.of(repository.findByUserIdAndType(Objects.requireNonNull(userId), type));
 	}
 
-	/** The whole audit trail, oldest first. */
-	public Optional<List<BreakdownAudit>> getAllBreakdownAudit() {
-		return Optional.of(auditRepository.findAllByOrderByCreatedAtAsc());
+	/** The user's whole audit trail, oldest first. */
+	@Transactional(readOnly = true)
+	public Optional<List<BreakdownAudit>> getAllBreakdownAudit(UUID userId) {
+		return Optional.of(auditRepository.findByUserIdOrderByCreatedAtAsc(Objects.requireNonNull(userId)));
 	}
 
-	/** One transaction's audit trail, oldest first. */
-	public Optional<List<BreakdownAudit>> getBreakdownAuditByTransactionId(Long transactionId) {
-		return Optional.of(auditRepository.findByTransactionIdOrderByCreatedAtAsc(transactionId));
+	/** One of the user's transactions' audit trail, oldest first. */
+	@Transactional(readOnly = true)
+	public Optional<List<BreakdownAudit>> getBreakdownAuditByTransactionId(UUID userId, Long transactionId) {
+		return Optional.of(auditRepository.findByUserIdAndTransactionIdOrderByCreatedAtAsc(Objects.requireNonNull(userId),
+				transactionId));
 	}
 
 	// ---------------------------------------------------------------- writes
 
 	/** New transactions: adds them to the totals and writes ADD rows. */
 	@Transactional
-	public void recordInsert(List<Transaction> inserted) {
-		post(inserted.stream().map(t -> new Change(t, 1)).toList(), CRUD_ACTIONS.ADD);
+	public void recordInsert(UUID userId, List<Transaction> inserted) {
+		post(userId, inserted.stream().map(t -> new Change(t, 1)).toList(), CRUD_ACTIONS.ADD);
 	}
 
 	/**
@@ -93,14 +97,14 @@ public class BreakdownFacade {
 	 * UPDATE rows for both (old ones negative), under one change id.
 	 */
 	@Transactional
-	public void recordUpdate(Transaction before, Transaction after) {
-		post(List.of(new Change(before, -1), new Change(after, 1)), CRUD_ACTIONS.UPDATE);
+	public void recordUpdate(UUID userId, Transaction before, Transaction after) {
+		post(userId, List.of(new Change(before, -1), new Change(after, 1)), CRUD_ACTIONS.UPDATE);
 	}
 
 	/** Deleted transaction: removes it from the totals and writes DELETE rows. */
 	@Transactional
-	public void recordDelete(Transaction deleted) {
-		post(List.of(new Change(deleted, -1)), CRUD_ACTIONS.DELETE);
+	public void recordDelete(UUID userId, Transaction deleted) {
+		post(userId, List.of(new Change(deleted, -1)), CRUD_ACTIONS.DELETE);
 	}
 
 	private record Change(Transaction transaction, int sign) {
@@ -110,7 +114,14 @@ public class BreakdownFacade {
 		return type.name() + "|" + key.trim().toLowerCase(Locale.ROOT);
 	}
 
-	private void post(List<Change> changes, CRUD_ACTIONS action) {
+	private void post(UUID userId, List<Change> changes, CRUD_ACTIONS action) {
+		Objects.requireNonNull(userId, "User id is null!");
+		for (Change c : changes) {
+			// Defence in depth: a change can only ever touch its owner's totals.
+			if (!userId.equals(c.transaction().getUserId())) {
+				throw new IllegalStateException("Transaction does not belong to the user");
+			}
+		}
 		String changeId = UUID.randomUUID().toString();
 		// Load only the breakdown rows these changes touch (at most 4 per transaction),
 		// not the whole table: a full load cost time on every write as the table grew.
@@ -126,7 +137,7 @@ public class BreakdownFacade {
 		Map<String, Breakdown> byKey = new HashMap<>();
 		Set<Breakdown> existing = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
 		if (!lowerKeys.isEmpty()) {
-			for (Breakdown b : repository.findByLowerKeyIn(lowerKeys)) {
+			for (Breakdown b : repository.findByUserIdAndLowerKeyIn(userId, lowerKeys)) {
 				byKey.putIfAbsent(lookupKey(b.getType(), b.getKey()), b);
 				existing.add(b);
 			}
@@ -151,6 +162,7 @@ public class BreakdownFacade {
 						continue;
 					}
 					b = new Breakdown();
+					b.setUserId(userId);
 					b.setKey(key);
 					b.setType(type);
 					b.setOccurrence(0);
@@ -163,7 +175,7 @@ public class BreakdownFacade {
 				b.setOccurrence(b.getOccurrence() + dq);
 				b.setTotal(b.getTotal().add(da).setScale(TransactionsUtility.DEFAULT_SCALE, RoundingMode.HALF_UP));
 				touched.add(b);
-				ledger.add(auditRow(b.getKey(), type, dq, da, quantity, amount, action, t.getTransactionId(), changeId));
+				ledger.add(auditRow(userId, b.getKey(), type, dq, da, quantity, amount, action, t.getTransactionId(), changeId));
 			}
 		}
 
@@ -184,9 +196,10 @@ public class BreakdownFacade {
 		auditRepository.saveAll(ledger);
 	}
 
-	private static BreakdownAudit auditRow(String key, BREAKDOWN_TYPES type, int occurrence, BigDecimal total,
+	private static BreakdownAudit auditRow(UUID userId, String key, BREAKDOWN_TYPES type, int occurrence, BigDecimal total,
 			int quantity, BigDecimal amount, CRUD_ACTIONS action, Long transactionId, String changeId) {
 		BreakdownAudit a = new BreakdownAudit();
+		a.setUserId(userId);
 		a.setKey(key);
 		a.setType(type);
 		a.setOccurrence(occurrence);

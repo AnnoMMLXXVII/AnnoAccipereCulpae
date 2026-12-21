@@ -1,6 +1,7 @@
 package com.anno.accipere.culpae.model;
 
 import java.io.Serializable;
+import java.util.UUID;
 
 import com.anno.accipere.culpae.constants.BREAKDOWN_TYPES;
 
@@ -10,7 +11,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 /**
- * Primary key of a breakdown row: the key text AND its type. With the key alone,
+ * Primary key of a breakdown row: the owner, the key text AND its type. With the key alone,
  * a category and a description that share a name (e.g. "Rent" in the sample
  * data) overwrote each other's totals.
  */
@@ -20,6 +21,7 @@ import lombok.NoArgsConstructor;
 @EqualsAndHashCode
 public class BreakdownId implements Serializable {
 	private static final long serialVersionUID = 1L;
+	private UUID userId;
 	private String key;
 	private BREAKDOWN_TYPES type;
 }

@@ -1,0 +1,37 @@
+meta {
+  name: Sign in
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{email}}",
+    "password": "{{password}}"
+  }
+}
+
+script:post-response {
+  const cookies = [].concat(res.getHeader('set-cookie') || []);
+  for (const c of cookies) {
+    const m = /^XSRF-TOKEN=([^;]*)/.exec(c);
+    if (m) bru.setVar('xsrf', m[1]);
+  }
+}
+
+tests {
+  test("signed in", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().email).to.equal(bru.getEnvVar('email'));
+  });
+}
+
+docs {
+  The sandbox account is created at startup with the sample data (see application-sandbox.properties).
+}

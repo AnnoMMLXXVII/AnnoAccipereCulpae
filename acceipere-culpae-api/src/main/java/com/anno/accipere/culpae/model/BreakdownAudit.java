@@ -2,10 +2,12 @@ package com.anno.accipere.culpae.model;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.UUID;
 
 import org.hibernate.annotations.CreationTimestamp;
 
 import com.anno.accipere.culpae.constants.BREAKDOWN_TYPES;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.anno.accipere.culpae.utils.ApplicationConstants.CRUD_ACTIONS;
 
 import jakarta.persistence.Column;
@@ -15,6 +17,8 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
+import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -34,11 +38,18 @@ import lombok.Setter;
 @Getter
 @NoArgsConstructor
 @Entity(name = "BREAKDOWNS_AUDIT")
+@Table(indexes = { @Index(name = "IDX_AUDIT_USER_TXN", columnList = "user_id, transaction_id"),
+		@Index(name = "IDX_AUDIT_USER_CREATED", columnList = "user_id, created_at") })
 public class BreakdownAudit {
 
 	@Id()
 	@GeneratedValue(strategy = GenerationType.UUID)
 	private String auditId;
+
+	/** Owner, copied from the transaction. Never sent to the client. */
+	@JsonIgnore
+	@Column(name = "USER_ID", nullable = false, updatable = false)
+	private UUID userId;
 
 	private String key;
 	private Integer occurrence;

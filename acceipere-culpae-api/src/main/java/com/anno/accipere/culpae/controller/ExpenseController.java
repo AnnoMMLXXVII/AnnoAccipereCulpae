@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.anno.accipere.culpae.auth.CurrentUser;
 import com.anno.accipere.culpae.facade.ExpenseFacade;
 import com.anno.accipere.culpae.model.Transaction;
 import com.anno.accipere.culpae.pojo.TransactionRequestObject;
@@ -38,22 +39,26 @@ public class ExpenseController {
 	@Autowired(required = true)
 	private TransactionRequestValidator validator;
 
+	/** Every call is scoped to the signed-in user. Another user's ids look like they don't exist (404). */
+	@Autowired(required = true)
+	private CurrentUser currentUser;
+
 	@GetMapping(value = "/", produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<List<Transaction>> getAll() {
-		Optional<List<Transaction>> expenses = facade.getAllTransactions();
+		Optional<List<Transaction>> expenses = facade.getAllTransactions(currentUser.id());
 		return ResponseHandler.ofListResponse(expenses);
 	}
 
 	@GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<Transaction> getById(@PathVariable(required = true, value = "id") Long id) {
-		Optional<Transaction> transaction = facade.getTransactionById(id);
+		Optional<Transaction> transaction = facade.getTransactionById(currentUser.id(), id);
 		return ResponseHandler.ofEntityResponse(transaction);
 	}
 
 	@PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<List<Transaction>> create(@RequestBody(required = true) TransactionRequestObject expense) {
 		validator.validateOne(expense);
-		Optional<List<Transaction>> opt = facade.insertTransaction(expense);
+		Optional<List<Transaction>> opt = facade.insertTransaction(currentUser.id(), expense);
 		ResponseHandler<Transaction> handler = optional -> {
 			if (optional.isPresent()) {
 				if (optional.get().isEmpty()) {
@@ -71,20 +76,20 @@ public class ExpenseController {
 	public ResponseEntity<Transaction> update(@PathVariable(required = true, value = "id") Long transactionId,
 			@RequestBody(required = true) TransactionRequestObject expense) {
 		validator.validateOne(expense);
-		Optional<Transaction> transaction = facade.updateTransaction(transactionId, expense);
+		Optional<Transaction> transaction = facade.updateTransaction(currentUser.id(), transactionId, expense);
 		return ResponseHandler.ofEntityResponse(transaction);
 	}
 
 	/**
 	 * Bulk insert, used by CSV import. Rows already in the database are skipped
-	 * (see {@link ExpenseFacade#insertTransaction(boolean, TransactionRequestObject...)}),
+	 * (see {@link ExpenseFacade#insertTransaction(java.util.UUID, boolean, TransactionRequestObject...)}),
 	 * and the skipped count is returned in the {@value #SKIPPED_HEADER} header.
 	 * Returns 201 with the new rows, or 204 if every row was already present.
 	 */
 	@PatchMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<List<Transaction>> create(@RequestBody(required = true) TransactionRequestObject[] expense) {
 		validator.validateMany(expense);
-		ExpenseFacade.InsertResult result = facade.insertTransaction(true, expense);
+		ExpenseFacade.InsertResult result = facade.insertTransaction(currentUser.id(), true, expense);
 		String skipped = String.valueOf(result.skippedDuplicates());
 		List<Transaction> inserted = result.inserted().orElseGet(ArrayList::new);
 		if (inserted.isEmpty()) {
@@ -96,7 +101,7 @@ public class ExpenseController {
 	/** Deletes one row. 204 on success, 404 if the id does not exist. */
 	@DeleteMapping(value = "/{id}")
 	public ResponseEntity<Void> delete(@PathVariable(required = true, value = "id") Long transactionId) {
-		if (facade.deleteTransaction(transactionId)) {
+		if (facade.deleteTransaction(currentUser.id(), transactionId)) {
 			return ResponseEntity.noContent().build();
 		}
 		return ResponseEntity.notFound().build();
