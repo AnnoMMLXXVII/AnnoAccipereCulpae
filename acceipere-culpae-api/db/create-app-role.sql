@@ -18,6 +18,8 @@ GRANT USAGE ON SCHEMA public TO accipere_app;
 -- Grants on the tables, if the migrations have already created them.
 SELECT 'GRANT SELECT, INSERT, UPDATE, DELETE ON transaction, breakdowns, breakdowns_audit, email_token TO accipere_app'
 WHERE to_regclass('public.email_token') IS NOT NULL \gexec
+SELECT 'GRANT SELECT, INSERT, UPDATE, DELETE ON passkey_credential TO accipere_app'
+WHERE to_regclass('public.passkey_credential') IS NOT NULL \gexec
 SELECT 'GRANT SELECT, INSERT, UPDATE ON app_user TO accipere_app'
 WHERE to_regclass('public.app_user') IS NOT NULL \gexec
 SELECT 'GRANT USAGE, SELECT ON SEQUENCE transaction_seq TO accipere_app'

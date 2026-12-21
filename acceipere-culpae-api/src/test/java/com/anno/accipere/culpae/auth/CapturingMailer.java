@@ -13,6 +13,7 @@ public class CapturingMailer implements AccountMailer {
 
 	public final Map<String, String> verificationTokens = new ConcurrentHashMap<>();
 	public final Map<String, Integer> alreadyRegistered = new ConcurrentHashMap<>();
+	public final Map<String, String> passkeyAdded = new ConcurrentHashMap<>();
 
 	@Override
 	public void sendVerification(String email, String token) {
@@ -22,5 +23,10 @@ public class CapturingMailer implements AccountMailer {
 	@Override
 	public void sendAlreadyRegistered(String email) {
 		alreadyRegistered.merge(email, 1, Integer::sum);
+	}
+
+	@Override
+	public void sendPasskeyAdded(String email, String label) {
+		passkeyAdded.put(email, label);
 	}
 }

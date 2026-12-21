@@ -28,6 +28,8 @@
 	</scm>
 	<properties>
 		<java.version>21</java.version>
+		<!-- webauthn4j 0.30 needs Jackson 2.20 (Boot 3.4 ships 2.18; 2.20 is backward compatible). -->
+		<jackson-bom.version>2.20.1</jackson-bom.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -93,6 +95,12 @@
 			<artifactId>bcprov-jdk18on</artifactId>
 			<version>1.87</version>
 		</dependency>
+		<!-- Passkeys (WebAuthn): verifies registrations and sign-ins. -->
+		<dependency>
+			<groupId>com.webauthn4j</groupId>
+			<artifactId>webauthn4j-core</artifactId>
+			<version>0.30.3.RELEASE</version>
+		</dependency>
 		<!-- Reviewed, versioned schema changes instead of Hibernate auto-update. -->
 		<dependency>
 			<groupId>org.flywaydb</groupId>
@@ -105,6 +113,13 @@
 		<dependency>
 			<groupId>org.springframework.security</groupId>
 			<artifactId>spring-security-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<!-- Software authenticator for passkey tests. -->
+		<dependency>
+			<groupId>com.webauthn4j</groupId>
+			<artifactId>webauthn4j-test</artifactId>
+			<version>0.30.3.RELEASE</version>
 			<scope>test</scope>
 		</dependency>
 		<dependency>

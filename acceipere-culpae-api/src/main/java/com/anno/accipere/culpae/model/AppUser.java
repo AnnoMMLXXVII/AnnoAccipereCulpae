@@ -42,9 +42,21 @@ public class AppUser {
 	@Column(name = "CREATED_AT", nullable = false, updatable = false)
 	private Instant createdAt;
 
+	/**
+	 * Random, opaque WebAuthn user handle (base64url of 32 random bytes), given to
+	 * authenticators instead of the email or database id. Created with the first passkey.
+	 */
+	@Column(name = "WEBAUTHN_USER_HANDLE", unique = true, length = 64)
+	private String webauthnUserHandle;
+
 	/** Set to block sign-in without deleting the account or its data. */
 	@Column(name = "DISABLED_AT")
 	private Instant disabledAt;
+
+	/** Verified and not disabled: may sign in with a passkey. */
+	public boolean isActive() {
+		return emailVerifiedAt != null && disabledAt == null;
+	}
 
 	public boolean canSignIn() {
 		return emailVerifiedAt != null && disabledAt == null && passwordHash != null;
