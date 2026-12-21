@@ -1,0 +1,26 @@
+meta {
+  name: Get CSRF token
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/auth/csrf
+  body: none
+  auth: none
+}
+
+script:post-response {
+  const cookies = [].concat(res.getHeader('set-cookie') || []);
+  for (const c of cookies) {
+    const m = /^XSRF-TOKEN=([^;]*)/.exec(c);
+    if (m) bru.setVar('xsrf', m[1]);
+  }
+}
+
+tests {
+  test("sets the CSRF cookie", function() {
+    expect(res.getStatus()).to.equal(204);
+    expect(bru.getVar('xsrf')).to.be.a('string');
+  });
+}

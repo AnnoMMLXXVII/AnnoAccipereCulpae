@@ -28,9 +28,12 @@ import org.springframework.test.web.servlet.MvcResult;
 
 import com.anno.accipere.culpae.model.Breakdown;
 import com.anno.accipere.culpae.model.Transaction;
-import com.anno.accipere.culpae.respository.BreakdownAuditRepository;
-import com.anno.accipere.culpae.respository.BreakdownRepository;
-import com.anno.accipere.culpae.respository.ExpenseRepository;
+import com.anno.accipere.culpae.respository.AllAudits;
+import com.anno.accipere.culpae.respository.AllBreakdowns;
+import com.anno.accipere.culpae.respository.AllExpenses;
+import com.anno.accipere.culpae.respository.AppUserRepository;
+import com.anno.accipere.culpae.testsupport.TestUsers;
+import org.springframework.web.context.WebApplicationContext;
 import com.anno.accipere.culpae.utils.BreakdownsUtility;
 import com.anno.accipere.culpae.constants.BREAKDOWN_TYPES;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -46,17 +49,21 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 @ActiveProfiles("h2")
 class ExpenseApiIntegrationTest {
 
-	@Autowired MockMvc mvc;
+	MockMvc mvc;
+	@Autowired WebApplicationContext context;
+	@Autowired AppUserRepository users;
 	@Autowired ObjectMapper json;
-	@Autowired ExpenseRepository expenses;
-	@Autowired BreakdownRepository breakdowns;
-	@Autowired BreakdownAuditRepository audits;
+	@Autowired AllExpenses expenses;
+	@Autowired AllBreakdowns breakdowns;
+	@Autowired AllAudits audits;
 
 	@BeforeEach
 	void clean() {
 		audits.deleteAll();
 		breakdowns.deleteAll();
 		expenses.deleteAll();
+		users.deleteAll();
+		mvc = TestUsers.mvcAs(context, TestUsers.create(users, "owner@example.test"));
 	}
 
 	// ---------- helpers ----------

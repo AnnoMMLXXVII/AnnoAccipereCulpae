@@ -25,9 +25,12 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import com.anno.accipere.culpae.model.Breakdown;
 import com.anno.accipere.culpae.model.BreakdownAudit;
-import com.anno.accipere.culpae.respository.BreakdownAuditRepository;
-import com.anno.accipere.culpae.respository.BreakdownRepository;
-import com.anno.accipere.culpae.respository.ExpenseRepository;
+import com.anno.accipere.culpae.respository.AllAudits;
+import com.anno.accipere.culpae.respository.AllBreakdowns;
+import com.anno.accipere.culpae.respository.AllExpenses;
+import com.anno.accipere.culpae.respository.AppUserRepository;
+import com.anno.accipere.culpae.testsupport.TestUsers;
+import org.springframework.web.context.WebApplicationContext;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -42,17 +45,21 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 @ActiveProfiles("h2")
 class AuditTrailTest {
 
-	@Autowired MockMvc mvc;
+	MockMvc mvc;
+	@Autowired WebApplicationContext context;
+	@Autowired AppUserRepository users;
 	@Autowired ObjectMapper json;
-	@Autowired ExpenseRepository expenses;
-	@Autowired BreakdownRepository breakdowns;
-	@Autowired BreakdownAuditRepository audits;
+	@Autowired AllExpenses expenses;
+	@Autowired AllBreakdowns breakdowns;
+	@Autowired AllAudits audits;
 
 	@BeforeEach
 	void clean() {
 		audits.deleteAll();
 		breakdowns.deleteAll();
 		expenses.deleteAll();
+		users.deleteAll();
+		mvc = TestUsers.mvcAs(context, TestUsers.create(users, "owner@example.test"));
 	}
 
 	static Map<String, Object> row(String date, String desc, int qty, double price, String source, String category) {

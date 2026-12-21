@@ -1,0 +1,10 @@
+headers {
+  X-XSRF-TOKEN: {{xsrf}}
+}
+
+docs {
+  Every call needs a signed-in session and, for writes, the CSRF token.
+  Run "00a Get CSRF token" then "00b Sign in" first. Bruno keeps the session
+  and CSRF cookies itself; the scripts copy the CSRF token into the
+  X-XSRF-TOKEN header that the collection sends with every request.
+}
