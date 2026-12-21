@@ -2,8 +2,6 @@ package com.anno.accipere.culpae.model;
 
 import java.math.BigDecimal;
 
-import com.anno.accipere.culpae.constants.TAX_UNITS;
-
 import jakarta.annotation.Nonnull;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -43,8 +41,6 @@ public class Transaction {
 	private String category;
 	@Nonnull
 	private String source;
+	/** Unit Price x Quantity, always computed server-side. */
 	private BigDecimal amount;
-	private Boolean isTaxed = false;
-	private BigDecimal taxAmount = BigDecimal.ZERO;
-	private String taxUnit = TAX_UNITS.DOLLAR.name();
 }

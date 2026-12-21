@@ -4,7 +4,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 38.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Gas"
   },
@@ -13,7 +12,6 @@
     "description": "WF Water",
     "quantity": 3,
     "price": 4.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -22,7 +20,6 @@
     "description": "BJs Flossups",
     "quantity": 1,
     "price": 8.79,
-    "taxed": false,
     "source": "Chase",
     "category": "Product"
   },
@@ -31,7 +28,6 @@
     "description": "Silk Soy",
     "quantity": 1,
     "price": 6.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -40,7 +36,6 @@
     "description": "Bertolli Alf",
     "quantity": 1,
     "price": 15.96,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -49,7 +44,6 @@
     "description": "Saiki Kusuo Plush",
     "quantity": 1,
     "price": 38.95,
-    "taxed": false,
     "source": "Chase",
     "category": "Merchandise"
   },
@@ -58,7 +52,6 @@
     "description": "YouTube (Jev)",
     "quantity": 1,
     "price": 4.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -67,7 +60,6 @@
     "description": "WF Water",
     "quantity": 3,
     "price": 4.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -76,7 +68,6 @@
     "description": "Arm & Hammer (Toothpaste)",
     "quantity": 1,
     "price": 6.99,
-    "taxed": true,
     "source": "Chase",
     "category": "Product"
   },
@@ -85,7 +76,6 @@
     "description": "Family Dollar",
     "quantity": 1,
     "price": 4.95,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -94,7 +84,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 32.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Gas"
   },
@@ -103,7 +92,6 @@
     "description": "Mezzetta Jalapeno",
     "quantity": 1,
     "price": 3.79,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -112,7 +100,6 @@
     "description": "Google (Storage)",
     "quantity": 1,
     "price": 10.61,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Technology"
   },
@@ -121,7 +108,6 @@
     "description": "Tofu",
     "quantity": 1,
     "price": 3.79,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -130,7 +116,6 @@
     "description": "Spotify",
     "quantity": 1,
     "price": 16.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -139,7 +124,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 5.31,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -148,7 +132,6 @@
     "description": "ChatGpt",
     "quantity": 1,
     "price": 20.0,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Technology"
   },
@@ -157,7 +140,6 @@
     "description": "Rocket",
     "quantity": 1,
     "price": 10.63,
-    "taxed": false,
     "source": "Citizens",
     "category": "Technology"
   },
@@ -166,7 +148,6 @@
     "description": "6 Cheese Ital Blend",
     "quantity": 1,
     "price": 2.29,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -175,7 +156,6 @@
     "description": "Siracha",
     "quantity": 1,
     "price": 6.19,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -184,7 +164,6 @@
     "description": "Hot Italian Sausage",
     "quantity": 2,
     "price": 4.49,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -193,7 +172,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.79,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -202,7 +180,6 @@
     "description": "EZ MA Pass",
     "quantity": 1,
     "price": 43.96,
-    "taxed": false,
     "source": "Discover",
     "category": "Transport"
   },
@@ -211,7 +188,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 5.35,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -220,7 +196,6 @@
     "description": "Hulu",
     "quantity": 1,
     "price": 26.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -229,7 +204,6 @@
     "description": "Anytime Fitness",
     "quantity": 1,
     "price": 19.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Health"
   },
@@ -238,7 +212,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 1.76,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -247,7 +220,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 45.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Gas"
   },
@@ -256,7 +228,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.79,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -265,7 +236,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.39,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -274,7 +244,6 @@
     "description": "Anytime Fitness (Fee)",
     "quantity": 1,
     "price": 25.0,
-    "taxed": false,
     "source": "Discover",
     "category": "Health"
   },
@@ -283,7 +252,6 @@
     "description": "Nellos Pizza",
     "quantity": 1,
     "price": 64.82,
-    "taxed": false,
     "source": "Discover",
     "category": "Food"
   },
@@ -292,7 +260,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 5.31,
-    "taxed": false,
     "source": "Discover",
     "category": "Food"
   },
@@ -301,7 +268,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.39,
-    "taxed": true,
     "source": "Discover",
     "category": "Food"
   },
@@ -310,7 +276,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 5.4,
-    "taxed": false,
     "source": "Discover",
     "category": "Food"
   },
@@ -319,7 +284,6 @@
     "description": "Fun City Trampoline",
     "quantity": 1,
     "price": 19.0,
-    "taxed": false,
     "source": "Discover",
     "category": "Entertainment"
   },
@@ -328,7 +292,6 @@
     "description": "Jame's Ryan - Hot Wheel Gift",
     "quantity": 1,
     "price": 20.0,
-    "taxed": false,
     "source": "Cash",
     "category": "Product"
   },
@@ -337,7 +300,6 @@
     "description": "Boneless Chicken Thighs",
     "quantity": 1,
     "price": 21.91,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -346,7 +308,6 @@
     "description": "Hot Italian Sausage",
     "quantity": 2,
     "price": 4.49,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -355,7 +316,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.79,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -364,7 +324,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 0.89,
-    "taxed": true,
     "source": "Discover",
     "category": "Food"
   },
@@ -373,7 +332,6 @@
     "description": "Lexus Loan",
     "quantity": 1,
     "price": 695.48,
-    "taxed": false,
     "source": "Citizens",
     "category": "Car"
   },
@@ -382,7 +340,6 @@
     "description": "Shells",
     "quantity": 1,
     "price": 60.01,
-    "taxed": false,
     "source": "Discover",
     "category": "Gas"
   },
@@ -391,7 +348,6 @@
     "description": "Comcast",
     "quantity": 1,
     "price": 161.88,
-    "taxed": false,
     "source": "Chase",
     "category": "Internet"
   },
@@ -400,7 +356,6 @@
     "description": "Attleboro Ice & Oil",
     "quantity": 1,
     "price": 564.28,
-    "taxed": false,
     "source": "Chase",
     "category": "Utility"
   },
@@ -409,7 +364,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 4.39,
-    "taxed": false,
     "source": "Discover",
     "category": "Food"
   },
@@ -418,7 +372,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.79,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -427,7 +380,6 @@
     "description": "SB Shredded Cheese",
     "quantity": 1,
     "price": 2.29,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -436,7 +388,6 @@
     "description": "Trader Joe's",
     "quantity": 1,
     "price": 28.42,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -445,7 +396,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 1.8,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -454,7 +404,6 @@
     "description": "Anytime Fitness",
     "quantity": 1,
     "price": 19.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Health"
   },
@@ -463,7 +412,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 5.19,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -472,7 +420,6 @@
     "description": "Boost Mobile",
     "quantity": 1,
     "price": 26.66,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Utility"
   },
@@ -481,7 +428,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 30.0,
-    "taxed": false,
     "source": "Discover",
     "category": "Gas"
   },
@@ -490,7 +436,6 @@
     "description": "Wendys",
     "quantity": 1,
     "price": 12.83,
-    "taxed": false,
     "source": "Discover",
     "category": "Food"
   },
@@ -499,7 +444,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.79,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -508,7 +452,6 @@
     "description": "Rent",
     "quantity": 1,
     "price": 500.0,
-    "taxed": false,
     "source": "Cash",
     "category": "Rent"
   },
@@ -517,7 +460,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.6,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -526,7 +468,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.6,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -535,7 +476,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.6,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -544,7 +484,6 @@
     "description": "Top Heros (Play Store)",
     "quantity": 1,
     "price": 10.61,
-    "taxed": false,
     "source": "Chase",
     "category": "Entertainment"
   },
@@ -553,7 +492,6 @@
     "description": "Top Heros (Play Store)",
     "quantity": 1,
     "price": 2.11,
-    "taxed": false,
     "source": "Chase",
     "category": "Entertainment"
   },
@@ -562,7 +500,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.31,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -571,7 +508,6 @@
     "description": "Nellos Pizza",
     "quantity": 1,
     "price": 65.34,
-    "taxed": false,
     "source": "Discover",
     "category": "Food"
   },
@@ -580,7 +516,6 @@
     "description": "BJs Subscription",
     "quantity": 1,
     "price": 4.58,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Subscription"
   },
@@ -589,7 +524,6 @@
     "description": "6 CHS ITAL",
     "quantity": 1,
     "price": 2.29,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -598,7 +532,6 @@
     "description": "Hot Italian Sausage",
     "quantity": 2,
     "price": 4.49,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -607,7 +540,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.79,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -616,7 +548,6 @@
     "description": "Spotify",
     "quantity": 1,
     "price": 19.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -625,7 +556,6 @@
     "description": "Google (Storage)",
     "quantity": 1,
     "price": 10.61,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Technology"
   },
@@ -634,7 +564,6 @@
     "description": "YouTube (Jev)",
     "quantity": 1,
     "price": 4.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -643,7 +572,6 @@
     "description": "Best Honey",
     "quantity": 1,
     "price": 3.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -652,7 +580,6 @@
     "description": "Ginger Roots",
     "quantity": 1,
     "price": 0.67,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -661,7 +588,6 @@
     "description": "Rocket",
     "quantity": 1,
     "price": 10.63,
-    "taxed": false,
     "source": "Citizens",
     "category": "Technology"
   },
@@ -670,7 +596,6 @@
     "description": "ChatGpt",
     "quantity": 1,
     "price": 20.0,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Technology"
   },
@@ -679,7 +604,6 @@
     "description": "WF Water",
     "quantity": 3,
     "price": 3.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -688,7 +612,6 @@
     "description": "Jasmine Rice",
     "quantity": 1,
     "price": 23.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -697,7 +620,6 @@
     "description": "Canola Oil",
     "quantity": 1,
     "price": 10.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -706,7 +628,6 @@
     "description": "Nelnet Student Loans",
     "quantity": 1,
     "price": 57.0,
-    "taxed": false,
     "source": "Citizens",
     "category": "Loans"
   },
@@ -715,7 +636,6 @@
     "description": "Tostitos Chips",
     "quantity": 1,
     "price": 4.95,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -724,7 +644,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.79,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -733,7 +652,6 @@
     "description": "Steam Game",
     "quantity": 1,
     "price": 9.55,
-    "taxed": false,
     "source": "Chase",
     "category": "Entertainment"
   },
@@ -742,7 +660,6 @@
     "description": "Anytime Fitness",
     "quantity": 1,
     "price": 19.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Health"
   },
@@ -751,7 +668,6 @@
     "description": "FreeTax USA",
     "quantity": 1,
     "price": 15.93,
-    "taxed": false,
     "source": "Chase",
     "category": "Other"
   },
@@ -760,7 +676,6 @@
     "description": "Hulu",
     "quantity": 1,
     "price": 26.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -769,7 +684,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 30.02,
-    "taxed": false,
     "source": "Discover",
     "category": "Gas"
   },
@@ -778,7 +692,6 @@
     "description": "Lexus Service",
     "quantity": 1,
     "price": 1304.0,
-    "taxed": false,
     "source": "Discover",
     "category": "Car"
   },
@@ -787,7 +700,6 @@
     "description": "Brazillian Bar and Grill",
     "quantity": 1,
     "price": 327.68,
-    "taxed": false,
     "source": "Discover",
     "category": "Food"
   },
@@ -796,7 +708,6 @@
     "description": "Attleboro Ice & Oil",
     "quantity": 1,
     "price": 676.3,
-    "taxed": false,
     "source": "Chase",
     "category": "Utility"
   },
@@ -805,7 +716,6 @@
     "description": "Tofu",
     "quantity": 1,
     "price": 3.79,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -814,7 +724,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 50.0,
-    "taxed": false,
     "source": "Discover",
     "category": "Gas"
   },
@@ -823,7 +732,6 @@
     "description": "Good Fortune Mkt",
     "quantity": 1,
     "price": 85.9,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -832,7 +740,6 @@
     "description": "32GB SD Card",
     "quantity": 1,
     "price": 8.47,
-    "taxed": false,
     "source": "Chase",
     "category": "Product"
   },
@@ -841,7 +748,6 @@
     "description": "Steam Game",
     "quantity": 1,
     "price": 31.86,
-    "taxed": false,
     "source": "Chase",
     "category": "Entertainment"
   },
@@ -850,7 +756,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.79,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -859,7 +764,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 52.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Gas"
   },
@@ -868,7 +772,6 @@
     "description": "Comcast",
     "quantity": 1,
     "price": 161.88,
-    "taxed": false,
     "source": "Chase",
     "category": "Internet"
   },
@@ -877,7 +780,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 1.82,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -886,7 +788,6 @@
     "description": "Hong Kong Treasures",
     "quantity": 1,
     "price": 25.05,
-    "taxed": false,
     "source": "Discover",
     "category": "Food"
   },
@@ -895,7 +796,6 @@
     "description": "Anytime Fitness",
     "quantity": 1,
     "price": 19.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Health"
   },
@@ -904,7 +804,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 2.96,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -913,7 +812,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.11,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -922,7 +820,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -931,7 +828,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.11,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -940,7 +836,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.11,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -949,7 +844,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.11,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -958,7 +852,6 @@
     "description": "CVS (Prescription)",
     "quantity": 1,
     "price": 3.69,
-    "taxed": false,
     "source": "Chase",
     "category": "Health"
   },
@@ -967,7 +860,6 @@
     "description": "Cheddar Cheese (xSharp)",
     "quantity": 2,
     "price": 2.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -976,7 +868,6 @@
     "description": "Hot Italian Sausage",
     "quantity": 2,
     "price": 4.49,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -985,7 +876,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -994,7 +884,6 @@
     "description": "Boost Mobile",
     "quantity": 1,
     "price": 26.63,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Utility"
   },
@@ -1003,7 +892,6 @@
     "description": "Rent",
     "quantity": 1,
     "price": 500.0,
-    "taxed": false,
     "source": "Cash",
     "category": "Rent"
   },
@@ -1012,7 +900,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.15,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -1021,7 +908,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 25.0,
-    "taxed": false,
     "source": "Discover",
     "category": "Gas"
   },
@@ -1030,7 +916,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.15,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -1039,7 +924,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.31,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -1048,7 +932,6 @@
     "description": "Spotify",
     "quantity": 1,
     "price": 19.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -1057,7 +940,6 @@
     "description": "YouTube (Jev)",
     "quantity": 1,
     "price": 4.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -1066,7 +948,6 @@
     "description": "Google (Storage)",
     "quantity": 1,
     "price": 10.61,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Technology"
   },
@@ -1075,7 +956,6 @@
     "description": "Rocket",
     "quantity": 1,
     "price": 10.63,
-    "taxed": false,
     "source": "Citizens",
     "category": "Technology"
   },
@@ -1084,7 +964,6 @@
     "description": "Boneless Chicken Thighs",
     "quantity": 1,
     "price": 34.18,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -1093,7 +972,6 @@
     "description": "WF Water",
     "quantity": 3,
     "price": 3.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -1102,7 +980,6 @@
     "description": "FRZ Produce",
     "quantity": 1,
     "price": 9.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -1111,7 +988,6 @@
     "description": "FRZ Veg",
     "quantity": 1,
     "price": 7.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -1120,7 +996,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.79,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -1129,7 +1004,6 @@
     "description": "Excise Tax 2025",
     "quantity": 1,
     "price": 283.0,
-    "taxed": false,
     "source": "Citizens",
     "category": "Other"
   },
@@ -1138,7 +1012,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 2.96,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -1147,7 +1020,6 @@
     "description": "Google Play",
     "quantity": 1,
     "price": 11.68,
-    "taxed": false,
     "source": "Chase",
     "category": "Entertainment"
   },
@@ -1156,7 +1028,6 @@
     "description": "Anytime Fitness",
     "quantity": 1,
     "price": 19.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Health"
   },
@@ -1165,7 +1036,6 @@
     "description": "Nelnet Student Loans",
     "quantity": 1,
     "price": 356.58,
-    "taxed": false,
     "source": "Citizens",
     "category": "Loans"
   },
@@ -1174,7 +1044,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 9.28,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -1183,7 +1052,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -1192,7 +1060,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 50.01,
-    "taxed": false,
     "source": "Chase",
     "category": "Gas"
   },
@@ -1201,7 +1068,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -1210,7 +1076,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -1219,7 +1084,6 @@
     "description": "Hong Kong Treasures",
     "quantity": 1,
     "price": 25.05,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -1228,7 +1092,6 @@
     "description": "Tropical Smoothie",
     "quantity": 1,
     "price": 9.62,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -1237,7 +1100,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -1246,7 +1108,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 1.69,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -1255,7 +1116,6 @@
     "description": "Attleboro Ice & Oil",
     "quantity": 1,
     "price": 426.57,
-    "taxed": false,
     "source": "Chase",
     "category": "Utility"
   },
@@ -1264,7 +1124,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 52.02,
-    "taxed": false,
     "source": "Chase",
     "category": "Gas"
   },
@@ -1273,7 +1132,6 @@
     "description": "Chipotle",
     "quantity": 1,
     "price": 24.57,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -1282,7 +1140,6 @@
     "description": "Burger King",
     "quantity": 1,
     "price": 9.69,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -1291,7 +1148,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -1300,7 +1156,6 @@
     "description": "Comcast",
     "quantity": 1,
     "price": 177.82,
-    "taxed": false,
     "source": "Chase",
     "category": "Internet"
   },
@@ -1309,7 +1164,6 @@
     "description": "Vibe Nutrition Rhode",
     "quantity": 1,
     "price": 3.24,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -1318,7 +1172,6 @@
     "description": "Anytime Fitness",
     "quantity": 1,
     "price": 19.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Health"
   },
@@ -1327,7 +1180,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -1336,7 +1188,6 @@
     "description": "Comcast",
     "quantity": 1,
     "price": 177.82,
-    "taxed": false,
     "source": "Chase",
     "category": "Internet"
   },
@@ -1345,7 +1196,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 6.0,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -1354,7 +1204,6 @@
     "description": "Cheddar Cheese (xSharp)",
     "quantity": 1,
     "price": 2.29,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -1363,7 +1212,6 @@
     "description": "Hot Italian Sausage",
     "quantity": 2,
     "price": 4.49,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -1372,7 +1220,6 @@
     "description": "Tofu",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -1381,7 +1228,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.5,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -1390,7 +1236,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -1399,7 +1244,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -1408,7 +1252,6 @@
     "description": "LAZ Parking",
     "quantity": 1,
     "price": 2.0,
-    "taxed": false,
     "source": "Discover",
     "category": "Services"
   },
@@ -1417,7 +1260,6 @@
     "description": "Showcase Cinemas",
     "quantity": 1,
     "price": 3.63,
-    "taxed": false,
     "source": "Discover",
     "category": "Entertainment"
   },
@@ -1426,7 +1268,6 @@
     "description": "Angel Studios",
     "quantity": 1,
     "price": 17.38,
-    "taxed": false,
     "source": "Discover",
     "category": "Entertainment"
   },
@@ -1435,7 +1276,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 6.09,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -1444,7 +1284,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 45.51,
-    "taxed": false,
     "source": "Discover",
     "category": "Gas"
   },
@@ -1453,7 +1292,6 @@
     "description": "Rent",
     "quantity": 1,
     "price": 500.0,
-    "taxed": false,
     "source": "Cash",
     "category": "Rent"
   },
@@ -1462,7 +1300,6 @@
     "description": "Flik Mobile",
     "quantity": 1,
     "price": 10.0,
-    "taxed": false,
     "source": "Discover",
     "category": "Services"
   },
@@ -1471,7 +1308,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 0.89,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -1480,7 +1316,6 @@
     "description": "Hong Kong Treasures",
     "quantity": 1,
     "price": 25.05,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -1489,7 +1324,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -1498,7 +1332,6 @@
     "description": "Cheddar Cheese (xSharp)",
     "quantity": 2,
     "price": 2.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -1507,7 +1340,6 @@
     "description": "Showcase Cinemas",
     "quantity": 1,
     "price": 28.0,
-    "taxed": false,
     "source": "Discover",
     "category": "Entertainment"
   },
@@ -1516,7 +1348,6 @@
     "description": "Spotify",
     "quantity": 1,
     "price": 19.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -1525,7 +1356,6 @@
     "description": "YouTube (Jev)",
     "quantity": 1,
     "price": 4.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -1534,7 +1364,6 @@
     "description": "Google (Storage)",
     "quantity": 1,
     "price": 10.61,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Technology"
   },
@@ -1543,7 +1372,6 @@
     "description": "Showcase Cinemas",
     "quantity": 1,
     "price": 33.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Entertainment"
   },
@@ -1552,7 +1380,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 40.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Gas"
   },
@@ -1561,7 +1388,6 @@
     "description": "McDonalds",
     "quantity": 1,
     "price": 12.91,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -1570,7 +1396,6 @@
     "description": "Undisclosed - Jack",
     "quantity": 1,
     "price": 2000.0,
-    "taxed": false,
     "source": "Citizens",
     "category": "Other"
   },
@@ -1579,7 +1404,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 2.96,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -1588,7 +1412,6 @@
     "description": "Google (Storage)",
     "quantity": 1,
     "price": 2.96,
-    "taxed": true,
     "source": "Chase",
     "category": "Technology"
   },
@@ -1597,7 +1420,6 @@
     "description": "Undisclosed - Ryan",
     "quantity": 1,
     "price": 1200.0,
-    "taxed": false,
     "source": "Citizens",
     "category": "Other"
   },
@@ -1606,7 +1428,6 @@
     "description": "Anytime Fitness",
     "quantity": 1,
     "price": 19.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Health"
   },
@@ -1615,7 +1436,6 @@
     "description": "ChatGpt",
     "quantity": 1,
     "price": 20.0,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Technology"
   },
@@ -1624,7 +1444,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -1633,7 +1452,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -1642,7 +1460,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -1651,7 +1468,6 @@
     "description": "Taco Season Mix",
     "quantity": 1,
     "price": 7.29,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -1660,7 +1476,6 @@
     "description": "Bertolli Alf",
     "quantity": 1,
     "price": 7.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -1669,7 +1484,6 @@
     "description": "WF Water",
     "quantity": 3,
     "price": 3.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -1678,7 +1492,6 @@
     "description": "Puffs Kleenex 10PK",
     "quantity": 1,
     "price": 15.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Health"
   },
@@ -1687,7 +1500,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -1696,7 +1508,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -1705,7 +1516,6 @@
     "description": "Hulu",
     "quantity": 1,
     "price": 26.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -1714,7 +1524,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -1723,7 +1532,6 @@
     "description": "RIPUL",
     "quantity": 1,
     "price": 120.0,
-    "taxed": false,
     "source": "Discover",
     "category": "Other"
   },
@@ -1732,7 +1540,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -1741,7 +1548,6 @@
     "description": "LAZ Parking",
     "quantity": 1,
     "price": 2.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Services"
   },
@@ -1750,7 +1556,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 30.01,
-    "taxed": false,
     "source": "Chase",
     "category": "Gas"
   },
@@ -1759,7 +1564,6 @@
     "description": "Hand Sanitizer (Bath & Body)",
     "quantity": 1,
     "price": 10.58,
-    "taxed": false,
     "source": "Discover",
     "category": "Merchandise"
   },
@@ -1768,7 +1572,6 @@
     "description": "Target",
     "quantity": 1,
     "price": 37.13,
-    "taxed": false,
     "source": "Discover",
     "category": "Merchandise"
   },
@@ -1777,7 +1580,6 @@
     "description": "Ulta",
     "quantity": 1,
     "price": 50.0,
-    "taxed": false,
     "source": "Discover",
     "category": "Merchandise"
   },
@@ -1786,7 +1588,6 @@
     "description": "Crew Socks",
     "quantity": 1,
     "price": 12.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Product"
   },
@@ -1795,7 +1596,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 40.0,
-    "taxed": false,
     "source": "Discover",
     "category": "Gas"
   },
@@ -1804,7 +1604,6 @@
     "description": "Hong Kong Treasures",
     "quantity": 1,
     "price": 25.05,
-    "taxed": false,
     "source": "Discover",
     "category": "Food"
   },
@@ -1813,7 +1612,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -1822,7 +1620,6 @@
     "description": "Rose Bud Florist",
     "quantity": 1,
     "price": 53.49,
-    "taxed": false,
     "source": "Discover",
     "category": "Product"
   },
@@ -1831,7 +1628,6 @@
     "description": "Monster Mini Golf",
     "quantity": 1,
     "price": 44.0,
-    "taxed": false,
     "source": "Discover",
     "category": "Entertainment"
   },
@@ -1840,7 +1636,6 @@
     "description": "Briggs Pizzeria",
     "quantity": 1,
     "price": 53.24,
-    "taxed": false,
     "source": "Discover",
     "category": "Food"
   },
@@ -1849,7 +1644,6 @@
     "description": "Amc Theaters",
     "quantity": 1,
     "price": 80.76,
-    "taxed": false,
     "source": "Chase",
     "category": "Entertainment"
   },
@@ -1858,7 +1652,6 @@
     "description": "Buldak Ramen",
     "quantity": 1,
     "price": 6.89,
-    "taxed": false,
     "source": "Discover",
     "category": "Food"
   },
@@ -1867,7 +1660,6 @@
     "description": "PEEPS",
     "quantity": 1,
     "price": 2.69,
-    "taxed": false,
     "source": "Discover",
     "category": "Food"
   },
@@ -1876,7 +1668,6 @@
     "description": "MetRX",
     "quantity": 1,
     "price": 8.97,
-    "taxed": false,
     "source": "Discover",
     "category": "Food"
   },
@@ -1885,7 +1676,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 5.53,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -1894,7 +1684,6 @@
     "description": "Anytime Fitness",
     "quantity": 1,
     "price": 19.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Health"
   },
@@ -1903,7 +1692,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 40.0,
-    "taxed": false,
     "source": "Discover",
     "category": "Gas"
   },
@@ -1912,7 +1700,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.31,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -1921,7 +1708,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 1.98,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -1930,7 +1716,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 6.0,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -1939,7 +1724,6 @@
     "description": "Tofu",
     "quantity": 3,
     "price": 3.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -1948,7 +1732,6 @@
     "description": "Boneless Chicken Thighs",
     "quantity": 1,
     "price": 27.44,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -1957,7 +1740,6 @@
     "description": "MetRX",
     "quantity": 1,
     "price": 8.97,
-    "taxed": false,
     "source": "Discover",
     "category": "Food"
   },
@@ -1966,7 +1748,6 @@
     "description": "Comcast",
     "quantity": 1,
     "price": 165.47,
-    "taxed": false,
     "source": "Chase",
     "category": "Internet"
   },
@@ -1975,7 +1756,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 6.0,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -1984,7 +1764,6 @@
     "description": "Lison Car-Phone Holder",
     "quantity": 1,
     "price": 28.96,
-    "taxed": false,
     "source": "Chase",
     "category": "Product"
   },
@@ -1993,7 +1772,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 7.98,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -2002,7 +1780,6 @@
     "description": "Five Below",
     "quantity": 1,
     "price": 5.31,
-    "taxed": false,
     "source": "Chase",
     "category": "Merchandise"
   },
@@ -2011,7 +1788,6 @@
     "description": "Shells",
     "quantity": 1,
     "price": 50.02,
-    "taxed": false,
     "source": "Chase",
     "category": "Gas"
   },
@@ -2020,7 +1796,6 @@
     "description": "Boost Mobile",
     "quantity": 1,
     "price": 26.63,
-    "taxed": false,
     "source": "Chase",
     "category": "Utility"
   },
@@ -2029,7 +1804,6 @@
     "description": "Hong Kong Treasures",
     "quantity": 1,
     "price": 32.45,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -2038,7 +1812,6 @@
     "description": "Steam Game",
     "quantity": 1,
     "price": 12.88,
-    "taxed": false,
     "source": "Chase",
     "category": "Entertainment"
   },
@@ -2047,7 +1820,6 @@
     "description": "Google Play",
     "quantity": 1,
     "price": 5.3,
-    "taxed": false,
     "source": "Chase",
     "category": "Merchandise"
   },
@@ -2056,7 +1828,6 @@
     "description": "Plushy - Sekai",
     "quantity": 1,
     "price": 30.92,
-    "taxed": false,
     "source": "Chase",
     "category": "Merchandise"
   },
@@ -2065,7 +1836,6 @@
     "description": "Plushy - Sekai",
     "quantity": 1,
     "price": 39.75,
-    "taxed": false,
     "source": "Chase",
     "category": "Merchandise"
   },
@@ -2074,7 +1844,6 @@
     "description": "Plushy - Sekai",
     "quantity": 1,
     "price": 41.33,
-    "taxed": false,
     "source": "Chase",
     "category": "Merchandise"
   },
@@ -2083,7 +1852,6 @@
     "description": "Rent",
     "quantity": 1,
     "price": 500.0,
-    "taxed": false,
     "source": "Cash",
     "category": "Rent"
   },
@@ -2092,7 +1860,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -2101,7 +1868,6 @@
     "description": "Hot Italian Sausage",
     "quantity": 2,
     "price": 2.49,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -2110,7 +1876,6 @@
     "description": "Spotify",
     "quantity": 1,
     "price": 19.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -2119,7 +1884,6 @@
     "description": "YouTube (Jev)",
     "quantity": 1,
     "price": 4.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -2128,7 +1892,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 1.41,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -2137,7 +1900,6 @@
     "description": "Spotify",
     "quantity": 1,
     "price": 19.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -2146,7 +1908,6 @@
     "description": "YouTube (Jev)",
     "quantity": 1,
     "price": 4.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -2155,7 +1916,6 @@
     "description": "Anytime Fitness",
     "quantity": 1,
     "price": 19.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Health"
   },
@@ -2164,7 +1924,6 @@
     "description": "Burger King",
     "quantity": 1,
     "price": 17.08,
-    "taxed": false,
     "source": "Discover",
     "category": "Food"
   },
@@ -2173,7 +1932,6 @@
     "description": "Google (Storage)",
     "quantity": 1,
     "price": 10.61,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Technology"
   },
@@ -2182,7 +1940,6 @@
     "description": "Burger King",
     "quantity": 1,
     "price": 17.08,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -2191,7 +1948,6 @@
     "description": "ChatGpt",
     "quantity": 1,
     "price": 20.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Technology"
   },
@@ -2200,7 +1956,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.11,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -2209,7 +1964,6 @@
     "description": "Ole Wraps",
     "quantity": 1,
     "price": 4.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -2218,7 +1972,6 @@
     "description": "Tofu",
     "quantity": 3,
     "price": 3.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -2227,7 +1980,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -2236,7 +1988,6 @@
     "description": "GoFundMe",
     "quantity": 1,
     "price": 50.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Donation"
   },
@@ -2245,7 +1996,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -2254,7 +2004,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -2263,7 +2012,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -2272,7 +2020,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 58.01,
-    "taxed": false,
     "source": "Chase",
     "category": "Gas"
   },
@@ -2281,7 +2028,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -2290,7 +2036,6 @@
     "description": "Cheddar Cheese (xSharp)",
     "quantity": 2,
     "price": 2.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -2299,7 +2044,6 @@
     "description": "Pepto Bismo",
     "quantity": 1,
     "price": 1.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Product"
   },
@@ -2308,7 +2052,6 @@
     "description": "Playstore",
     "quantity": 1,
     "price": 5.3,
-    "taxed": false,
     "source": "Chase",
     "category": "Entertainment"
   },
@@ -2317,7 +2060,6 @@
     "description": "Blue Man Group",
     "quantity": 1,
     "price": 351.4,
-    "taxed": false,
     "source": "Discover",
     "category": "Entertainment"
   },
@@ -2326,7 +2068,6 @@
     "description": "Allainz Event Insurance",
     "quantity": 1,
     "price": 28.0,
-    "taxed": false,
     "source": "Discover",
     "category": "Product"
   },
@@ -2335,7 +2076,6 @@
     "description": "Hulu",
     "quantity": 1,
     "price": 26.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -2344,7 +2084,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 2.12,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -2353,7 +2092,6 @@
     "description": "Bertolli Alf",
     "quantity": 1,
     "price": 7.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -2362,7 +2100,6 @@
     "description": "Boneless Chicken Thighs",
     "quantity": 2,
     "price": 8.13,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -2371,7 +2108,6 @@
     "description": "Boneless Chicken Thighs",
     "quantity": 1,
     "price": 8.57,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -2380,7 +2116,6 @@
     "description": "Boneless Chicken Thighs",
     "quantity": 1,
     "price": 8.32,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -2389,7 +2124,6 @@
     "description": "FRZ Veg",
     "quantity": 1,
     "price": 7.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -2398,7 +2132,6 @@
     "description": "FRZ Chicken",
     "quantity": 1,
     "price": 14.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -2407,7 +2140,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -2416,7 +2148,6 @@
     "description": "WF Water",
     "quantity": 3,
     "price": 3.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -2425,7 +2156,6 @@
     "description": "Etsy - CandyCandy",
     "quantity": 1,
     "price": 67.71,
-    "taxed": false,
     "source": "Chase",
     "category": "Product"
   },
@@ -2434,7 +2164,6 @@
     "description": "WF Water",
     "quantity": 4,
     "price": 3.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -2443,7 +2172,6 @@
     "description": "RI Beach Pass",
     "quantity": 1,
     "price": 63.6,
-    "taxed": false,
     "source": "Chase",
     "category": "Other"
   },
@@ -2452,7 +2180,6 @@
     "description": "Steam Game",
     "quantity": 1,
     "price": 1.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Entertainment"
   },
@@ -2461,7 +2188,6 @@
     "description": "Anytime Fitness",
     "quantity": 1,
     "price": 19.99,
-    "taxed": true,
     "source": "Fidelity",
     "category": "Health"
   },
@@ -2470,7 +2196,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 0.99,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -2479,7 +2204,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -2488,7 +2212,6 @@
     "description": "Nelnet Student Loans",
     "quantity": 1,
     "price": 380.0,
-    "taxed": false,
     "source": "Citizens",
     "category": "Loans"
   },
@@ -2497,7 +2220,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -2506,7 +2228,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -2515,7 +2236,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 57.01,
-    "taxed": false,
     "source": "Chase",
     "category": "Gas"
   },
@@ -2524,7 +2244,6 @@
     "description": "SAIL Library Fee",
     "quantity": 1,
     "price": 31.85,
-    "taxed": false,
     "source": "Chase",
     "category": "Other"
   },
@@ -2533,7 +2252,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 6.0,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -2542,7 +2260,6 @@
     "description": "Comcast",
     "quantity": 1,
     "price": 161.88,
-    "taxed": false,
     "source": "Chase",
     "category": "Internet"
   },
@@ -2551,7 +2268,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 6.09,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -2560,7 +2276,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 1.41,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -2569,7 +2284,6 @@
     "description": "Five Below",
     "quantity": 1,
     "price": 5.75,
-    "taxed": false,
     "source": "Chase",
     "category": "Merchandise"
   },
@@ -2578,7 +2292,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 0.99,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -2587,7 +2300,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -2596,7 +2308,6 @@
     "description": "Siracha Sauce",
     "quantity": 1,
     "price": 6.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -2605,7 +2316,6 @@
     "description": "Cheddar Cheese (xSharp)",
     "quantity": 2,
     "price": 2.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -2614,7 +2324,6 @@
     "description": "Undisclosed - Jack",
     "quantity": 1,
     "price": 1700.0,
-    "taxed": false,
     "source": "Cash",
     "category": "Other"
   },
@@ -2623,7 +2332,6 @@
     "description": "Steam Game",
     "quantity": 1,
     "price": 42.49,
-    "taxed": false,
     "source": "Chase",
     "category": "Entertainment"
   },
@@ -2632,7 +2340,6 @@
     "description": "Boost Mobile",
     "quantity": 1,
     "price": 26.63,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Utility"
   },
@@ -2641,7 +2348,6 @@
     "description": "Titanic Event",
     "quantity": 1,
     "price": 202.66,
-    "taxed": false,
     "source": "Discover",
     "category": "Entertainment"
   },
@@ -2650,7 +2356,6 @@
     "description": "Rent",
     "quantity": 1,
     "price": 500.0,
-    "taxed": false,
     "source": "Cash",
     "category": "Rent"
   },
@@ -2659,7 +2364,6 @@
     "description": "LAZ Parking",
     "quantity": 1,
     "price": 25.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Services"
   },
@@ -2668,7 +2372,6 @@
     "description": "LAZ Parking",
     "quantity": 1,
     "price": 16.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Services"
   },
@@ -2677,7 +2380,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 16.67,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -2686,7 +2388,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 40.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Gas"
   },
@@ -2695,7 +2396,6 @@
     "description": "Starbucks",
     "quantity": 1,
     "price": 6.15,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -2704,7 +2404,6 @@
     "description": "Starbucks",
     "quantity": 1,
     "price": 6.17,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -2713,7 +2412,6 @@
     "description": "Plushy - Sekai",
     "quantity": 1,
     "price": 47.72,
-    "taxed": false,
     "source": "Chase",
     "category": "Merchandise"
   },
@@ -2722,7 +2420,6 @@
     "description": "Plushy - Sekai",
     "quantity": 1,
     "price": 52.29,
-    "taxed": false,
     "source": "Chase",
     "category": "Merchandise"
   },
@@ -2731,7 +2428,6 @@
     "description": "Anytime Fitness",
     "quantity": 1,
     "price": 19.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Health"
   },
@@ -2740,7 +2436,6 @@
     "description": "Plushy - Sekai",
     "quantity": 1,
     "price": 41.44,
-    "taxed": false,
     "source": "Chase",
     "category": "Merchandise"
   },
@@ -2749,7 +2444,6 @@
     "description": "Airdroid",
     "quantity": 1,
     "price": 29.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Services"
   },
@@ -2758,7 +2452,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.6,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -2767,7 +2460,6 @@
     "description": "Spotify",
     "quantity": 1,
     "price": 19.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -2776,7 +2468,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 5.4,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -2785,7 +2476,6 @@
     "description": "Playstore",
     "quantity": 1,
     "price": 5.3,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -2794,7 +2484,6 @@
     "description": "YouTube (Jev)",
     "quantity": 1,
     "price": 4.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -2803,7 +2492,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 5.65,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -2812,7 +2500,6 @@
     "description": "Adblock",
     "quantity": 1,
     "price": 42.5,
-    "taxed": false,
     "source": "Chase",
     "category": "Services"
   },
@@ -2821,7 +2508,6 @@
     "description": "Google (Storage)",
     "quantity": 1,
     "price": 10.61,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Technology"
   },
@@ -2830,7 +2516,6 @@
     "description": "Duolingo",
     "quantity": 1,
     "price": 101.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -2839,7 +2524,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 9.07,
-    "taxed": false,
     "source": "Chase",
     "category": "Entertainment"
   },
@@ -2848,7 +2532,6 @@
     "description": "Duolingo",
     "quantity": 1,
     "price": 25.0,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -2857,7 +2540,6 @@
     "description": "ChatGpt",
     "quantity": 1,
     "price": 20.0,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Technology"
   },
@@ -2866,7 +2548,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -2875,7 +2556,6 @@
     "description": "PSN Ivy Wash",
     "quantity": 1,
     "price": 14.99,
-    "taxed": true,
     "source": "Chase",
     "category": "Product"
   },
@@ -2884,7 +2564,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -2893,7 +2572,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 55.04,
-    "taxed": false,
     "source": "Chase",
     "category": "Gas"
   },
@@ -2902,7 +2580,6 @@
     "description": "Hong Kong Treasures",
     "quantity": 1,
     "price": 32.45,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -2911,7 +2588,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 0.95,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -2920,7 +2596,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -2929,7 +2604,6 @@
     "description": "Hot Italian Sausage",
     "quantity": 2,
     "price": 4.49,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -2938,7 +2612,6 @@
     "description": "Zyrtec",
     "quantity": 1,
     "price": 5.97,
-    "taxed": false,
     "source": "Chase",
     "category": "Product"
   },
@@ -2947,7 +2620,6 @@
     "description": "Aloe",
     "quantity": 1,
     "price": 4.28,
-    "taxed": false,
     "source": "Chase",
     "category": "Product"
   },
@@ -2956,7 +2628,6 @@
     "description": "VCL Lotion",
     "quantity": 1,
     "price": 6.98,
-    "taxed": false,
     "source": "Chase",
     "category": "Product"
   },
@@ -2965,7 +2636,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.6,
-    "taxed": false,
     "source": "Chase",
     "category": "Product"
   },
@@ -2974,7 +2644,6 @@
     "description": "Hulu",
     "quantity": 1,
     "price": 26.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -2983,7 +2652,6 @@
     "description": "Dunkin",
     "quantity": 2,
     "price": 3.6,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -2992,7 +2660,6 @@
     "description": "Shells",
     "quantity": 1,
     "price": 21.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Gas"
   },
@@ -3001,7 +2668,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.6,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -3010,7 +2676,6 @@
     "description": "Pizonis",
     "quantity": 1,
     "price": 72.86,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -3019,7 +2684,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -3028,7 +2692,6 @@
     "description": "Benadryl",
     "quantity": 1,
     "price": 13.48,
-    "taxed": true,
     "source": "Chase",
     "category": "Product"
   },
@@ -3037,7 +2700,6 @@
     "description": "Jasmine Rice",
     "quantity": 1,
     "price": 23.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -3046,7 +2708,6 @@
     "description": "Boneless Chicken Thighs",
     "quantity": 1,
     "price": 15.78,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -3055,7 +2716,6 @@
     "description": "Boneless Chicken Thighs",
     "quantity": 1,
     "price": 15.16,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -3064,7 +2724,6 @@
     "description": "FRZ Veg",
     "quantity": 1,
     "price": 7.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -3073,7 +2732,6 @@
     "description": "Siracha Sauce",
     "quantity": 1,
     "price": 5.49,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -3082,7 +2740,6 @@
     "description": "Buffalo Red Hot",
     "quantity": 1,
     "price": 10.49,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -3091,7 +2748,6 @@
     "description": "Anytime Fitness",
     "quantity": 1,
     "price": 19.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Health"
   },
@@ -3100,7 +2756,6 @@
     "description": "Bertolli Alf",
     "quantity": 1,
     "price": 9.29,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -3109,7 +2764,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.6,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -3118,7 +2772,6 @@
     "description": "Cleats",
     "quantity": 1,
     "price": 69.05,
-    "taxed": false,
     "source": "Chase",
     "category": "Product"
   },
@@ -3127,7 +2780,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 6.0,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -3136,7 +2788,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -3145,7 +2796,6 @@
     "description": "Cheddar Cheese (xSharp)",
     "quantity": 2,
     "price": 2.29,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -3154,7 +2804,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -3163,7 +2812,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 1.69,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -3172,7 +2820,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 6.0,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -3181,7 +2828,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 50.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Gas"
   },
@@ -3190,7 +2836,6 @@
     "description": "SQ Braised Food Truck",
     "quantity": 1,
     "price": 15.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -3199,7 +2844,6 @@
     "description": "WF Water",
     "quantity": 4,
     "price": 3.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -3208,7 +2852,6 @@
     "description": "Boneless Chicken Thighs",
     "quantity": 1,
     "price": 9.46,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -3217,7 +2860,6 @@
     "description": "Boneless Chicken Thighs",
     "quantity": 1,
     "price": 9.63,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -3226,7 +2868,6 @@
     "description": "FRZ Veg",
     "quantity": 1,
     "price": 11.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -3235,7 +2876,6 @@
     "description": "Scotts Bath",
     "quantity": 1,
     "price": 26.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Product"
   },
@@ -3244,7 +2884,6 @@
     "description": "Comcast",
     "quantity": 1,
     "price": 161.88,
-    "taxed": false,
     "source": "Chase",
     "category": "Internet"
   },
@@ -3253,7 +2892,6 @@
     "description": "Undisclosed - Jack",
     "quantity": 1,
     "price": 1800.0,
-    "taxed": false,
     "source": "Cash",
     "category": "Other"
   },
@@ -3262,7 +2900,6 @@
     "description": "Flik Mobile",
     "quantity": 1,
     "price": 10.0,
-    "taxed": false,
     "source": "Discover",
     "category": "Services"
   },
@@ -3271,7 +2908,6 @@
     "description": "Subway",
     "quantity": 1,
     "price": 15.6,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -3280,7 +2916,6 @@
     "description": "Hot Italian Sausage",
     "quantity": 2,
     "price": 4.49,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -3289,7 +2924,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -3298,7 +2932,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 50.01,
-    "taxed": false,
     "source": "Chase",
     "category": "Gas"
   },
@@ -3307,7 +2940,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 5.16,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -3316,7 +2948,6 @@
     "description": "Old Port Marine Service",
     "quantity": 1,
     "price": 54.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Services"
   },
@@ -3325,7 +2956,6 @@
     "description": "Dusty Planet",
     "quantity": 1,
     "price": 44.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Entertainment"
   },
@@ -3334,7 +2964,6 @@
     "description": "Dave & Busters",
     "quantity": 1,
     "price": 20.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Entertainment"
   },
@@ -3343,7 +2972,6 @@
     "description": "Boost Mobile",
     "quantity": 1,
     "price": 26.63,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Utility"
   },
@@ -3352,7 +2980,6 @@
     "description": "Anytime Fitness",
     "quantity": 1,
     "price": 19.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Health"
   },
@@ -3361,7 +2988,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 7.7,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -3370,7 +2996,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 10.16,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -3379,7 +3004,6 @@
     "description": "RI DMV",
     "quantity": 1,
     "price": 30.0,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Services"
   },
@@ -3388,7 +3012,6 @@
     "description": "Rent",
     "quantity": 1,
     "price": 500.0,
-    "taxed": false,
     "source": "Cash",
     "category": "Rent"
   },
@@ -3397,7 +3020,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -3406,7 +3028,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 4.99,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -3415,7 +3036,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 4.99,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -3424,7 +3044,6 @@
     "description": "Wendys",
     "quantity": 1,
     "price": 19.44,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -3433,7 +3052,6 @@
     "description": "Bug Spray (Repel)",
     "quantity": 1,
     "price": 6.96,
-    "taxed": false,
     "source": "Chase",
     "category": "Product"
   },
@@ -3442,7 +3060,6 @@
     "description": "Spotify",
     "quantity": 1,
     "price": 19.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -3451,7 +3068,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.11,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -3460,7 +3076,6 @@
     "description": "Tofu",
     "quantity": 1,
     "price": 3.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -3469,7 +3084,6 @@
     "description": "Watermelon Large Bowl",
     "quantity": 1,
     "price": 16.28,
-    "taxed": false,
     "source": "Chase",
     "category": "Grocery"
   },
@@ -3478,7 +3092,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 50.01,
-    "taxed": false,
     "source": "Chase",
     "category": "Gas"
   },
@@ -3487,7 +3100,6 @@
     "description": "Wally's Weiners",
     "quantity": 1,
     "price": 51.71,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -3496,7 +3108,6 @@
     "description": "Steam Game",
     "quantity": 1,
     "price": 2.11,
-    "taxed": false,
     "source": "Chase",
     "category": "Entertainment"
   },
@@ -3505,7 +3116,6 @@
     "description": "Steam Game",
     "quantity": 1,
     "price": 50.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Entertainment"
   },
@@ -3514,7 +3124,6 @@
     "description": "YouTube (Jev)",
     "quantity": 1,
     "price": 4.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -3523,7 +3132,6 @@
     "description": "Google (Storage)",
     "quantity": 1,
     "price": 10.61,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Technology"
   },
@@ -3532,7 +3140,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 5.03,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -3541,7 +3148,6 @@
     "description": "Plushy - Sekai",
     "quantity": 1,
     "price": 30.08,
-    "taxed": false,
     "source": "Chase",
     "category": "Merchandise"
   },
@@ -3550,7 +3156,6 @@
     "description": "ChatGpt",
     "quantity": 1,
     "price": 20.0,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Technology"
   },
@@ -3559,7 +3164,6 @@
     "description": "Pencil Eraser (400 count)",
     "quantity": 1,
     "price": 14.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Product"
   },
@@ -3568,7 +3172,6 @@
     "description": "AFMAT Heavy Duty Electric Sharpener",
     "quantity": 1,
     "price": 30.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Product"
   },
@@ -3577,7 +3180,6 @@
     "description": "Lead Refills (840 Piece)",
     "quantity": 1,
     "price": 11.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Product"
   },
@@ -3586,7 +3188,6 @@
     "description": "Command Strips",
     "quantity": 1,
     "price": 11.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Product"
   },
@@ -3595,7 +3196,6 @@
     "description": "Mesh Zipper Pouch",
     "quantity": 1,
     "price": 21.99,
-    "taxed": false,
     "source": "Chase",
     "category": "Product"
   },
@@ -3604,7 +3204,6 @@
     "description": "Plushy - Sekai",
     "quantity": 1,
     "price": 59.55,
-    "taxed": false,
     "source": "Chase",
     "category": "Merchandise"
   },
@@ -3613,7 +3212,6 @@
     "description": "Subway",
     "quantity": 1,
     "price": 21.17,
-    "taxed": false,
     "source": "Discover",
     "category": "Food"
   },
@@ -3622,7 +3220,6 @@
     "description": "Hulu",
     "quantity": 1,
     "price": 26.99,
-    "taxed": false,
     "source": "Fidelity",
     "category": "Entertainment"
   },
@@ -3631,7 +3228,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 40.02,
-    "taxed": false,
     "source": "Chase",
     "category": "Gas"
   },
@@ -3640,7 +3236,6 @@
     "description": "Plushy - Sekai",
     "quantity": 1,
     "price": 32.13,
-    "taxed": false,
     "source": "Chase",
     "category": "Merchandise"
   },
@@ -3649,7 +3244,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 4.79,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -3658,7 +3252,6 @@
     "description": "Anytime Fitness",
     "quantity": 1,
     "price": 19.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Health"
   },
@@ -3667,7 +3260,6 @@
     "description": "Rosemary",
     "quantity": 2,
     "price": 1.39,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -3676,7 +3268,6 @@
     "description": "SP Discstore",
     "quantity": 1,
     "price": 17.49,
-    "taxed": false,
     "source": "Discover",
     "category": "Product"
   },
@@ -3685,7 +3276,6 @@
     "description": "WF Water",
     "quantity": 4,
     "price": 3.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -3694,7 +3284,6 @@
     "description": "Puffs Kleenex 10PK",
     "quantity": 1,
     "price": 15.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Health"
   },
@@ -3703,7 +3292,6 @@
     "description": "Siracha Sauce",
     "quantity": 1,
     "price": 5.49,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -3712,7 +3300,6 @@
     "description": "Sharpie Packs",
     "quantity": 2,
     "price": 9.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Product"
   },
@@ -3721,7 +3308,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 4.99,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -3730,7 +3316,6 @@
     "description": "Bliss Dairy",
     "quantity": 1,
     "price": 5.62,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -3739,7 +3324,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 5.03,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -3748,7 +3332,6 @@
     "description": "Singapore Restaurant",
     "quantity": 1,
     "price": 59.92,
-    "taxed": false,
     "source": "Discover",
     "category": "Food"
   },
@@ -3757,7 +3340,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -3766,7 +3348,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 9.62,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -3775,7 +3356,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 3.38,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -3784,7 +3364,6 @@
     "description": "Burger King",
     "quantity": 1,
     "price": 24.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Food"
   },
@@ -3793,7 +3372,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 40.0,
-    "taxed": false,
     "source": "Discover",
     "category": "Gas"
   },
@@ -3802,7 +3380,6 @@
     "description": "Dumpling House",
     "quantity": 1,
     "price": 89.08,
-    "taxed": false,
     "source": "Discover",
     "category": "Food"
   },
@@ -3811,7 +3388,6 @@
     "description": "LAZ Parking",
     "quantity": 1,
     "price": 3.05,
-    "taxed": false,
     "source": "Discover",
     "category": "Services"
   },
@@ -3820,7 +3396,6 @@
     "description": "Dunkin",
     "quantity": 1,
     "price": 4.51,
-    "taxed": true,
     "source": "Chase",
     "category": "Food"
   },
@@ -3829,7 +3404,6 @@
     "description": "Undisclosed - Jack",
     "quantity": 1,
     "price": 1240.0,
-    "taxed": false,
     "source": "Cash",
     "category": "Other"
   },
@@ -3838,7 +3412,6 @@
     "description": "Playstore",
     "quantity": 1,
     "price": 5.0,
-    "taxed": false,
     "source": "Chase",
     "category": "Entertainment"
   },
@@ -3847,7 +3420,6 @@
     "description": "Undisclosed - Jack",
     "quantity": 1,
     "price": 700.0,
-    "taxed": false,
     "source": "Cash",
     "category": "Other"
   },
@@ -3856,7 +3428,6 @@
     "description": "Attleboro Ice & Oil",
     "quantity": 1,
     "price": 433.77,
-    "taxed": false,
     "source": "Chase",
     "category": "Utility"
   },
@@ -3865,7 +3436,6 @@
     "description": "Comcast",
     "quantity": 1,
     "price": 161.88,
-    "taxed": false,
     "source": "Chase",
     "category": "Internet"
   },
@@ -3874,7 +3444,6 @@
     "description": "Cumberland Farms",
     "quantity": 1,
     "price": 50.0,
-    "taxed": false,
     "source": "Discover",
     "category": "Gas"
   },
@@ -3883,7 +3452,6 @@
     "description": "Cheddar Cheese (xSharp)",
     "quantity": 1,
     "price": 7.79,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -3892,7 +3460,6 @@
     "description": "Hot Italian Sausage",
     "quantity": 2,
     "price": 4.49,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -3901,7 +3468,6 @@
     "description": "Tofu",
     "quantity": 2,
     "price": 3.99,
-    "taxed": false,
     "source": "Discover",
     "category": "Grocery"
   },
@@ -3910,7 +3476,6 @@
     "description": "Frito Twists",
     "quantity": 1,
     "price": 5.89,
-    "taxed": false,
     "source": "Discover",
     "category": "Food"
   }

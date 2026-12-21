@@ -1,0 +1,22 @@
+meta {
+  name: Update expense
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/expense/{{id}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "date": "12/20/2026",
+    "description": "WF Water",
+    "quantity": 2,
+    "price": 5.49,
+    "source": "Discover",
+    "category": "Drinks"
+  }
+}

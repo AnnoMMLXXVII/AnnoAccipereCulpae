@@ -53,8 +53,10 @@ public class BreakdownsUtility {
 		audit.setTotal(transaction.getAmount());
 		audit.setType(type);
 		audit.setTransactionId(transaction.getTransactionId());
-		audit.setAverage(audit.getTotal().divide(new BigDecimal(audit.getOccurrence())
-				.setScale(TransactionsUtility.DEFAULT_SCALE, RoundingMode.HALF_UP)));
+		// Rounding mode is required: e.g. 10.00 / 3 has no exact decimal result and
+		// would otherwise throw ArithmeticException and fail the whole request.
+		audit.setAverage(audit.getTotal().divide(new BigDecimal(audit.getOccurrence()),
+				TransactionsUtility.DEFAULT_SCALE, RoundingMode.HALF_UP));
 		return audit;
 	}
 
@@ -162,12 +164,13 @@ public class BreakdownsUtility {
 
 	private static Breakdown incrementTotal(Breakdown existing, Breakdown incoming) {
 		if (breakdownsAreEqual(existing, incoming)) {
+			// incoming.total is already the transaction Amount (Unit Price * Quantity),
+			// so it is added as-is. Multiplying by quantity again over-counted spend,
+			// e.g. 3 x $4.99 was recorded as $44.91 instead of $14.97.
 			BigDecimal currentTotal = existing.getTotal();
-			Integer incomingOccurrence = incoming.getOccurrence(); // assuming existing has the most recent occurrence
 			BigDecimal incomingTotal = incoming.getTotal();
-			BigDecimal newTotal = incomingTotal.multiply(BigDecimal.valueOf(incomingOccurrence.doubleValue()))
-					.setScale(TransactionsUtility.DEFAULT_SCALE, RoundingMode.HALF_UP);
-			existing.setTotal(currentTotal.add(newTotal));
+			existing.setTotal(currentTotal.add(incomingTotal).setScale(TransactionsUtility.DEFAULT_SCALE,
+					RoundingMode.HALF_UP));
 //			logger.debug("{} total was updated", breakdown.getKey());
 		}
 		return existing;
@@ -185,7 +188,7 @@ public class BreakdownsUtility {
 	 * @param newBreakdown
 	 * @return
 	 */
-	private static Breakdown recalculateAverage(Breakdown breakdown) {
+	public static Breakdown recalculateAverage(Breakdown breakdown) {
 		Integer occurence = breakdown.getOccurrence();
 		BigDecimal total = breakdown.getTotal();
 		BigDecimal average = total.divide(new BigDecimal(occurence), TransactionsUtility.DEFAULT_SCALE,

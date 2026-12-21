@@ -5,6 +5,8 @@ import java.util.Arrays;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
+
+import com.anno.accipere.culpae.controller.ExpenseController;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
@@ -37,8 +39,9 @@ public class CorsConfig implements WebMvcConfigurer {
 	public void addCorsMappings(CorsRegistry registry) {
 		registry.addMapping("/expense/**")
 				.allowedOrigins(allowedOrigins)
-				.allowedMethods("GET", "POST", "PUT", "PATCH")
+				.allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE")
 				.allowedHeaders("Content-Type")
+				.exposedHeaders(ExpenseController.SKIPPED_HEADER)
 				.allowCredentials(false)
 				.maxAge(3600);
 		registry.addMapping("/breakdowns/**")

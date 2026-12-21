@@ -25,7 +25,8 @@ public interface ResponseHandler<T> {
 		if (opt.isPresent()) {
 			return new ResponseEntity<>(opt.get(), HttpStatus.OK);
 		}
-		return ResponseEntity.badRequest().build();
+		// Missing row is "not found", not "bad request".
+		return ResponseEntity.notFound().build();
 	}
 
 }

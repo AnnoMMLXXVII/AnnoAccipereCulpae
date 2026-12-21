@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -28,8 +29,14 @@ import com.anno.accipere.culpae.response.ResponseHandler;
 @RequestMapping(value = "expense")
 public class ExpenseController {
 
+	/** Response header telling the UI how many CSV rows were skipped as already present. */
+	public static final String SKIPPED_HEADER = "X-Skipped-Duplicates";
+
 	@Autowired(required = true)
 	private ExpenseFacade facade;
+
+	@Autowired(required = true)
+	private TransactionRequestValidator validator;
 
 	@GetMapping(value = "/", produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<List<Transaction>> getAll() {
@@ -45,6 +52,7 @@ public class ExpenseController {
 
 	@PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<List<Transaction>> create(@RequestBody(required = true) TransactionRequestObject expense) {
+		validator.validateOne(expense);
 		Optional<List<Transaction>> opt = facade.insertTransaction(expense);
 		ResponseHandler<Transaction> handler = optional -> {
 			if (optional.isPresent()) {
@@ -62,23 +70,35 @@ public class ExpenseController {
 	@PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<Transaction> update(@PathVariable(required = true, value = "id") Long transactionId,
 			@RequestBody(required = true) TransactionRequestObject expense) {
+		validator.validateOne(expense);
 		Optional<Transaction> transaction = facade.updateTransaction(transactionId, expense);
 		return ResponseHandler.ofEntityResponse(transaction);
 	}
 
+	/**
+	 * Bulk insert, used by CSV import. Rows already in the database are skipped
+	 * (see {@link ExpenseFacade#insertTransaction(boolean, TransactionRequestObject...)}),
+	 * and the skipped count is returned in the {@value #SKIPPED_HEADER} header.
+	 * Returns 201 with the new rows, or 204 if every row was already present.
+	 */
 	@PatchMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<List<Transaction>> create(@RequestBody(required = true) TransactionRequestObject[] expense) {
-		Optional<List<Transaction>> opt = facade.insertTransaction(expense);
-		ResponseHandler<Transaction> handler = optional -> {
-			if (optional.isPresent()) {
-				if (optional.get().isEmpty()) {
-					return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
-				} else {
-					return ResponseEntity.status(HttpStatus.CREATED).body(optional.get());
-				}
-			}
-			return ResponseEntity.badRequest().body(new ArrayList<>());
-		};
-		return handler.ofList(opt);
+		validator.validateMany(expense);
+		ExpenseFacade.InsertResult result = facade.insertTransaction(true, expense);
+		String skipped = String.valueOf(result.skippedDuplicates());
+		List<Transaction> inserted = result.inserted().orElseGet(ArrayList::new);
+		if (inserted.isEmpty()) {
+			return ResponseEntity.status(HttpStatus.NO_CONTENT).header(SKIPPED_HEADER, skipped).build();
+		}
+		return ResponseEntity.status(HttpStatus.CREATED).header(SKIPPED_HEADER, skipped).body(inserted);
+	}
+
+	/** Deletes one row. 204 on success, 404 if the id does not exist. */
+	@DeleteMapping(value = "/{id}")
+	public ResponseEntity<Void> delete(@PathVariable(required = true, value = "id") Long transactionId) {
+		if (facade.deleteTransaction(transactionId)) {
+			return ResponseEntity.noContent().build();
+		}
+		return ResponseEntity.notFound().build();
 	}
 }

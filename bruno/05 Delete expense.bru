@@ -1,0 +1,11 @@
+meta {
+  name: Delete expense
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/expense/{{id}}
+  body: none
+  auth: none
+}

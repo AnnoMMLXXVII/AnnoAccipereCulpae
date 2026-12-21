@@ -12,7 +12,6 @@ import java.util.function.Function;
 import org.apache.commons.lang3.StringUtils;
 
 import com.anno.accipere.culpae.constants.BREAKDOWN_TYPES;
-import com.anno.accipere.culpae.constants.TAX_UNITS;
 import com.anno.accipere.culpae.model.Transaction;
 import com.anno.accipere.culpae.pojo.TransactionRequestObject;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -22,7 +21,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
  */
 public class TransactionsUtility {
 
-	private static final BigDecimal MA_TAX_PERCENTAGE = BigDecimal.valueOf(6.25);
 	public static final String TRANSACTION_REQUEST_DATE_FORMAT = "MM/dd/yyyy";
 	public static final Integer DEFAULT_SCALE = 2;
 
@@ -41,34 +39,32 @@ public class TransactionsUtility {
 		return new BigDecimal(quantity).multiply(unitPrice).setScale(DEFAULT_SCALE, RoundingMode.HALF_UP);
 	}
 
-	/**
-	 * unitPrice * 1.0625
-	 * 
-	 * @param unitPrice
-	 * @return
-	 */
-	public static BigDecimal calculateMATaxAmount(BigDecimal unitPrice) {
-		return unitPrice.multiply(MA_TAX_PERCENTAGE.divide(BigDecimal.valueOf(100))).setScale(DEFAULT_SCALE,
-				RoundingMode.HALF_UP);
-	}
-
 	public static Transaction mapObjectToDTO(TransactionRequestObject object) {
 		ObjectMapper mapper = new ObjectMapper();
 		Transaction t = mapper.convertValue(object, Transaction.class);
+		// Normalise free-text fields so "Chase " and "Chase" land in the same breakdown.
+		t.setDescription(StringUtils.trim(t.getDescription()));
+		t.setCategory(StringUtils.trim(t.getCategory()));
+		t.setSource(StringUtils.trim(t.getSource()));
+		// Amount = Unit Price x Quantity. Tax is not tracked (owner decision 2026-12-20).
 		t.setAmount(calculateTotalAmount(object.getQuantity(), object.getItemPrice()));
-		if (Objects.isNull(t.getIsTaxed())) {
-			t.setIsTaxed(Boolean.FALSE);
-		}
-		if (!t.getIsTaxed().booleanValue()) {
-			t.setTaxAmount(BigDecimal.ZERO);
-		} else {
-			BigDecimal currentAmount = t.getAmount();
-			BigDecimal taxAmt = calculateMATaxAmount(currentAmount);
-			t.setTaxAmount(taxAmt);
-			t.setAmount(currentAmount.add(t.getTaxAmount()).setScale(DEFAULT_SCALE, RoundingMode.HALF_UP));
-		}
-		t.setTaxUnit(TAX_UNITS.DOLLAR.name());
 		return t;
+	}
+
+	/**
+	 * Identity of a row for duplicate detection during CSV re-import. Two rows
+	 * with the same date, description, unit price, quantity, category and source
+	 * are treated as the same purchase. Text is compared
+	 * case-insensitively and prices numerically (4.9 == 4.90).
+	 */
+	public static String duplicateSignature(Transaction t) {
+		return String.join("\u0000",
+				StringUtils.defaultString(t.getDate()).trim(),
+				StringUtils.lowerCase(StringUtils.trim(t.getDescription())),
+				Objects.isNull(t.getItemPrice()) ? "" : t.getItemPrice().stripTrailingZeros().toPlainString(),
+				String.valueOf(t.getQuantity()),
+				StringUtils.lowerCase(StringUtils.trim(t.getCategory())),
+				StringUtils.lowerCase(StringUtils.trim(t.getSource())));
 	}
 
 	/**
@@ -155,17 +151,8 @@ public class TransactionsUtility {
 		// Quantity
 		localUpdate = areValuesDifferent(incoming, existing, Transaction::getQuantity, Transaction::setQuantity);
 		updateChangedDetection(detector, localUpdate);
-		// IsTaxed (boolean or wrapper — use equals)
-		localUpdate = areValuesDifferent(incoming, existing, Transaction::getIsTaxed, Transaction::setIsTaxed);
-		updateChangedDetection(detector, localUpdate);
-		// TaxAmount (numeric)
-		localUpdate = areValuesDifferent(incoming, existing, Transaction::getTaxAmount, Transaction::setTaxAmount);
-		updateChangedDetection(detector, localUpdate);
 		// Amount (numeric)
 		localUpdate = areValuesDifferent(incoming, existing, Transaction::getAmount, Transaction::setAmount);
-		updateChangedDetection(detector, localUpdate);
-		// TaxUnit (string)
-		localUpdate = areValuesDifferent(incoming, existing, Transaction::getTaxUnit, Transaction::setTaxUnit);
 		updateChangedDetection(detector, localUpdate);
 	}
 

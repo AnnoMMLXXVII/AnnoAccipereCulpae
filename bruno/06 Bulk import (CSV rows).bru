@@ -1,0 +1,36 @@
+meta {
+  name: Bulk import (CSV rows)
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/expense/
+  body: json
+  auth: none
+}
+
+body:json {
+  [
+    {
+      "date": "12/18/2026",
+      "description": "Dunkin",
+      "quantity": 1,
+      "price": 3.39,
+      "source": "Chase",
+      "category": "Food"
+    },
+    {
+      "date": "12/19/2026",
+      "description": "Cumberland Farms",
+      "quantity": 1,
+      "price": 40.00,
+      "source": "Discover",
+      "category": "Gas"
+    }
+  ]
+}
+
+docs {
+  Send it twice: the second time returns 204 and X-Skipped-Duplicates: 2, because those rows are already stored.
+}
