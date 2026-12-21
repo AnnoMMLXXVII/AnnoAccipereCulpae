@@ -24,7 +24,7 @@ CREATE POLICY breakdowns_audit_owner ON breakdowns_audit
 
 -- Least privilege for the app role, if it exists yet (db/create-app-role.sql
 -- repeats these grants, so the order of setup doesn't matter).
--- No DELETE on app_user; no access to the legacy audit table or Flyway history.
+-- No DELETE on app_user; no access to the Flyway history.
 DO $$
 DECLARE
     app_role text := '${app_db_role}';

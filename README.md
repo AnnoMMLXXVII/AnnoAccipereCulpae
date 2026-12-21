@@ -114,12 +114,9 @@ The app refuses to start if its database user could bypass row-level security. `
 
 The schema is now managed by Flyway (`src/main/resources/db/migration`), and Hibernate only checks it (`ddl-auto=validate`).
 
-1. **Back up first:** `pg_dump -U postgres expenses > expenses-backup.sql`
+1. **Back up if you want a copy:** `pg_dump -U postgres expenses > expenses-backup.sql`
 2. Create the app role (above).
-3. Start the API with `LEGACY_OWNER_EMAIL=<the email you will sign up with>`. The migration creates that account and gives it every existing row. It stops with a clear error if there are rows and this isn't set, and then changes nothing.
-4. Sign up with that email and click the link. Your existing data is there.
-
-The migration rebuilds the breakdown totals from the transactions (they're derived data) and starts a fresh, balanced audit ledger. The old audit rows are kept unchanged in `breakdowns_audit_legacy`.
+3. Start the API. The first start **deletes every existing transaction, breakdown total and audit entry**, because rows saved before accounts existed have no owner. Then sign up and start fresh (for example by re-importing your CSV).
 
 ## Security
 
@@ -141,7 +138,6 @@ cd acceipere-culpae-api
 export DB_OWNER_PASSWORD=...      # required: owner role, runs migrations
 export DB_PASSWORD=...            # required: accipere_app role (see Database users)
 export MAIL_MODE=log              # local only: verification links go to the log
-# first run on an existing database: export LEGACY_OWNER_EMAIL=you@example.com
 # optional: DB_URL, DB_USERNAME, DB_OWNER_USERNAME, CORS_ALLOWED_ORIGINS
 ./mvnw -DbuildVersion=dev spring-boot:run
 ```
