@@ -3,7 +3,6 @@ package com.anno.accipere.culpae.facade;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,12 +18,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.anno.accipere.culpae.model.Breakdown;
-import com.anno.accipere.culpae.model.BreakdownAudit;
 import com.anno.accipere.culpae.model.Transaction;
 import com.anno.accipere.culpae.pojo.TransactionRequestObject;
 import com.anno.accipere.culpae.respository.ExpenseRepository;
-import com.anno.accipere.culpae.utils.BreakdownsUtility;
 import com.anno.accipere.culpae.utils.TransactionsUtility;
 import com.anno.accipere.culpae.utils.TransactionsUtility.TransactionResultant;
 
@@ -52,13 +48,12 @@ public class ExpenseFacade {
 	}
 
 	/**
-	 * Writes are serialised: the breakdown facade keeps per-request working state
-	 * in fields, so two concurrent writes could otherwise mix their audit rows.
+	 * Writes are serialised so two edits of the same data cannot interleave their
+	 * breakdown updates (each reads the current totals, then writes new ones).
 	 */
 	@Transactional
 	public synchronized Optional<Transaction> updateTransaction(Long transactionId, TransactionRequestObject object) {
 		Objects.requireNonNull(object, "Expense object is null!");
-		breakdownFacade.resetInterimState();
 		Optional<Transaction> t = this.getTransactionById(transactionId);
 		if (t.isPresent()) {
 			Transaction transaction = t.get();
@@ -70,7 +65,8 @@ public class ExpenseFacade {
 					potentialTransaction);
 			if (Objects.equals(resultant.getChangeDetector().hasChangesBeenDetected(), Boolean.TRUE)) {
 				// Reverse the old values out of the breakdowns, then add the new ones.
-				breakdownFacade.replaceTransactionInBreakdowns(transaction, potentialTransaction);
+				// Runs before the save, so 'transaction' still holds the old values.
+				breakdownFacade.recordUpdate(transaction, potentialTransaction);
 				transaction = repository.save(potentialTransaction);
 				return getTransactionById(transaction.getTransactionId());
 			} else {
@@ -103,7 +99,6 @@ public class ExpenseFacade {
 	@Transactional
 	public synchronized InsertResult insertTransaction(boolean skipDuplicates, TransactionRequestObject... object) {
 		Objects.requireNonNull(object, "Expense object is null!");
-		breakdownFacade.resetInterimState();
 		List<Transaction> candidates = Arrays.stream(object).map(TransactionsUtility::mapObjectToDTO).toList();
 		int skipped = 0;
 		if (skipDuplicates) {
@@ -128,25 +123,8 @@ public class ExpenseFacade {
 			return new InsertResult(Optional.of(new ArrayList<>()), skipped);
 		}
 		List<Transaction> inserted = repository.saveAll(candidates);
-		// saved all Transactions
-		// Handle Breakdown and Audit below
-		/**
-		 * For every transaction inserted, 4 Breakdown rows will be created (audit)
-		 * 
-		 */
-		List<BreakdownAudit> audits = Collections.synchronizedList(new ArrayList<>((inserted.size() * 4)));
-		List<Breakdown> breakdowns = Collections.synchronizedList(new ArrayList<>());
-		for (Transaction t : inserted) {
-			List<BreakdownAudit> localAudits = BreakdownsUtility.buildBreakdownAuditObjects(t);
-			audits.addAll(localAudits);
-			breakdowns.addAll(localAudits.parallelStream().map(BreakdownsUtility::auditToBreakdown).toList());
-		}
-		breakdownFacade.setBreakdownObjects(audits);
-		boolean isInserted = breakdownFacade.insertBreakdowns(breakdowns);
-		if (isInserted && !inserted.isEmpty()) {
-			return new InsertResult(Optional.ofNullable(inserted), skipped);
-		}
-		return new InsertResult(Optional.ofNullable(new ArrayList<>()), skipped);
+		breakdownFacade.recordInsert(inserted);
+		return new InsertResult(Optional.of(inserted), skipped);
 	}
 
 	/**
@@ -161,7 +139,7 @@ public class ExpenseFacade {
 		if (t.isEmpty()) {
 			return false;
 		}
-		breakdownFacade.removeTransactionFromBreakdowns(t.get());
+		breakdownFacade.recordDelete(t.get());
 		repository.delete(t.get());
 		return true;
 	}

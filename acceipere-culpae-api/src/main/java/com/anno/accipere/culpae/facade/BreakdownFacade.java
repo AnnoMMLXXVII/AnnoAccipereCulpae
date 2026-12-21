@@ -1,18 +1,17 @@
 package com.anno.accipere.culpae.facade;
 
 import java.math.BigDecimal;
-import java.time.Instant;
+import java.math.RoundingMode;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.TimeUnit;
+import java.util.Set;
+import java.util.UUID;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -30,7 +29,20 @@ import com.anno.accipere.culpae.respository.BreakdownAuditRepository;
 import com.anno.accipere.culpae.respository.BreakdownRepository;
 import com.anno.accipere.culpae.utils.ApplicationConstants.CRUD_ACTIONS;
 import com.anno.accipere.culpae.utils.BreakdownsUtility;
+import com.anno.accipere.culpae.utils.TransactionsUtility;
 
+/**
+ * Keeps the BREAKDOWNS totals and the BREAKDOWNS_AUDIT ledger in step with the
+ * transactions. Every change goes through {@link #post}, which updates the
+ * breakdown rows and writes one signed audit row per breakdown touched, so the
+ * audit trail always explains the totals exactly.
+ * <p>
+ * Keys are matched case-insensitively ("Grocery" and "grocery" are one
+ * category); the first spelling stored is kept.
+ * <p>
+ * This class holds no per-request state, so concurrent requests cannot mix their
+ * audit rows.
+ */
 @Service(value = "breakdownFacade")
 public class BreakdownFacade {
 
@@ -42,266 +54,124 @@ public class BreakdownFacade {
 	@Autowired(required = true)
 	private BreakdownAuditRepository auditRepository;
 
-	private Optional<List<Breakdown>> list; // where the Key is Unique!
-	private List<BreakdownAudit> interimBreakdown = Collections.synchronizedList(new ArrayList<>());
-	private Optional<List<BreakdownAudit>> auditList;
+	// ---------------------------------------------------------------- reads
 
 	public Optional<List<Breakdown>> getAllBreakdowns() {
-		getAllWithExecutorService();
-		return list;
-	}
-
-	public Optional<List<BreakdownAudit>> getAllBreakdownAudit() {
-		getAllAuditWithExecutorService();
-		return auditList;
-	}
-
-	public Optional<List<BreakdownAudit>> getBreakdownAuditByTransactionId(Long transactionId) {
-		getAllAuditWithExecutorService();
-		if (auditList.isPresent()) {
-			return Optional.ofNullable(
-					auditList.get().parallelStream().filter(e -> e.getTransactionId().equals(transactionId)).toList());
-		}
-		return Optional.empty();
+		return Optional.of(repository.findAll());
 	}
 
 	public Optional<List<Breakdown>> getAllBreakdownsBy(BREAKDOWN_TYPES type) {
-		getAllWithExecutorService();
-		List<Breakdown> t = null;
-		if (this.list.isPresent()) {
-			t = this.list.get().parallelStream().filter(e -> Objects.equals(e.getType(), type)).toList();
-		}
-		return Optional.ofNullable(t);
+		return Optional.of(repository.findAll().stream().filter(e -> Objects.equals(e.getType(), type)).toList());
 	}
 
-	public void setBreakdownObjects(List<BreakdownAudit> objects) {
-		if (!Objects.isNull(interimBreakdown)) {
-			interimBreakdown.addAll(objects);
-			logger.info("{}", interimBreakdown.size());
-		}
+	/** The whole audit trail, oldest first. */
+	public Optional<List<BreakdownAudit>> getAllBreakdownAudit() {
+		return Optional.of(auditRepository.findAllByOrderByCreatedAtAsc());
 	}
 
-	private void updateInterimBreakdownAuditActions(String key, CRUD_ACTIONS action) {
-		for (BreakdownAudit e : interimBreakdown) {
-			if (StringUtils.equalsIgnoreCase(e.getKey(), key)) {
-				e.setAction(action);
-				break;
-			}
-		}
-
+	/** One transaction's audit trail, oldest first. */
+	public Optional<List<BreakdownAudit>> getBreakdownAuditByTransactionId(Long transactionId) {
+		return Optional.of(auditRepository.findByTransactionIdOrderByCreatedAtAsc(transactionId));
 	}
 
-	private void updateInterimBreakdownAuditActions(CRUD_ACTIONS action) {
-		interimBreakdown.forEach(e -> e.setAction(action));
+	// ---------------------------------------------------------------- writes
+
+	/** New transactions: adds them to the totals and writes ADD rows. */
+	@Transactional
+	public void recordInsert(List<Transaction> inserted) {
+		post(inserted.stream().map(t -> new Change(t, 1)).toList(), CRUD_ACTIONS.ADD);
 	}
 
 	/**
-	 * Drops any audit rows left over from an earlier request that failed part-way,
-	 * so they cannot be written against a later, unrelated transaction.
-	 */
-	public void resetInterimState() {
-		interimBreakdown.clear();
-	}
-
-	/**
-	 * Reverses a transaction's contribution to its four breakdown rows (category,
-	 * description, month, source) and records a DELETE audit row for each.
-	 * Breakdown rows that drop to zero occurrences are removed so they no longer
-	 * appear in the visualisations.
+	 * Edited transaction: reverses the old values and adds the new ones. Writes
+	 * UPDATE rows for both (old ones negative), under one change id.
 	 */
 	@Transactional
-	public void removeTransactionFromBreakdowns(Transaction transaction) {
-		Objects.requireNonNull(transaction, "Transaction is null!");
-		List<BreakdownAudit> audits = new ArrayList<>(BREAKDOWN_TYPES.values().length);
-		for (BREAKDOWN_TYPES type : BREAKDOWN_TYPES.values()) {
-			String key = BreakdownsUtility.builderBreakdownKey(transaction, type);
-			if (StringUtils.isBlank(key)) {
-				continue;
+	public void recordUpdate(Transaction before, Transaction after) {
+		post(List.of(new Change(before, -1), new Change(after, 1)), CRUD_ACTIONS.UPDATE);
+	}
+
+	/** Deleted transaction: removes it from the totals and writes DELETE rows. */
+	@Transactional
+	public void recordDelete(Transaction deleted) {
+		post(List.of(new Change(deleted, -1)), CRUD_ACTIONS.DELETE);
+	}
+
+	private record Change(Transaction transaction, int sign) {
+	}
+
+	private static String lookupKey(BREAKDOWN_TYPES type, String key) {
+		return type.name() + "|" + key.trim().toLowerCase(Locale.ROOT);
+	}
+
+	private void post(List<Change> changes, CRUD_ACTIONS action) {
+		String changeId = UUID.randomUUID().toString();
+		Map<String, Breakdown> byKey = new HashMap<>();
+		for (Breakdown b : repository.findAll()) {
+			byKey.putIfAbsent(lookupKey(b.getType(), b.getKey()), b);
+		}
+		Set<Breakdown> touched = new LinkedHashSet<>();
+		List<BreakdownAudit> ledger = new ArrayList<>();
+
+		for (Change c : changes) {
+			Transaction t = c.transaction();
+			int quantity = Objects.requireNonNullElse(t.getQuantity(), 0);
+			BigDecimal amount = Objects.requireNonNullElse(t.getAmount(), BigDecimal.ZERO);
+			for (BREAKDOWN_TYPES type : BREAKDOWN_TYPES.values()) {
+				String key = StringUtils.trim(BreakdownsUtility.builderBreakdownKey(t, type));
+				if (StringUtils.isBlank(key)) {
+					continue;
+				}
+				String lk = lookupKey(type, key);
+				Breakdown b = byKey.get(lk);
+				if (b == null) {
+					if (c.sign() < 0) {
+						logger.warn("No {} breakdown to reverse for transaction {}", type, t.getTransactionId());
+						continue;
+					}
+					b = new Breakdown();
+					b.setKey(key);
+					b.setType(type);
+					b.setOccurrence(0);
+					b.setTotal(BigDecimal.ZERO);
+					b.setAverage(BigDecimal.ZERO);
+					byKey.put(lk, b);
+				}
+				int dq = c.sign() * quantity;
+				BigDecimal da = c.sign() < 0 ? amount.negate() : amount;
+				b.setOccurrence(b.getOccurrence() + dq);
+				b.setTotal(b.getTotal().add(da).setScale(TransactionsUtility.DEFAULT_SCALE, RoundingMode.HALF_UP));
+				touched.add(b);
+				ledger.add(auditRow(b.getKey(), type, dq, da, quantity, amount, action, t.getTransactionId(), changeId));
 			}
-			BreakdownId id = new BreakdownId(key, type);
-			Optional<Breakdown> opt = repository.findById(id);
-			if (opt.isEmpty()) {
-				logger.warn("No {} breakdown found for a deleted transaction", type);
-				continue;
-			}
-			Breakdown b = opt.get();
-			int quantity = Objects.requireNonNullElse(transaction.getQuantity(), 0);
-			BigDecimal amount = Objects.requireNonNullElse(transaction.getAmount(), BigDecimal.ZERO);
-			int remaining = b.getOccurrence() - quantity;
-			if (remaining <= 0) {
-				repository.deleteById(id);
+		}
+
+		for (Breakdown b : touched) {
+			if (b.getOccurrence() <= 0) {
+				if (repository.existsById(new BreakdownId(b.getKey(), b.getType()))) {
+					repository.delete(b);
+				}
 			} else {
-				b.setOccurrence(remaining);
-				b.setTotal(b.getTotal().subtract(amount).max(BigDecimal.ZERO));
 				BreakdownsUtility.recalculateAverage(b);
 				repository.save(b);
 			}
-			BreakdownAudit audit = new BreakdownAudit();
-			audit.setKey(key);
-			audit.setType(type);
-			audit.setOccurrence(quantity);
-			audit.setTotal(amount);
-			audit.setAverage(BigDecimal.ZERO);
-			audit.setAction(CRUD_ACTIONS.DELETE);
-			audit.setTransactionId(transaction.getTransactionId());
-			audits.add(audit);
 		}
-		if (!audits.isEmpty()) {
-			auditRepository.saveAll(audits);
-		}
+		auditRepository.saveAll(ledger);
 	}
 
-	public boolean insertAudit() {
-		if (!interimBreakdown.isEmpty()) {
-			auditRepository.saveAll(interimBreakdown);
-			interimBreakdown.clear();
-			return true;
-		}
-		return false;
+	private static BreakdownAudit auditRow(String key, BREAKDOWN_TYPES type, int occurrence, BigDecimal total,
+			int quantity, BigDecimal amount, CRUD_ACTIONS action, Long transactionId, String changeId) {
+		BreakdownAudit a = new BreakdownAudit();
+		a.setKey(key);
+		a.setType(type);
+		a.setOccurrence(occurrence);
+		a.setTotal(total);
+		// Average of this row's own contribution: amount per unit.
+		a.setAverage(quantity == 0 ? BigDecimal.ZERO
+				: amount.divide(BigDecimal.valueOf(quantity), TransactionsUtility.DEFAULT_SCALE, RoundingMode.HALF_UP));
+		a.setAction(action);
+		a.setTransactionId(transactionId);
+		a.setChangeId(changeId);
+		return a;
 	}
-
-	public boolean insertBreakdown(Breakdown breakdown) {
-		if (Objects.isNull(breakdown)) {
-			throw new NullPointerException("Could not save breakdown: Null Pointer Exception!");
-		}
-		getAllWithExecutorService();
-		if (list.isPresent()) {
-			Breakdown t = breakdown;
-			Optional<Breakdown> optType = list.get().parallelStream()
-					.filter(e -> BreakdownsUtility.breakdownsAreEqual(e, breakdown)).findFirst();
-			if (optType.isPresent()) {
-				Breakdown e = optType.get();
-				BreakdownsUtility.updateBreakdownWhereByBreakdownType(e, breakdown);
-				t = e;
-			}
-			repository.save(t);
-			updateInterimBreakdownAuditActions(CRUD_ACTIONS.ADD);
-			insertAudit();
-			return true;
-		}
-		return false;
-	}
-
-	public boolean insertBreakdowns(final List<Breakdown> breakdowns) {
-		if (Objects.isNull(breakdowns) || breakdowns.isEmpty()) {
-			throw new NullPointerException("Could not save breakdowns: NPE");
-		}
-		getAllWithExecutorService();
-		if (list.isPresent()) {
-			// One entry per (key, type). Previously two rows in the same import with a
-			// new key (e.g. two "Grocery" purchases) were saved separately and the last
-			// one overwrote the first, so the first purchase was lost from the totals.
-			Map<BreakdownId, Breakdown> merged = new LinkedHashMap<>();
-			for (Breakdown k : breakdowns) {
-				if (StringUtils.isBlank(k.getKey())) {
-					continue;
-				}
-				BreakdownId id = new BreakdownId(k.getKey(), k.getType());
-				Breakdown current = merged.get(id);
-				if (current == null) {
-					current = list.get().parallelStream().filter(e -> BreakdownsUtility.breakdownsAreEqual(e, k))
-							.findFirst().orElse(null);
-					if (current == null) {
-						merged.put(id, k);
-						continue;
-					}
-				}
-				BreakdownsUtility.updateBreakdownWhereByBreakdownType(current, k);
-				merged.put(id, current);
-			}
-			List<Breakdown> insert = new ArrayList<>(merged.values());
-			if (!insert.isEmpty()) {
-				repository.saveAll(insert);
-				updateInterimBreakdownAuditActions(CRUD_ACTIONS.ADD);
-				insertAudit();
-				return true;
-			}
-		}
-		return false;
-	}
-
-	/**
-	 * Applies an edited transaction to the breakdowns by first reversing the old
-	 * values, then adding the new ones. Totals, occurrences and averages therefore
-	 * always equal what a fresh insert of the new values would produce, whatever
-	 * fields changed. Audit rows are written as DELETE (old values) and UPDATE (new
-	 * values).
-	 */
-	@Transactional
-	public void replaceTransactionInBreakdowns(Transaction before, Transaction after) {
-		removeTransactionFromBreakdowns(before);
-		List<BreakdownAudit> audits = BreakdownsUtility.buildBreakdownAuditObjects(after);
-		audits.forEach(e -> e.setAction(CRUD_ACTIONS.UPDATE));
-		applyBreakdowns(audits);
-	}
-
-	/** Adds each audit row's values onto its breakdown row (creating it if new). */
-	private void applyBreakdowns(List<BreakdownAudit> audits) {
-		for (BreakdownAudit audit : audits) {
-			if (StringUtils.isBlank(audit.getKey())) {
-				continue;
-			}
-			Breakdown incoming = BreakdownsUtility.auditToBreakdown(audit);
-			Optional<Breakdown> opt = repository.findById(new BreakdownId(audit.getKey(), audit.getType()));
-			if (opt.isPresent()) {
-				repository.save(BreakdownsUtility.updateBreakdownWhereByBreakdownType(opt.get(), incoming));
-			} else {
-				repository.save(incoming);
-			}
-		}
-		auditRepository.saveAll(audits);
-	}
-
-	private synchronized void getAllWithExecutorService() {
-		try (ExecutorService executorService = Executors.newFixedThreadPool(2)) {
-			Instant start = Instant.now();
-			executorService.execute(() -> {
-				this.list = Optional.ofNullable(repository.findAll());
-			});
-			Instant end = Instant.now();
-			executorService.shutdown();
-			try {
-				// Wait for tasks to complete
-				if (!executorService.awaitTermination(10, TimeUnit.SECONDS)) {
-					logger.info("Timeout reached. Forcing shutdown...");
-					executorService.shutdownNow(); // Force shutdown if tasks did not finish
-				}
-			} catch (InterruptedException e) {
-				logger.info("Shutdown interrupted. Forcing shutdown...");
-				executorService.shutdownNow(); // Force shutdown on interruption
-			}
-
-			double time = (end.getNano() - start.getNano()) / (1_000_000);
-			logger.info(String.format("Time : %5.6f\n", time));
-		} catch (Exception ex) {
-			logger.error(ex.getMessage());
-		}
-	}
-
-	private synchronized void getAllAuditWithExecutorService() {
-		try (ExecutorService executorService = Executors.newFixedThreadPool(2)) {
-			long start = System.nanoTime();
-			Future<List<BreakdownAudit>> future = executorService.submit(() -> auditRepository.findAll());
-			auditList = Optional.of(future.get());
-			long end = System.nanoTime();
-			executorService.shutdown();
-			try {
-				// Wait for tasks to complete
-				if (!executorService.awaitTermination(10, TimeUnit.SECONDS)) {
-					logger.info("Timeout reached. Forcing shutdown...");
-					executorService.shutdownNow(); // Force shutdown if tasks did not finish
-				}
-			} catch (InterruptedException e) {
-				logger.info("Shutdown interrupted. Forcing shutdown...");
-				executorService.shutdownNow(); // Force shutdown on interruption
-			}
-
-			double time = (end - start) / (1_000_000);
-			logger.info(String.format("Time : %5.6f\n", time));
-		} catch (Exception ex) {
-			logger.error(ex.getMessage());
-		}
-	}
-
-
 }
