@@ -34,4 +34,9 @@ public class LogOnlyMailer implements AccountMailer {
 	public void sendAlreadyRegistered(String email) {
 		logger.warn("[dev mail] Sign-up attempted for existing account {}", email);
 	}
+
+	@Override
+	public void sendPasskeyAdded(String email, String label) {
+		logger.warn("[dev mail] Passkey added to {}", email);
+	}
 }

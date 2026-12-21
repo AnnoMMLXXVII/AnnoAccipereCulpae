@@ -67,7 +67,8 @@ public class SecurityConfig {
 		http.addFilterBefore(new SessionLimitsFilter(absoluteTimeout), SecurityContextHolderFilter.class);
 		http.authorizeHttpRequests(a -> {
 			a.requestMatchers(HttpMethod.GET, "/auth/csrf", "/actuator/health").permitAll();
-			a.requestMatchers(HttpMethod.POST, "/auth/signup", "/auth/verify", "/auth/login").permitAll();
+			a.requestMatchers(HttpMethod.POST, "/auth/signup", "/auth/verify", "/auth/login", "/auth/passkeys/login/options",
+					"/auth/passkeys/login").permitAll();
 			a.requestMatchers("/error").permitAll();
 			if (publicApiDocs) {
 				// Sandbox profile only (localhost, in-memory data).

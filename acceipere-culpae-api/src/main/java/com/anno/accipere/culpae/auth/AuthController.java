@@ -1,21 +1,14 @@
 package com.anno.accipere.culpae.auth;
 
-import java.time.Instant;
-import java.util.List;
 import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.session.SessionInformation;
 import org.springframework.security.core.session.SessionRegistry;
-import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.security.web.csrf.CsrfToken;
-import org.springframework.security.web.csrf.CsrfTokenRepository;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -38,7 +31,7 @@ import jakarta.servlet.http.HttpSession;
 public class AuthController {
 
 	/** Session attribute: when the user signed in (epoch ms), for the absolute session limit. */
-	public static final String SIGNED_IN_AT = "auth.signedInAt";
+	public static final String SIGNED_IN_AT = SessionStarter.SIGNED_IN_AT;
 
 	public record SignUpRequest(String email, String password) {
 	}
@@ -53,16 +46,13 @@ public class AuthController {
 	}
 
 	private final AuthService auth;
-	private final SecurityContextRepository contextRepository;
 	private final SessionRegistry sessionRegistry;
-	private final CsrfTokenRepository csrfRepository;
+	private final SessionStarter sessionStarter;
 
-	public AuthController(AuthService auth, SecurityContextRepository contextRepository, SessionRegistry sessionRegistry,
-			CsrfTokenRepository csrfRepository) {
+	public AuthController(AuthService auth, SessionRegistry sessionRegistry, SessionStarter sessionStarter) {
 		this.auth = auth;
-		this.contextRepository = contextRepository;
 		this.sessionRegistry = sessionRegistry;
-		this.csrfRepository = csrfRepository;
+		this.sessionStarter = sessionStarter;
 	}
 
 	/** Sets the CSRF cookie. The SPA calls this once before its first POST. */
@@ -91,24 +81,7 @@ public class AuthController {
 			HttpServletResponse response) {
 		AuthenticatedUser user = auth.signIn(body.email(), body.password(), request.getRemoteAddr());
 
-		// New session on every sign-in, so a session id planted before sign-in is useless.
-		HttpSession old = request.getSession(false);
-		if (old != null) {
-			old.invalidate();
-		}
-		HttpSession session = request.getSession(true);
-		session.setAttribute(SIGNED_IN_AT, Instant.now().toEpochMilli());
-
-		SecurityContext context = SecurityContextHolder.createEmptyContext();
-		context.setAuthentication(UsernamePasswordAuthenticationToken.authenticated(user, null,
-				List.of(new SimpleGrantedAuthority("ROLE_USER"))));
-		SecurityContextHolder.setContext(context);
-		contextRepository.saveContext(context, request, response);
-		sessionRegistry.registerNewSession(session.getId(), user);
-
-		// Fresh CSRF token too, so one seen before sign-in can't be reused.
-		CsrfToken fresh = csrfRepository.generateToken(request);
-		csrfRepository.saveToken(fresh, request, response);
+		sessionStarter.start(user, request, response);
 		return ResponseEntity.ok(new Me(user.email()));
 	}
 
