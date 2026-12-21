@@ -14,7 +14,6 @@ import org.apache.commons.lang3.StringUtils;
 import com.anno.accipere.culpae.constants.BREAKDOWN_TYPES;
 import com.anno.accipere.culpae.model.Transaction;
 import com.anno.accipere.culpae.pojo.TransactionRequestObject;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 /**
  * Static methods to perform calculations
@@ -39,9 +38,20 @@ public class TransactionsUtility {
 		return new BigDecimal(quantity).multiply(unitPrice).setScale(DEFAULT_SCALE, RoundingMode.HALF_UP);
 	}
 
+	/**
+	 * Copies the request fields onto a new Transaction. Done by hand: the previous
+	 * version built a new ObjectMapper for every row, which cost noticeable time
+	 * on a 1,000-row import. Only the listed fields are copied, so nothing else
+	 * (id, amount) can be set by the caller.
+	 */
 	public static Transaction mapObjectToDTO(TransactionRequestObject object) {
-		ObjectMapper mapper = new ObjectMapper();
-		Transaction t = mapper.convertValue(object, Transaction.class);
+		Transaction t = new Transaction();
+		t.setDate(object.getDate());
+		t.setDescription(object.getDescription());
+		t.setItemPrice(object.getItemPrice());
+		t.setQuantity(object.getQuantity());
+		t.setCategory(object.getCategory());
+		t.setSource(object.getSource());
 		// Normalise free-text fields so "Chase " and "Chase" land in the same breakdown.
 		t.setDescription(StringUtils.trim(t.getDescription()));
 		t.setCategory(StringUtils.trim(t.getCategory()));

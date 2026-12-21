@@ -1,6 +1,5 @@
 package com.anno.accipere.culpae.facade;
 
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -8,9 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -35,11 +31,10 @@ public class ExpenseFacade {
 	@Autowired(required = true)
 	private BreakdownFacade breakdownFacade;
 
-	private Optional<List<Transaction>> list = Optional.empty();
-
+	/** All rows in id order. Read-only transaction: no dirty checking on 1k+ rows. */
+	@Transactional(readOnly = true)
 	public Optional<List<Transaction>> getAllTransactions() {
-		getAllWithExecutorService();
-		return list;
+		return Optional.of(repository.findAllByOrderByTransactionIdAsc());
 	}
 
 	public Optional<Transaction> getTransactionById(Long transactionId) {
@@ -103,7 +98,10 @@ public class ExpenseFacade {
 		int skipped = 0;
 		if (skipDuplicates) {
 			Map<String, Integer> existing = new HashMap<>();
-			for (Transaction t : repository.findAll()) {
+			// Only rows on the file's dates can be duplicates, so load just those.
+			java.util.Set<String> dates = new java.util.HashSet<>();
+			candidates.forEach(t -> dates.add(t.getDate()));
+			for (Transaction t : repository.findByDateIn(dates)) {
 				existing.merge(TransactionsUtility.duplicateSignature(t), 1, Integer::sum);
 			}
 			List<Transaction> fresh = new ArrayList<>(candidates.size());
@@ -144,28 +142,5 @@ public class ExpenseFacade {
 		return true;
 	}
 
-	private void getAllWithExecutorService() {
-		try (ExecutorService executorService = Executors.newFixedThreadPool(2)) {
-			Instant start = Instant.now();
-			executorService.execute(() -> this.list = Optional.ofNullable(repository.findAll()));
-			Instant end = Instant.now();
-			executorService.shutdown();
-			try {
-				// Wait for tasks to complete
-				if (!executorService.awaitTermination(10, TimeUnit.SECONDS)) {
-					logger.info("Timeout reached. Forcing shutdown...");
-					executorService.shutdownNow(); // Force shutdown if tasks did not finish
-				}
-			} catch (InterruptedException e) {
-				logger.info("Shutdown interrupted. Forcing shutdown...");
-				executorService.shutdownNow(); // Force shutdown on interruption
-			}
-
-			double time = (end.getNano() - start.getNano()) / (1_000_000.0);
-			logger.info(String.format("Time : %5.6f\n", time));
-		} catch (Exception ex) {
-			logger.error(ex.getMessage());
-		}
-	}
 
 }

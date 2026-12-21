@@ -20,10 +20,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+
 import com.anno.accipere.culpae.constants.BREAKDOWN_TYPES;
 import com.anno.accipere.culpae.model.Breakdown;
 import com.anno.accipere.culpae.model.BreakdownAudit;
-import com.anno.accipere.culpae.model.BreakdownId;
 import com.anno.accipere.culpae.model.Transaction;
 import com.anno.accipere.culpae.respository.BreakdownAuditRepository;
 import com.anno.accipere.culpae.respository.BreakdownRepository;
@@ -54,14 +56,18 @@ public class BreakdownFacade {
 	@Autowired(required = true)
 	private BreakdownAuditRepository auditRepository;
 
+	@PersistenceContext
+	private EntityManager entityManager;
+
 	// ---------------------------------------------------------------- reads
 
+	@Transactional(readOnly = true)
 	public Optional<List<Breakdown>> getAllBreakdowns() {
 		return Optional.of(repository.findAll());
 	}
 
 	public Optional<List<Breakdown>> getAllBreakdownsBy(BREAKDOWN_TYPES type) {
-		return Optional.of(repository.findAll().stream().filter(e -> Objects.equals(e.getType(), type)).toList());
+		return Optional.of(repository.findByType(type));
 	}
 
 	/** The whole audit trail, oldest first. */
@@ -106,9 +112,24 @@ public class BreakdownFacade {
 
 	private void post(List<Change> changes, CRUD_ACTIONS action) {
 		String changeId = UUID.randomUUID().toString();
+		// Load only the breakdown rows these changes touch (at most 4 per transaction),
+		// not the whole table: a full load cost time on every write as the table grew.
+		Set<String> lowerKeys = new java.util.HashSet<>();
+		for (Change c : changes) {
+			for (BREAKDOWN_TYPES type : BREAKDOWN_TYPES.values()) {
+				String key = StringUtils.trim(BreakdownsUtility.builderBreakdownKey(c.transaction(), type));
+				if (StringUtils.isNotBlank(key)) {
+					lowerKeys.add(key.toLowerCase(Locale.ROOT));
+				}
+			}
+		}
 		Map<String, Breakdown> byKey = new HashMap<>();
-		for (Breakdown b : repository.findAll()) {
-			byKey.putIfAbsent(lookupKey(b.getType(), b.getKey()), b);
+		Set<Breakdown> existing = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+		if (!lowerKeys.isEmpty()) {
+			for (Breakdown b : repository.findByLowerKeyIn(lowerKeys)) {
+				byKey.putIfAbsent(lookupKey(b.getType(), b.getKey()), b);
+				existing.add(b);
+			}
 		}
 		Set<Breakdown> touched = new LinkedHashSet<>();
 		List<BreakdownAudit> ledger = new ArrayList<>();
@@ -147,13 +168,17 @@ public class BreakdownFacade {
 		}
 
 		for (Breakdown b : touched) {
+			boolean stored = existing.contains(b);
 			if (b.getOccurrence() <= 0) {
-				if (repository.existsById(new BreakdownId(b.getKey(), b.getType()))) {
-					repository.delete(b);
+				if (stored) {
+					entityManager.remove(b);
 				}
 			} else {
 				BreakdownsUtility.recalculateAverage(b);
-				repository.save(b);
+				if (!stored) {
+					// persist, not save(): save() on an assigned id runs a SELECT first.
+					entityManager.persist(b);
+				} // stored rows are managed: changes are flushed automatically
 			}
 		}
 		auditRepository.saveAll(ledger);
