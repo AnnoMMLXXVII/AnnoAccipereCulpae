@@ -146,6 +146,12 @@ Over plain `http://` on something other than `localhost` (some browsers, such as
 
 If you set `DB_URL` yourself, keep `?reWriteBatchedInserts=true` on it for fast imports.
 
+## Docker (production)
+
+`acceipere-culpae-api/Dockerfile` builds the API from source (Java 21) and runs it as a non-root user with a health check. All settings come from the environment variables above. The full production stack (web server, API, Postgres, Cloudflare Tunnel, encrypted backups) lives in the UI repo's `deploy/` folder.
+
+Behind a reverse proxy, also set `FORWARD_HEADERS_STRATEGY=native` so sign-in rate limits see each visitor's real IP instead of the proxy's. Only do that when the API can't be reached except through the proxy.
+
 ## Local API sandbox
 
 Try the API with no Postgres or Docker. This uses an in-memory database with the bundled sample data and a Swagger UI for sending JSON. It listens on 127.0.0.1 only.
@@ -174,4 +180,3 @@ python3 ../perf/bench.py           # latency benchmark (written before sign-in; 
 - No email provider yet, so sign-up only works locally (`MAIL_MODE=log`)
 - Passkeys, TOTP two-factor and recovery codes (next steps), and password reset
 - Rate limits are per server instance and reset on restart
-- The Dockerfile needs updating to Java 21
