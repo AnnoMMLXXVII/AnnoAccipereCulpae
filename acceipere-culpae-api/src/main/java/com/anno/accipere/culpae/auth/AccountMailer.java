@@ -17,4 +17,7 @@ public interface AccountMailer {
 	 * which addresses are registered.
 	 */
 	void sendAlreadyRegistered(String email);
+
+	/** A passkey was added to the account, so the owner notices one they didn't add. */
+	void sendPasskeyAdded(String email, String label);
 }
